@@ -16,7 +16,8 @@ dependencies = [
     "langchain-community (>=0.4.2,<0.5.0)",
     "langchain-huggingface (>=1.2.3,<2.0.0)",
     "sentence-transformers (>=6.2.0,<7.0.0)",
-    "pandas (>=3.1.0,<4.0.0)"
+    "pandas (>=3.1.0,<4.0.0)",
+    "langchain-core (>=1.7.6,<2.0.0)"
 ]
 
 [tool.poetry]
