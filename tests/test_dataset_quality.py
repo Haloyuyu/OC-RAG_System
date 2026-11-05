@@ -1,4 +1,4 @@
-"""Le jeu de documents est-il propre, structuré et prêt pour FAISS ?
+"""Le jeu de chunks est-il propre, structuré et prêt pour FAISS ?
 
 Chaque test tourne sur l'échantillon local et, avec `pytest -m integration`,
 sur un extrait réel de l'API.
@@ -7,100 +7,98 @@ sur un extrait réel de l'API.
 import re
 
 import pandas as pd
-from langchain_core.embeddings import DeterministicFakeEmbedding
-from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 
-from open_agenda import EXCLUDED_STATUSES, METADATA_KEYS
+from chunking import METADATA_KEYS
+from open_agenda import EXCLUDED_STATUSES, OCCITANIE_DEPARTMENTS, audit_events
 
 # valeur manquante sérialisée en texte : "Conditions : nan", "Mode : None", ...
 MISSING_VALUE = re.compile(r" : (nan|NaN|None|<NA>|NaT|\[\])\s*$", re.MULTILINE)
-HTML_TAG = re.compile(r"</?[a-zA-Z][a-zA-Z0-9]*(\s[^>]*)?/?>")
+HTML_TAG = re.compile(r"</?[a-zA-Z][a-zA-Z0-9]*(\s[^>]*)?/?>|&[a-z]+;|&#\d+;")
 
 
 def test_not_empty(dataset):
-    df, documents = dataset
-    assert len(documents) > 0
-    assert len(documents) == len(df)
+    events, chunks = dataset
+    assert len(events) > 0
+    assert len(chunks) >= len(events)
 
 
-def test_documents_are_langchain_documents(dataset):
-    _, documents = dataset
-    assert all(isinstance(doc, Document) for doc in documents)
+def test_every_event_has_chunks(dataset):
+    events, chunks = dataset
+    assert {c.metadata["uid"] for c in chunks} == set(events["uid"].astype(str))
 
 
-def test_uids_are_present_and_unique(dataset):
-    _, documents = dataset
-    uids = [doc.metadata["uid"] for doc in documents]
-    assert all(isinstance(uid, str) and uid for uid in uids)
-    assert len(uids) == len(set(uids))
+def test_chunks_are_langchain_documents(dataset):
+    _, chunks = dataset
+    assert all(isinstance(c, Document) for c in chunks)
+
+
+def test_ids_are_unique(dataset):
+    events, chunks = dataset
+    assert events["uid"].is_unique
+    ids = [c.metadata["chunk_id"] for c in chunks]
+    assert len(ids) == len(set(ids))
 
 
 def test_no_excluded_status(dataset):
-    df, _ = dataset
-    assert not df["status"].isin(EXCLUDED_STATUSES).any()
-
-
-def test_page_content_is_non_empty_text(dataset):
-    _, documents = dataset
-    for doc in documents:
-        assert isinstance(doc.page_content, str)
-        assert doc.page_content.strip(), doc.metadata["uid"]
+    events, _ = dataset
+    assert not events["status"].isin(EXCLUDED_STATUSES).any()
 
 
 def test_page_content_starts_with_title(dataset):
-    _, documents = dataset
-    for doc in documents:
-        assert doc.page_content.startswith("Titre : "), doc.metadata["uid"]
+    _, chunks = dataset
+    for c in chunks:
+        assert c.page_content.startswith("Titre : "), c.metadata["chunk_id"]
 
 
 def test_page_content_has_no_missing_value_artifacts(dataset):
-    _, documents = dataset
-    for doc in documents:
-        assert not MISSING_VALUE.search(doc.page_content), (doc.metadata["uid"], doc.page_content)
+    _, chunks = dataset
+    for c in chunks:
+        assert not MISSING_VALUE.search(c.page_content), (c.metadata["chunk_id"], c.page_content)
 
 
 def test_page_content_has_no_html(dataset):
-    _, documents = dataset
-    for doc in documents:
-        match = HTML_TAG.search(doc.page_content)
-        assert match is None, (doc.metadata["uid"], match and match.group())
+    _, chunks = dataset
+    for c in chunks:
+        match = HTML_TAG.search(c.page_content)
+        assert match is None, (c.metadata["chunk_id"], match and match.group())
 
 
 def test_metadata_schema(dataset):
-    _, documents = dataset
-    for doc in documents:
-        assert sorted(doc.metadata) == sorted(METADATA_KEYS)
-        # types simples uniquement : sérialisables et filtrables dans FAISS
-        for key, value in doc.metadata.items():
-            assert value is None or isinstance(value, str), (doc.metadata["uid"], key, value)
+    _, chunks = dataset
+    for c in chunks:
+        assert list(c.metadata) == METADATA_KEYS
+        for key, value in c.metadata.items():
+            assert value is None or isinstance(value, (str, int, float)), (c.metadata["chunk_id"], key, value)
 
 
-def test_title_and_url_are_always_present(dataset):
-    _, documents = dataset
-    for doc in documents:
-        assert doc.metadata["title"], doc.metadata["uid"]
-        assert doc.metadata["url"].startswith("https://"), doc.metadata["uid"]
+def test_required_metadata_are_present(dataset):
+    _, chunks = dataset
+    for c in chunks:
+        for key in ["uid", "title", "start", "end", "daterange", "department", "url"]:
+            assert c.metadata[key], (c.metadata["chunk_id"], key)
+        assert c.metadata["url"].startswith("https://")
+
+
+def test_departments_are_normalized(dataset):
+    _, chunks = dataset
+    assert {c.metadata["department"] for c in chunks} <= set(OCCITANIE_DEPARTMENTS.values())
 
 
 def test_dates_are_valid_and_ordered(dataset):
-    _, documents = dataset
-    starts = pd.to_datetime([doc.metadata["start"] for doc in documents], utc=True)
-    ends = pd.to_datetime([doc.metadata["end"] for doc in documents], utc=True)
-    assert not starts.isna().any()
-    assert not ends.isna().any()
+    _, chunks = dataset
+    starts = pd.to_datetime([c.metadata["start"] for c in chunks], utc=True)
+    ends = pd.to_datetime([c.metadata["end"] for c in chunks], utc=True)
+    assert not starts.isna().any() and not ends.isna().any()
     assert (starts <= ends).all()
 
 
-def test_faiss_index_can_be_built_and_queried(dataset):
-    _, documents = dataset
-    # embeddings factices : on teste la structure, pas la qualité sémantique
-    embeddings = DeterministicFakeEmbedding(size=32)
-    index = FAISS.from_documents(documents, embeddings)
-
-    assert index.index.ntotal == len(documents)
-
-    target = documents[0]
-    result = index.similarity_search(target.page_content, k=1)[0]
-    assert result.metadata == target.metadata
-    assert result.page_content == target.page_content
+def test_audit_is_clean(dataset):
+    events, _ = dataset
+    report = audit_events(events)
+    blocking = [
+        "Titre manquant", "Statut annulé ou reporté", "Titre annonçant une annulation",
+        "Département non normalisé", "Code postal hors Occitanie", "Dates illisibles ou début > fin",
+        "HTML ou entités dans la description", "uid en double", "Doublon publié sur plusieurs agendas",
+    ]
+    assert report.loc[blocking, "nb"].sum() == 0, report.loc[blocking]
