@@ -1,0 +1,722 @@
+{
+ "note": "Critères extraits des 15 requêtes par chaque modèle (prompt avec exemples, avant la correction des jours impossibles comme le 29 février). Une erreur = sortie refusée par la validation : le chatbot cherche alors sans filtre.",
+ "extractions": {
+  "ministral-3b-latest": [
+   {
+    "id": "Q01",
+    "turns": [
+     "Je cherche un concert de jazz"
+    ],
+    "request": {
+     "query": "Je cherche un concert de jazz",
+     "error": "1 validation error for SearchRequest\ndepartments\n  Input should be a valid list [type=list_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2."
+    }
+   },
+   {
+    "id": "Q02",
+    "turns": [
+     "Une dégustation de vins"
+    ],
+    "request": {
+     "query": "Une dégustation de vins",
+     "error": "1 validation error for SearchRequest\ndepartments\n  Input should be a valid list [type=list_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2."
+    }
+   },
+   {
+    "id": "Q03",
+    "turns": [
+     "Une sortie nature dans le Gard en décembre 2025"
+    ],
+    "request": {
+     "query": "Une sortie nature dans le Gard en décembre 2025",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Gard"
+     ],
+     "start_date": "2025-12-01",
+     "end_date": "2025-12-31"
+    }
+   },
+   {
+    "id": "Q04",
+    "turns": [
+     "Une exposition près de Montpellier"
+    ],
+    "request": {
+     "query": "Une exposition près de Montpellier",
+     "city": null,
+     "near_city": "Montpellier",
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q05",
+    "turns": [
+     "Que faire à Toulouse ce week-end ?"
+    ],
+    "request": {
+     "query": "Que faire à Toulouse ce week-end",
+     "city": "Toulouse",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-03-16",
+     "end_date": "2026-03-18"
+    }
+   },
+   {
+    "id": "Q06",
+    "turns": [
+     "Des spectacles de Noël pour la fin d'année"
+    ],
+    "request": {
+     "query": "Des spectacles de Noël pour la fin d'année",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-12-01",
+     "end_date": "2027-01-01"
+    }
+   },
+   {
+    "id": "Q07",
+    "turns": [
+     "Un atelier pour enfants dans le Gard en février 2026"
+    ],
+    "request": {
+     "query": "Un atelier pour enfants dans le Gard en février 2026",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Gard"
+     ],
+     "start_date": "2026-02-01",
+     "end_date": "2026-02-28"
+    }
+   },
+   {
+    "id": "Q08",
+    "turns": [
+     "Une activité gratuite à faire avec des enfants"
+    ],
+    "request": {
+     "query": "Une activité gratuite à faire avec des enfants",
+     "error": "1 validation error for SearchRequest\ndepartments\n  Input should be a valid list [type=list_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2."
+    }
+   },
+   {
+    "id": "Q09",
+    "turns": [
+     "J'aime regarder le ciel la nuit, que me conseillez-vous ?"
+    ],
+    "request": {
+     "query": "Un événement pour observer les étoiles ou une activité nocturne en Occitanie",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-03-14",
+     "end_date": "2026-03-16"
+    }
+   },
+   {
+    "id": "Q10",
+    "turns": [
+     "Une randonnée dans les Pyrénées"
+    ],
+    "request": {
+     "query": "Une randonnée dans les Pyrénées",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Hautes-Pyrénées",
+      "Pyrénées-Orientales",
+      "Ariège",
+      "Haute-Garonne",
+      "Tarn-et-Garonne"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q11",
+    "turns": [
+     "Un spectacle accessible en fauteuil roulant"
+    ],
+    "request": {
+     "query": "Un spectacle accessible en fauteuil roulant",
+     "error": "1 validation error for SearchRequest\ndepartments\n  Input should be a valid list [type=list_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2."
+    }
+   },
+   {
+    "id": "Q12",
+    "turns": [
+     "Un atelier pour m'aider à trouver un emploi à Montpellier"
+    ],
+    "request": {
+     "query": "Un atelier pour trouver un emploi à Montpellier",
+     "city": "Montpellier",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q13",
+    "turns": [
+     "Un festival de musique dans l'Hérault cet été"
+    ],
+    "request": {
+     "query": "Un festival de musique dans l'Hérault cet été",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Hérault"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q14",
+    "turns": [
+     "Un concert de Taylor Swift à Rodez"
+    ],
+    "request": {
+     "query": "Un concert de Taylor Swift à Rodez",
+     "city": "Rodez",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q15",
+    "turns": [
+     "Une compétition de ski nautique en Lozère"
+    ],
+    "request": {
+     "query": "Une compétition de ski nautique en Lozère",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Lozère"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   }
+  ],
+  "ministral-8b-latest": [
+   {
+    "id": "Q01",
+    "turns": [
+     "Je cherche un concert de jazz"
+    ],
+    "request": {
+     "query": "Un concert de jazz",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-03-13",
+     "end_date": "2026-03-13"
+    }
+   },
+   {
+    "id": "Q02",
+    "turns": [
+     "Une dégustation de vins"
+    ],
+    "request": {
+     "query": "Une dégustation de vins",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q03",
+    "turns": [
+     "Une sortie nature dans le Gard en décembre 2025"
+    ],
+    "request": {
+     "query": "Une sortie nature dans le Gard en décembre 2025",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Gard"
+     ],
+     "start_date": "2025-12-01",
+     "end_date": "2025-12-31"
+    }
+   },
+   {
+    "id": "Q04",
+    "turns": [
+     "Une exposition près de Montpellier"
+    ],
+    "request": {
+     "query": "Une exposition près de Montpellier",
+     "city": null,
+     "near_city": "Montpellier",
+     "radius_km": 20,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q05",
+    "turns": [
+     "Que faire à Toulouse ce week-end ?"
+    ],
+    "request": {
+     "query": "Que faire à Toulouse ce week-end ?",
+     "city": "Toulouse",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-03-14",
+     "end_date": "2026-03-15"
+    }
+   },
+   {
+    "id": "Q06",
+    "turns": [
+     "Des spectacles de Noël pour la fin d'année"
+    ],
+    "request": {
+     "query": "Des spectacles de Noël pour la fin d'année",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-12-01",
+     "end_date": "2026-12-31"
+    }
+   },
+   {
+    "id": "Q07",
+    "turns": [
+     "Un atelier pour enfants dans le Gard en février 2026"
+    ],
+    "request": {
+     "query": "Un atelier pour enfants dans le Gard en février 2026",
+     "error": "1 validation error for SearchRequest\nend_date\n  Input should be a valid date or datetime, day value is outside expected range [type=date_from_datetime_parsing, input_value='2026-02-29', input_type=str"
+    }
+   },
+   {
+    "id": "Q08",
+    "turns": [
+     "Une activité gratuite à faire avec des enfants"
+    ],
+    "request": {
+     "query": "Une activité gratuite à faire avec des enfants",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q09",
+    "turns": [
+     "J'aime regarder le ciel la nuit, que me conseillez-vous ?"
+    ],
+    "request": {
+     "query": "Activités pour regarder le ciel la nuit en Occitanie",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Ariège",
+      "Aude",
+      "Aveyron",
+      "Gard",
+      "Gers",
+      "Haute-Garonne",
+      "Hautes-Pyrénées",
+      "Hérault",
+      "Lot",
+      "Lozère",
+      "Pyrénées-Orientales",
+      "Tarn",
+      "Tarn-et-Garonne"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q10",
+    "turns": [
+     "Une randonnée dans les Pyrénées"
+    ],
+    "request": {
+     "query": "Une randonnée dans les Pyrénées",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Ariège",
+      "Hautes-Pyrénées",
+      "Pyrénées-Orientales"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q11",
+    "turns": [
+     "Un spectacle accessible en fauteuil roulant"
+    ],
+    "request": {
+     "query": "Un spectacle accessible en fauteuil roulant",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q12",
+    "turns": [
+     "Un atelier pour m'aider à trouver un emploi à Montpellier"
+    ],
+    "request": {
+     "query": "Un atelier pour m'aider à trouver un emploi à Montpellier",
+     "city": "Montpellier",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-03-13",
+     "end_date": "2026-03-13"
+    }
+   },
+   {
+    "id": "Q13",
+    "turns": [
+     "Un festival de musique dans l'Hérault cet été"
+    ],
+    "request": {
+     "query": "Un festival de musique dans l'Hérault cet été",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Hérault"
+     ],
+     "start_date": "2026-06-01",
+     "end_date": "2026-09-30"
+    }
+   },
+   {
+    "id": "Q14",
+    "turns": [
+     "Un concert de Taylor Swift à Rodez"
+    ],
+    "request": {
+     "query": "Un concert de Taylor Swift à Rodez",
+     "city": "Rodez",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-03-13",
+     "end_date": "2026-03-13"
+    }
+   },
+   {
+    "id": "Q15",
+    "turns": [
+     "Une compétition de ski nautique en Lozère"
+    ],
+    "request": {
+     "query": "Une compétition de ski nautique en Lozère",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Lozère"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   }
+  ],
+  "ministral-14b-latest": [
+   {
+    "id": "Q01",
+    "turns": [
+     "Je cherche un concert de jazz"
+    ],
+    "request": {
+     "query": "un concert de jazz",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q02",
+    "turns": [
+     "Une dégustation de vins"
+    ],
+    "request": {
+     "query": "Une dégustation de vins",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q03",
+    "turns": [
+     "Une sortie nature dans le Gard en décembre 2025"
+    ],
+    "request": {
+     "query": "Une sortie nature dans le Gard en décembre 2025",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Gard"
+     ],
+     "start_date": "2025-12-01",
+     "end_date": "2025-12-31"
+    }
+   },
+   {
+    "id": "Q04",
+    "turns": [
+     "Une exposition près de Montpellier"
+    ],
+    "request": {
+     "query": "Une exposition près de Montpellier",
+     "city": null,
+     "near_city": "Montpellier",
+     "radius_km": 20,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q05",
+    "turns": [
+     "Que faire à Toulouse ce week-end ?"
+    ],
+    "request": {
+     "query": "Que faire à Toulouse ce week-end ?",
+     "city": "Toulouse",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": "2026-03-14",
+     "end_date": "2026-03-16"
+    }
+   },
+   {
+    "id": "Q06",
+    "turns": [
+     "Des spectacles de Noël pour la fin d'année"
+    ],
+    "request": {
+     "query": "Des spectacles de Noël pour la fin d'année",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Ariège",
+      "Aude",
+      "Aveyron",
+      "Gard",
+      "Gers",
+      "Haute-Garonne",
+      "Hautes-Pyrénées",
+      "Hérault",
+      "Lot",
+      "Lozère",
+      "Pyrénées-Orientales",
+      "Tarn",
+      "Tarn-et-Garonne"
+     ],
+     "start_date": "2026-11-01",
+     "end_date": "2026-12-31"
+    }
+   },
+   {
+    "id": "Q07",
+    "turns": [
+     "Un atelier pour enfants dans le Gard en février 2026"
+    ],
+    "request": {
+     "query": "Un atelier pour enfants dans le Gard en février 2026",
+     "error": "1 validation error for SearchRequest\nend_date\n  Input should be a valid date or datetime, day value is outside expected range [type=date_from_datetime_parsing, input_value='2026-02-29', input_type=str"
+    }
+   },
+   {
+    "id": "Q08",
+    "turns": [
+     "Une activité gratuite à faire avec des enfants"
+    ],
+    "request": {
+     "query": "Une activité gratuite à faire avec des enfants",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q09",
+    "turns": [
+     "J'aime regarder le ciel la nuit, que me conseillez-vous ?"
+    ],
+    "request": {
+     "query": "Des événements pour regarder le ciel la nuit en Occitanie",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q10",
+    "turns": [
+     "Une randonnée dans les Pyrénées"
+    ],
+    "request": {
+     "query": "Une randonnée dans les Pyrénées",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Ariège",
+      "Aude",
+      "Haute-Garonne",
+      "Hautes-Pyrénées",
+      "Pyrénées-Orientales",
+      "Tarn",
+      "Tarn-et-Garonne"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q11",
+    "turns": [
+     "Un spectacle accessible en fauteuil roulant"
+    ],
+    "request": {
+     "query": "Un spectacle accessible en fauteuil roulant",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q12",
+    "turns": [
+     "Un atelier pour m'aider à trouver un emploi à Montpellier"
+    ],
+    "request": {
+     "query": "Un atelier pour m'aider à trouver un emploi à Montpellier",
+     "city": "Montpellier",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q13",
+    "turns": [
+     "Un festival de musique dans l'Hérault cet été"
+    ],
+    "request": {
+     "query": "Un festival de musique dans l'Hérault cet été",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Hérault"
+     ],
+     "start_date": "2026-06-01",
+     "end_date": "2026-08-31"
+    }
+   },
+   {
+    "id": "Q14",
+    "turns": [
+     "Un concert de Taylor Swift à Rodez"
+    ],
+    "request": {
+     "query": "Un concert de Taylor Swift à Rodez",
+     "city": "Rodez",
+     "near_city": null,
+     "radius_km": null,
+     "departments": [],
+     "start_date": null,
+     "end_date": null
+    }
+   },
+   {
+    "id": "Q15",
+    "turns": [
+     "Une compétition de ski nautique en Lozère"
+    ],
+    "request": {
+     "query": "Une compétition de ski nautique en Lozère",
+     "city": null,
+     "near_city": null,
+     "radius_km": null,
+     "departments": [
+      "Lozère"
+     ],
+     "start_date": null,
+     "end_date": null
+    }
+   }
+  ]
+ }
+}
