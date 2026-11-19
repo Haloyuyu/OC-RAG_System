@@ -136,16 +136,30 @@ def utc(value):
     ts = pd.Timestamp(value)
     return ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
 
-def metadata_filter(start=None, end=None, department=None, city=None):
-    """Filtre sur les métadonnées : événements qui chevauchent [start, end], lieu."""
+def distance_km(lat1, lon1, lat2, lon2):
+    """Distance à vol d'oiseau (formule de haversine)."""
+    lat1, lon1, lat2, lon2 = map(np.radians, (lat1, lon1, lat2, lon2))
+    a = np.sin((lat2 - lat1) / 2) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2
+    return float(6371 * 2 * np.arcsin(np.sqrt(a)))
+
+def metadata_filter(start=None, end=None, department=None, city=None, near=None):
+    """Filtre sur les métadonnées : événements qui chevauchent [start, end], lieu.
+
+    `department` : un nom ou une liste de noms ; `near` : (lat, lon, rayon en km).
+    """
     start = utc(start) if start is not None else None
     end = utc(end) if end is not None else None
+    departments = {department} if isinstance(department, str) else set(department or [])
 
     def keep(meta):
-        if department and meta.get("department") != department:
+        if departments and meta.get("department") not in departments:
             return False
-        if city and (meta.get("city") or "").lower() != city.lower():
+        if city and str(meta.get("city") or "").lower() != city.lower():  # str() : NaN dans un DataFrame
             return False
+        if near is not None:
+            lat, lon, radius_km = near
+            if meta.get("latitude") is None or distance_km(lat, lon, meta["latitude"], meta["longitude"]) > radius_km:
+                return False
         if end is not None and pd.Timestamp(meta["start"]) > end:
             return False
         if start is not None and pd.Timestamp(meta["end"]) < start:

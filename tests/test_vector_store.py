@@ -10,6 +10,7 @@ from vector_store import (
     HNSW_EF_SEARCH,
     benchmark_indexes,
     build_vector_store,
+    distance_km,
     load_vector_store,
     make_faiss_index,
     metadata_filter,
@@ -137,7 +138,7 @@ class TestSearch:
 
 class TestMetadataFilter:
     meta = {"department": "Gard", "city": "Nîmes", "start": "2025-12-05T19:00:00+00:00",
-            "end": "2025-12-07T22:00:00+00:00"}
+            "end": "2025-12-07T22:00:00+00:00", "latitude": 43.837, "longitude": 4.360}
 
     @pytest.mark.parametrize("filters, expected", [
         ({}, True),
@@ -147,9 +148,21 @@ class TestMetadataFilter:
         ({"start": "2025-12-06", "end": "2025-12-06"}, True),   # pendant l'événement
         ({"start": "2025-12-08"}, False),                        # après la fin
         ({"end": "2025-12-04"}, False),                          # avant le début
+        ({"department": ["Lot", "Gard"]}, True),
+        ({"department": ["Lot", "Aude"]}, False),
+        ({"near": (43.84, 4.36, 10)}, True),                     # à ~1 km
+        ({"near": (43.61, 3.88, 20)}, False),                    # Montpellier, à ~45 km
     ])
     def test_filter(self, filters, expected):
         assert metadata_filter(**filters)(self.meta) is expected
+
+    def test_near_excludes_events_without_coordinates(self):
+        meta = {**self.meta, "latitude": None, "longitude": None}
+        assert not metadata_filter(near=(43.84, 4.36, 10))(meta)
+
+
+def test_distance_km():
+    assert distance_km(43.6047, 1.4442, 43.6108, 3.8767) == pytest.approx(196, abs=2)  # Toulouse - Montpellier
 
 
 def test_benchmark_exact_search_has_perfect_recall():

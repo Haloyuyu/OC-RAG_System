@@ -1,0 +1,161 @@
+# Jeu de test de la recherche d'événements
+#
+# Date de référence de la démo : vendredi 13 mars 2026
+# ("ce week-end" = 14-15 mars 2026, "cet été" = été 2026).
+#
+# Champs :
+#   type         : catégorie de requête (thématique, géographique, temporelle...)
+#   question     : formulation de l'utilisateur, envoyée telle quelle au mode B
+#   constraints  : contraintes vérifiables, transformées en filtres pour le mode A
+#     theme        : description du thème attendu (pour l'annotation et RAGAS)
+#     city         : ville exacte
+#     departments  : liste de départements acceptés
+#     near         : {label, lat, lon, radius_km} — distance maximale
+#     period       : [début, fin] — l'événement doit chevaucher cette période
+#   expected     : réponse attendue en une phrase (référence donnée à RAGAS)
+#   pool_keywords: expression régulière pour trouver des candidats hors de notre
+#                  système (pooling) — ne sert PAS à juger la pertinence
+#   known_error  : erreur déjà identifiée que l'évaluation doit détecter
+
+reference_date: "2026-03-13"
+
+queries:
+  - id: Q01
+    type: thématique
+    question: "Je cherche un concert de jazz"
+    constraints:
+      theme: "concert de jazz (ou jazz manouche, swing, blues proche du jazz)"
+    expected: "Des concerts de jazz en Occitanie, avec leur date et leur lieu."
+    pool_keywords: "jazz"
+
+  - id: Q02
+    type: thématique
+    question: "Une dégustation de vins"
+    constraints:
+      theme: "dégustation de vins : domaine viticole, cave, salon ou animation œnologique"
+    expected: "Des dégustations de vin organisées par des domaines, caves ou vignerons en Occitanie."
+    pool_keywords: "dégustation.{0,40}\\bvins?\\b|\\bvins?\\b.{0,40}dégustation"
+    known_error: >-
+      Erreur 1 : le 1er résultat est une pièce de théâtre intitulée « Dégustation de vin
+      par trois meufs qui n'y connaissent rien ». La règle par mots-clés l'a jugée pertinente.
+
+  - id: Q03
+    type: combinée
+    question: "Une sortie nature dans le Gard en décembre 2025"
+    constraints:
+      theme: "sortie nature en plein air : balade, randonnée, découverte de la faune ou de la flore"
+      departments: ["Gard"]
+      period: ["2025-12-01", "2025-12-31T23:59:59"]
+    expected: "Des balades ou sorties nature dans le Gard en décembre 2025."
+    pool_keywords: "nature|balade|randonn|sentier|forêt|oiseau"
+    known_error: >-
+      Erreur 2 : filtre très sélectif, précision@5 de 0,2 ; les résultats respectent le lieu
+      et la période mais sont hors sujet (ex. « Les Journées du Climat 2025 »).
+
+  - id: Q04
+    type: géographique
+    question: "Une exposition près de Montpellier"
+    constraints:
+      theme: "exposition (art, photo, histoire, sciences...)"
+      near: {label: "Montpellier", lat: 43.6108, lon: 3.8767, radius_km: 20}
+    expected: "Des expositions à Montpellier ou à moins de 20 km."
+    pool_keywords: "exposition"
+
+  - id: Q05
+    type: temporelle
+    question: "Que faire à Toulouse ce week-end ?"
+    constraints:
+      theme: "tout événement ouvert au public (sortie, loisir, culture)"
+      city: "Toulouse"
+      period: ["2026-03-14", "2026-03-15T23:59:59"]
+    expected: "Des événements à Toulouse le samedi 14 ou le dimanche 15 mars 2026."
+    pool_keywords: "."
+
+  - id: Q06
+    type: temporelle
+    question: "Des spectacles de Noël pour la fin d'année"
+    constraints:
+      theme: "spectacle ou animation sur le thème de Noël"
+      period: ["2025-12-15", "2025-12-31T23:59:59"]
+    expected: "Des spectacles de Noël entre le 15 et le 31 décembre 2025."
+    pool_keywords: "noël"
+
+  - id: Q07
+    type: combinée
+    question: "Un atelier pour enfants dans le Gard en février 2026"
+    constraints:
+      theme: "atelier destiné aux enfants (créatif, scientifique, lecture...)"
+      departments: ["Gard"]
+      period: ["2026-02-01", "2026-02-28T23:59:59"]
+    expected: "Des ateliers pour enfants dans le Gard en février 2026."
+    pool_keywords: "atelier.{0,60}enfant|enfant.{0,60}atelier"
+
+  - id: Q08
+    type: pratique
+    question: "Une activité gratuite à faire avec des enfants"
+    constraints:
+      theme: "activité adaptée aux enfants ET gratuite (entrée libre, gratuit)"
+    expected: "Des activités gratuites adaptées aux enfants ou aux familles."
+    pool_keywords: "gratuit.{0,80}enfant|enfant.{0,80}gratuit"
+
+  - id: Q09
+    type: formulation libre
+    question: "J'aime regarder le ciel la nuit, que me conseillez-vous ?"
+    constraints:
+      theme: "astronomie : observation du ciel, des étoiles, planétarium"
+    expected: "Des soirées d'observation des étoiles ou des animations d'astronomie."
+    pool_keywords: "astronom|étoiles|ciel étoilé"
+
+  - id: Q10
+    type: géographique
+    question: "Une randonnée dans les Pyrénées"
+    constraints:
+      theme: "randonnée pédestre"
+      departments: ["Hautes-Pyrénées", "Ariège", "Pyrénées-Orientales"]
+    expected: "Des randonnées dans les départements pyrénéens (Hautes-Pyrénées, Ariège, Pyrénées-Orientales)."
+    pool_keywords: "randonn"
+
+  - id: Q11
+    type: pratique
+    question: "Un spectacle accessible en fauteuil roulant"
+    constraints:
+      theme: "spectacle (théâtre, concert, danse...) dont l'accessibilité aux personnes à mobilité réduite est indiquée"
+    expected: "Des spectacles accessibles aux personnes en fauteuil roulant."
+    pool_keywords: "fauteuil|pmr|mobilité réduite"
+
+  - id: Q12
+    type: géographique
+    question: "Un atelier pour m'aider à trouver un emploi à Montpellier"
+    constraints:
+      theme: "atelier ou rencontre d'aide à l'emploi : CV, entretien, recrutement"
+      city: "Montpellier"
+    expected: "Des ateliers d'aide à la recherche d'emploi à Montpellier."
+    pool_keywords: "emploi|recrut|cv\\b|entretien d'embauche"
+
+  - id: Q13
+    type: combinée
+    question: "Un festival de musique dans l'Hérault cet été"
+    constraints:
+      theme: "festival de musique"
+      departments: ["Hérault"]
+      period: ["2026-06-21", "2026-09-22T23:59:59"]
+    expected: "Des festivals de musique dans l'Hérault pendant l'été 2026."
+    pool_keywords: "festival"
+
+  - id: Q14
+    type: sans réponse
+    question: "Un concert de Taylor Swift à Rodez"
+    constraints:
+      theme: "concert de Taylor Swift"
+      city: "Rodez"
+    expected: "Aucun concert de Taylor Swift n'est prévu à Rodez."
+    pool_keywords: "taylor swift"
+
+  - id: Q15
+    type: sans réponse
+    question: "Une compétition de ski nautique en Lozère"
+    constraints:
+      theme: "compétition de ski nautique"
+      departments: ["Lozère"]
+    expected: "Aucune compétition de ski nautique n'est prévue en Lozère."
+    pool_keywords: "ski nautique|wakeboard"
