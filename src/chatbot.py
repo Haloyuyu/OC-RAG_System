@@ -49,7 +49,8 @@ def french_date(d):
 
 
 def chat_llm(model=CHAT_MODEL, requests_per_minute=REQUESTS_PER_MINUTE):
-    limiter = InMemoryRateLimiter(requests_per_second=requests_per_minute / 60 * 0.9,
+    # 80 % du quota : à 90 %, Mistral a renvoyé des 429 au bout d'une dizaine de questions
+    limiter = InMemoryRateLimiter(requests_per_second=requests_per_minute / 60 * 0.8,
                                   check_every_n_seconds=0.2, max_bucket_size=1)
     return ChatMistralAI(model=model, temperature=0, max_retries=6, rate_limiter=limiter)
 
