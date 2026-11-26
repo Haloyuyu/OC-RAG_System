@@ -1,4 +1,4 @@
-"""Tests du chatbot RAG, sans appel à l'API : LLM et extracteur sont remplacés par des fonctions factices."""
+"""Tests du chatbot RAG, sans appel à l'API : LLM, extracteur et trieur sont remplacés par des fonctions factices."""
 
 from datetime import date
 
@@ -11,11 +11,14 @@ from langchain_core.runnables import RunnableLambda
 from chatbot import (
     DEFAULT_RADIUS_KM,
     EventChatbot,
+    EventVerdict,
     SearchRequest,
+    Triage,
     city_places,
     distinct_events,
     event_context,
     french_date,
+    requested_period,
     search_filters,
 )
 from open_agenda import OCCITANIE_DEPARTMENTS
@@ -51,9 +54,16 @@ class FakeLLM:
         return RunnableLambda(lambda prompt: self.prompts.append(prompt.to_string()) or self.reply)
 
 
-def make_bot(store, extractor, llm=None, **kwargs):
+def fixed_triage(*rejected):
+    """Remplace le tri par le LLM : écarte les événements dont le numéro est donné, garde les autres."""
+    return RunnableLambda(lambda prompt: Triage(verdicts=[
+        EventVerdict(number=n, keep=False, reason="hors sujet") for n in rejected]))
+
+
+def make_bot(store, extractor, llm=None, triager=None, **kwargs):
     llm = llm or FakeLLM()
-    return EventChatbot(store, llm=llm.runnable(), extractor=extractor, today=TODAY, **kwargs), llm
+    return EventChatbot(store, llm=llm.runnable(), extractor=extractor, triager=triager or fixed_triage(),
+                        today=TODAY, **kwargs), llm
 
 
 def test_french_date():
@@ -145,7 +155,7 @@ def test_event_context(store):
     context = event_context(3, document)
     assert context.startswith("[3]\n")
     assert document.page_content.strip() in context
-    assert "Période exacte : du 14/03/2026 au 14/03/2026" in context
+    assert "Période exacte : le samedi 14 mars 2026" in context  # jour de la semaine écrit, pas à recalculer
     assert "Lien : https://openagenda.com/e/1" in context
 
 
@@ -173,6 +183,41 @@ class TestAsk:
         assert answer.events == []
         assert llm.prompts == []
         assert answer.text.startswith("Je n'ai trouvé aucun événement correspondant (période : à partir du 01/03/2026 ; départements : Lozère)")
+
+    def test_triage_decides_what_the_generator_sees(self, store):
+        bot, llm = make_bot(store, fixed_extractor(query="jazz"), triager=fixed_triage(1))
+        answer = bot.ask("Un concert de jazz")
+        rejected = answer.events[0][0].metadata["uid"]
+        assert [d.metadata["uid"] for d, _ in answer.kept] == [d.metadata["uid"] for d, _ in answer.events[1:]]
+        assert answer.verdicts[rejected] == (False, "hors sujet")
+        assert answer.events[0][0].metadata["title"] not in llm.prompts[0].split("Événements sélectionnés")[1]
+
+    def test_everything_rejected_gives_fixed_answer_without_generation(self, store):
+        bot, llm = make_bot(store, fixed_extractor(query="jazz"), triager=fixed_triage(1, 2, 3, 4, 5))
+        answer = bot.ask("Un concert de jazz")
+        assert answer.events and answer.kept == []
+        assert llm.prompts == []
+        assert answer.text.startswith("Parmi les événements trouvés (période : à partir du 01/03/2026), aucun ne correspond")
+
+    def test_triage_failure_keeps_everything(self, store):
+        def broken(prompt):
+            raise ValueError("sortie JSON invalide")
+        bot, _ = make_bot(store, fixed_extractor(query="jazz"), triager=RunnableLambda(broken))
+        answer = bot.ask("Un concert de jazz")
+        assert answer.kept == answer.events and answer.verdicts == {}
+
+    def test_triage_judges_the_standalone_request(self, store):
+        seen = []
+        triager = RunnableLambda(lambda prompt: seen.append(prompt.to_string()) or Triage(verdicts=[]))
+        bot, _ = make_bot(store, fixed_extractor(query="concert de jazz à Toulouse"), triager=triager)
+        bot.ask("Et à Toulouse ?")
+        assert "Demande : concert de jazz à Toulouse" in seen[0]
+
+    def test_requested_period_is_given_in_words(self, store):
+        extractor = fixed_extractor(query="jazz", start_date=date(2026, 3, 14), end_date=date(2026, 3, 15))
+        bot, llm = make_bot(store, extractor)
+        bot.ask("Du jazz ce week-end ?")
+        assert "Période demandée : du samedi 14 mars 2026 au dimanche 15 mars 2026." in llm.prompts[0]
 
     def test_extraction_failure_falls_back_to_raw_question(self, store):
         def broken(prompt):
@@ -202,3 +247,28 @@ class TestAsk:
         bot.reset()
         bot.ask("Q4")
         assert len(seen[-1]) == 2
+
+
+@pytest.mark.parametrize("start, end, expected", [
+    (date(2026, 3, 14), date(2026, 3, 15), "Période demandée : du samedi 14 mars 2026 au dimanche 15 mars 2026.\n\n"),
+    (date(2026, 6, 1), None, "Période demandée : à partir du lundi 1 juin 2026.\n\n"),
+    (None, None, ""),
+])
+def test_requested_period(start, end, expected):
+    assert requested_period(SearchRequest(query="x", start_date=start, end_date=end)) == expected
+
+
+def test_api_errors_are_not_hidden_by_the_fallbacks(store):
+    """Un quota dépassé ne doit pas se transformer en recherche sans filtres."""
+    class QuotaError(Exception):
+        pass
+
+    def quota(prompt):
+        raise QuotaError("429")
+
+    bot, _ = make_bot(store, RunnableLambda(quota))
+    with pytest.raises(QuotaError):
+        bot.ask("Un concert de jazz")
+    bot, _ = make_bot(store, fixed_extractor(query="jazz"), triager=RunnableLambda(quota))
+    with pytest.raises(QuotaError):
+        bot.ask("Un concert de jazz")

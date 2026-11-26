@@ -2,7 +2,8 @@
 
     question ──► extraction des critères (LLM, sortie structurée) ──► filtres de métadonnées
              └─► recherche sémantique filtrée (FAISS) ──► regroupement des doublons
-             └─► réponse rédigée à partir des seuls événements trouvés (LLM)
+             └─► tri des événements, garder ou écarter avec une raison (LLM, sortie structurée)
+             └─► réponse rédigée à partir des seuls événements gardés (LLM)
 """
 
 import argparse
@@ -14,6 +15,7 @@ from datetime import date, timedelta
 from typing import Literal
 
 import pandas as pd
+from langchain_core.exceptions import OutputParserException
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
@@ -36,6 +38,11 @@ K = 5                    # événements donnés au LLM
 CANDIDATES_PER_EVENT = 3  # on en cherche 3 fois plus, pour qu'il en reste K après le regroupement des doublons
 DEFAULT_RADIUS_KM = 20
 HISTORY_TURNS = 3         # échanges précédents gardés en mémoire (questions de suivi)
+
+# Sortie du LLM illisible (JSON invalide, champ hors schéma : la ValidationError de Pydantic est une ValueError).
+# Seules ces erreurs ont un repli ; une erreur d'API (quota, abonnement) remonte, au lieu de dégrader la recherche
+# en silence (sans filtres).
+MALFORMED_OUTPUT = (OutputParserException, ValueError)
 
 DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -164,42 +171,83 @@ def distinct_events(results, k):
     return kept[:k]
 
 
+def event_period(meta):
+    """Dates en toutes lettres, avec le jour de la semaine : le LLM n'a pas à le recalculer (erreur de Q05)."""
+    start = pd.Timestamp(meta["start"]).tz_convert("Europe/Paris").date()
+    end = pd.Timestamp(meta["end"]).tz_convert("Europe/Paris").date()
+    return f"le {french_date(start)}" if start == end else f"du {french_date(start)} au {french_date(end)}"
+
+
 def event_context(number, doc):
     """Ce que le LLM voit d'un événement : le passage trouvé, les dates exactes (avec l'année) et le lien."""
     meta = doc.metadata
-    start = pd.Timestamp(meta["start"]).tz_convert("Europe/Paris")
-    end = pd.Timestamp(meta["end"]).tz_convert("Europe/Paris")
-    lines = [f"[{number}]", doc.page_content.strip(), f"Période exacte : du {start:%d/%m/%Y} au {end:%d/%m/%Y}"]
+    lines = [f"[{number}]", doc.page_content.strip(), f"Période exacte : {event_period(meta)}"]
     if meta.get("url"):
         lines.append(f"Lien : {meta['url']}")
     return "\n".join(lines)
 
 
-# --- 3. Génération ---
+def requested_period(request):
+    """La période demandée en toutes lettres, pour le rédacteur ; vide si l'utilisateur n'en a pas donné."""
+    if request.start_date and request.end_date:
+        return f"Période demandée : du {french_date(request.start_date)} au {french_date(request.end_date)}.\n\n"
+    if request.start_date:
+        return f"Période demandée : à partir du {french_date(request.start_date)}.\n\n"
+    if request.end_date:
+        return f"Période demandée : jusqu'au {french_date(request.end_date)}.\n\n"
+    return ""
+
+
+# --- 3. Tri des événements ---
+# Séparé de la rédaction : la v2 triait ET rédigeait en un seul appel, et ministral-14b écartait 18 événements
+# jugés pertinents par l'humain, tout en laissant passer le piège du titre. Un tri explicite, événement par
+# événement et avec une raison, se contrôle et se mesure directement contre les annotations.
+
+class EventVerdict(BaseModel):
+    number: int = Field(description="Numéro de l'événement, indiqué entre crochets dans la liste.")
+    keep: bool = Field(description="true si l'événement répond à la demande, false sinon.")
+    reason: str = Field(description="La raison, en une courte phrase.")
+
+
+class Triage(BaseModel):
+    """Décision pour chaque événement de la liste."""
+
+    verdicts: list[EventVerdict]
+
+
+TRIAGE_PROMPT = ChatPromptTemplate.from_messages([
+    ("system",
+     "Tu tries des événements trouvés par un moteur de recherche, avant de les proposer à un utilisateur.\n"
+     "Pour CHAQUE événement numéroté, décide s'il répond à la demande :\n"
+     "- keep = true si son thème correspond à ce que cherche l'utilisateur, même s'il propose d'autres "
+     "activités en plus (un concert suivi d'un repas reste un concert) ;\n"
+     "- keep = false si son thème est différent. Juge sur la description et pas seulement sur le titre : "
+     "un spectacle intitulé « Le Marché » n'est pas un marché.\n"
+     "Le lieu et les dates ont déjà été vérifiés par le moteur de recherche : ne les prends pas en compte.\n"
+     "Si la demande pose une exigence (gratuité, accessibilité, public…) que la fiche ne confirme pas, garde "
+     "l'événement : la réponse le signalera."),
+    ("human", "Demande : {question}\n\nÉvénements :\n\n{context}"),
+])
+
+
+# --- 4. Rédaction ---
 
 ANSWER_PROMPT = ChatPromptTemplate.from_messages([
     ("system",
-     # Pas de date du jour ici : ministral-14b la prenait pour la date demandée et écartait tous les événements
-     # d'une autre date. La période est déjà garantie par les filtres de la recherche.
+     # Pas de date du jour ici : ministral-14b la prenait pour la date demandée. La période demandée, elle, est
+     # donnée en toutes lettres quand l'utilisateur en a précisé une, et chaque fiche porte ses dates exactes.
      "Tu es l'assistant d'une plateforme de sorties en Occitanie.\n"
-     "Tu réponds en français, en vouvoyant l'utilisateur, uniquement à partir des événements fournis avec la question.\n"
+     "Tu réponds en français, en vouvoyant l'utilisateur, uniquement à partir des événements fournis.\n"
      "Règles :\n"
      "1. N'invente rien : ni événement, ni date, ni lieu, ni prix, ni lien. Si une information manque, ne la donne pas.\n"
-     "2. Les événements fournis ont déjà été sélectionnés pour le lieu et la période demandés : ne les écarte "
-     "jamais à cause de leur date ou de leur lieu.\n"
-     "3. Présente TOUS les événements dont le thème correspond à la demande, même s'ils proposent d'autres "
-     "activités en plus (un concert suivi d'un repas reste un concert). N'écarte que ceux dont le thème est "
-     "différent, en lisant la description et pas seulement le titre. Si la question pose une exigence précise "
-     "(public, gratuité, accessibilité…) et que la fiche ne l'indique pas, présente l'événement en le signalant.\n"
-     "4. Si aucun ne convient, dis-le simplement et suggère d'élargir la recherche (dates, lieu), "
-     "sans citer de lieu, d'événement ni de site absent de la liste.\n"
-     "5. Pour chaque événement retenu : titre en gras, date(s), lieu, une phrase de description, "
-     "conditions ou prix s'ils sont indiqués, et le lien.\n"
-     "6. Sois concis : une phrase d'introduction, puis une liste."),
+     "2. Présente TOUS les événements fournis : ils ont déjà été choisis pour répondre à la demande.\n"
+     "3. Pour chaque événement : titre en gras, date(s) recopiées de la ligne « Période exacte », lieu, une phrase "
+     "de description, conditions ou prix s'ils sont indiqués, et le lien.\n"
+     "4. Si la question pose une exigence (gratuité, accessibilité, public…) que la fiche ne confirme pas, "
+     "signale-le pour l'événement concerné.\n"
+     "5. Sois concis : une phrase d'introduction, puis une liste."),
     MessagesPlaceholder("history"),
-    # Les critères appliqués ne sont pas répétés ici : un petit modèle les revérifie (mal) et écarte de bons
-    # résultats, alors que les filtres les garantissent déjà. Chaque fiche porte ses dates et son lieu exacts.
-    ("human", "{question}\n\nÉvénements trouvés :\n\n{context}"),
+    ("human", "{question}\n\n{period}Événements sélectionnés :\n\n{context}"),
 ])
 
 
@@ -209,16 +257,21 @@ class ChatbotAnswer:
     text: str
     request: SearchRequest
     criteria: list[str]
-    events: list = field(default_factory=list)  # (Document, score) donnés au LLM
+    events: list = field(default_factory=list)    # (Document, score) trouvés par la recherche
+    kept: list = field(default_factory=list)      # (Document, score) gardés au tri, donnés au rédacteur
+    verdicts: dict = field(default_factory=dict)  # uid -> (gardé ?, raison)
 
 
 class EventChatbot:
-    def __init__(self, store, llm=None, extractor=None, today=None, k=K, history_turns=HISTORY_TURNS):
-        """`llm` extrait les critères (sortie structurée) et rédige la réponse ; `extractor` le remplace pour l'extraction."""
+    def __init__(self, store, llm=None, extractor=None, triager=None, today=None, k=K, history_turns=HISTORY_TURNS):
+        """`llm` extrait les critères, trie les événements (sorties structurées) et rédige la réponse.
+
+        `extractor` et `triager` le remplacent pour l'extraction et pour le tri (tests).
+        """
         self.store = store
         self.llm = llm or chat_llm()
-        extractor = extractor or self.llm.with_structured_output(SearchRequest)
-        self.extractor = EXTRACTION_PROMPT | extractor
+        self.extractor = EXTRACTION_PROMPT | (extractor or self.llm.with_structured_output(SearchRequest))
+        self.triager = TRIAGE_PROMPT | (triager or self.llm.with_structured_output(Triage))
         self.generator = ANSWER_PROMPT | self.llm | StrOutputParser()
         self.today = today or date.today()
         self.k = k
@@ -236,7 +289,7 @@ class EventChatbot:
         try:
             return self.extractor.invoke({"question": question, "history": self._recent_history(),
                                           "today": french_date(self.today), "today_iso": self.today.isoformat()})
-        except Exception:  # sortie mal formée : on cherche avec la question brute, sans filtre de lieu ni de période
+        except MALFORMED_OUTPUT:  # sortie mal formée : on cherche avec la question brute, sans filtre de lieu ni de période
             return SearchRequest(query=question)
 
     def retrieve(self, request):
@@ -244,18 +297,40 @@ class EventChatbot:
         results = search_events(self.store, request.query, k=self.k * CANDIDATES_PER_EVENT, **filters)
         return distinct_events(results, self.k), criteria
 
+    def triage(self, request, events):
+        """Événements gardés, et le verdict de chacun. On juge la demande reformulée (autonome), pas la
+        question brute : « Et à Montpellier ? » n'a de sens qu'avec l'échange précédent."""
+        context = "\n\n".join(event_context(i, doc) for i, (doc, _) in enumerate(events, 1))
+        try:
+            result = self.triager.invoke({"question": request.query, "context": context})
+            by_number = {v.number: v for v in result.verdicts}
+        except MALFORMED_OUTPUT:  # tri illisible : on garde tout, le rédacteur présente les événements trouvés
+            return list(events), {}
+        kept, verdicts = [], {}
+        for i, (doc, score) in enumerate(events, 1):
+            verdict = by_number.get(i)
+            keep = verdict is None or verdict.keep  # événement oublié par le LLM : gardé
+            verdicts[doc.metadata["uid"]] = (keep, verdict.reason if verdict else "pas de verdict : gardé")
+            if keep:
+                kept.append((doc, score))
+        return kept, verdicts
+
     def ask(self, question):
         request = self.extract(question)
         events, criteria = self.retrieve(request)
-        if events:
-            context = "\n\n".join(event_context(i, doc) for i, (doc, _) in enumerate(events, 1))
+        kept, verdicts = self.triage(request, events) if events else ([], {})
+        if kept:
+            context = "\n\n".join(event_context(i, doc) for i, (doc, _) in enumerate(kept, 1))
             text = self.generator.invoke({"question": question, "history": self._recent_history(),
-                                          "context": context})
+                                          "period": requested_period(request), "context": context})
+        elif events:  # tout écarté au tri : message fixe, plutôt que de laisser le LLM improviser
+            text = (f"Parmi les événements trouvés ({' ; '.join(criteria)}), aucun ne correspond à votre demande. "
+                    "Essayez de la formuler autrement, ou d'élargir la période ou la zone de recherche.")
         else:  # rien ne passe les filtres : inutile d'appeler le LLM
             text = (f"Je n'ai trouvé aucun événement correspondant ({' ; '.join(criteria)}). "
                     "Essayez d'élargir la période ou la zone de recherche.")
         self.history += [HumanMessage(question), AIMessage(text)]
-        return ChatbotAnswer(question, text, request, criteria, events)
+        return ChatbotAnswer(question, text, request, criteria, events, kept, verdicts)
 
 
 # --- Interface en ligne de commande ---
