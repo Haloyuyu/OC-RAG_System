@@ -1,0 +1,54 @@
+query_id,uid,titre,pertinence,commentaire
+Q01,37085071,Jam Jazz,1,"jam session (bœuf) mêlant jazz et variétés, plutôt qu'un concert de jazz"
+Q01,59018583,CONCERT,1,"élèves du conservatoire : jazz mêlé de musiques actuelles (règle 3, doute -> note basse)"
+Q01,96855032,Concert : “Yellbow”,2,jazz New Orleans
+Q01,98552246,Concert,2,jazz et musiques improvisées (résumé et mots-clés)
+Q02,22228414,Dégustation de Romanum Vinum,2,dégustation dans la cave d'un domaine
+Q02,38254577,Initiation et découverte de l’appellation Saint-Chinian,2,dégustation commentée à la Maison des Vins
+Q02,6617547,"Visite commentée du sentier de découverte, de la cave et dégustation",2,visite de domaine avec dégustation annoncée
+Q03,65159268,IA & Tourisme : après les prompts... on passe à la vitesse supérieure,0,journée professionnelle sur l'IA
+Q03,69293943,Tech The Futur,0,événement technologique
+Q03,71829677,"L'Hirondelle, espace culturel itinérant revient en plein hiver !",0,"espace culturel (ateliers, spectacle), pas une sortie nature"
+Q04,43605566,Exposition : 1+1=11 de Fabien Verschaere x Centre Pompidou,2,exposition à Montpellier
+Q04,50568270,Visites flash de l'exposition Être ici | Maintenant | Partout,2,visite d'une exposition au MO.CO. (Montpellier)
+Q04,61387810,Veillée-Projection,0,"soirée de projection d'un duo en résidence, pas une exposition (doute 0/1 -> note basse)"
+Q04,71964299,"Visite et Médiation autour de l'exposition ""TOUT DOIT DISPARAITRE, terrains à rendre""",2,visite d'une exposition à Montpellier
+Q05,6157251,Parcours humour et fantaisie,2,"visite familiale au Musée des Augustins, période qui couvre le 14-15 mars (règle 2)"
+Q05,83726820,"[SCROLL !] ""Chut ! Le podcast des bibliothèques de Toulouse Métropole""",2,"festival Scroll ! à la médiathèque José Cabanis, jusqu'au 15 mars"
+Q06,17529889,"Et toi, comment tu te sens ?",0,exposition sur les émotions
+Q06,28186451,Rêve ta ville • Soia et l'équipe d'ARTO,0,exposition photographique
+Q06,42903038,Les Cinéphiles anonymes,0,club de discussion sur le cinéma
+Q06,43795049,Spectacle musical TOP 80,0,cabaret années 80 sans lien avec Noël
+Q06,49949471,Choeur ZINGARO,0,chants tziganes (atelier de chœur annuel)
+Q07,36913976,Atelier : fabrication de marionnettes à doigts,2,"atelier 4-7 ans, Gard, 24 février"
+Q07,74153718,Atelier : création d’attrape-rêves,2,"atelier 8-12 ans, Gard, 24 février"
+Q07,779458,Un épouvantail au jardin,2,"atelier enfants, Alès, 24 février"
+Q08,13341191,Semaine sans écrans de loisirs,2,"gratuit écrit ; organisée par une association de parents d'élèves, pour les enfants"
+Q08,37535832,Atelier de Pâques,2,animation gratuite pour enfants dès 6 ans
+Q08,43139785,Visite libre : jardin avec vues,1,payant (2 € pour les 4-13 ans) : la gratuité n'est pas respectée
+Q08,61308873,Bébés joueurs,2,"atelier 0-3 ans, entrée libre"
+Q08,86392807,LES JARDINIers.ères DE LA LECTURE,2,"enfants et familles, gratuit"
+Q09,36672618,Le jour de la nuit : à la découverte de la biodiversité nocturne,0,biodiversité nocturne et écosystème : pas d'observation du ciel annoncée (doute 0/1 -> note basse)
+Q09,5082920,Et si un manuscrit médiéval pouvait encore nous parler du ciel d’aujourd’hui ?,2,"fiche pauvre ; vérifié sur la description complète : observation de la Lune et du ciel profond au télescope"
+Q09,61847774,CÉVENNES - Spectacle Déployer la nuit,1,"concert à la belle étoile : thème voisin, pas d'observation du ciel"
+Q10,40489987,Fermes en Fête le 6&7 juin à la Coma Llarga,0,portes ouvertes d'une ferme
+Q10,72409954,La Gourgue d'Asque,2,"marche guidée, mots-clés randonnée, Hautes-Pyrénées"
+Q10,73215493,Balade de l’émerveillement à 2 voix,1,"balade culturelle (histoire, créativité) : voisin d'une randonnée"
+Q11,22926709,Figure.S,1,"spectacle ; mot-clé « culture et handicap », mais l'accès en fauteuil n'est pas écrit"
+Q11,28411405,Soirée de présentation de la saison culturelle 26-27,0,"présentation de saison, pas un spectacle (l'accessibilité « handicap moteur » est indiquée dans la fiche complète)"
+Q11,57213360,[Espace Roguet] Dès que possible rejoignez la route en surbrillance - Ultra Lux Météores,1,spectacle ; accessibilité non indiquée
+Q11,9477486,[Espace Roguet] L’empreinte de l’ange - Compagnie Samuel Mathieu,2,"spectacle ; vérifié sur la description complète : rubrique accessibilité pour les personnes à mobilité réduite"
+Q12,36432437,Atelier de préparation au salon Handijob 2026,2,"atelier emploi à Montpellier (salon emploi et handicap, ouvert)"
+Q12,77026153,Dynamique emploi : faire le point et passer à l'action,2,atelier collectif de recherche d'emploi à Montpellier
+Q12,93179608,ATELIER DYNAMISATION RESERVE AUX PERSONNES EN SITUATION D 'HANDICAP,1,"atelier emploi, mais réservé à un public restreint"
+Q13,14683697,Musique médiévale à la salle Pétrarque,1,"concert, pas un festival"
+Q13,40364524,Musique et saveurs avec Saoul & Pepper et Welo,1,"deux concerts gratuits avec les commerçants, pas un festival"
+Q13,62686486,QG en Terrasse & 3 concerts,1,"après-midi de 3 concerts, pas un festival"
+Q13,63588185,live in Balaruc par SOL'n 7,1,"concert d'un duo, pas un festival"
+Q13,67739406,Occitanià en Musica - Total Festum,1,"plusieurs groupes (bal trad) dans le cadre de Total Festum, fête des cultures occitanes : proche d'un festival (doute 1/2 -> note basse)"
+Q14,46760156,Atelier créatif sur le thème des oiseaux avec Claire Cassat,0,atelier créatif
+Q14,8351905,Soirée jeux à la Ludothèque,0,soirée jeux
+Q15,17163736,Ouverture du domaine des Choisinets et Fresque du climat,0,visite de domaine et atelier climat
+Q15,36563982,La Reine vs. Blanche-Neige,0,conte participatif
+Q15,78970891,CÉVENNES - La nuit révélée,0,escape game et observation du ciel
+Q15,79570424,Le Souffle du Berger,0,concert sur le pastoralisme

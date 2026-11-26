@@ -1,0 +1,1284 @@
+{
+ "3ca1ee013e96f90e4a89d894822e8838e983598eb424c335ba747af19ebdf573": {
+  "id": "Q01",
+  "type": "thématique",
+  "today": "2026-03-13",
+  "turns": [
+   "Je cherche un concert de jazz"
+  ],
+  "request": {
+   "query": "Je cherche un concert de jazz",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026"
+  ],
+  "events": [
+   {
+    "uid": "59018583",
+    "title": "CONCERT",
+    "city": "Rousson",
+    "url": "https://openagenda.com/ales-agglomeration/events/concert-3020440",
+    "score": 0.8545,
+    "context": "[1]\nTitre : CONCERT\nDates : Mardi 30 juin, 21h00\nLieu : Auditorium de Rousson, Espace Jean-Jaurès, 30340 Rousson, Rousson, Gard\nRésumé : Jazz & musiques actuelles\nDescription : Atelier Jazz & groupe vocal de musiques actuelles dirigés par Jean-Marie Sion.\nMots-clés : jazz, groupe vocal, musiques actuelles, conservatoire Maurice André, Alès\nOrganisateur : Conservatoire Maurice André\nConditions : Sur réservation\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mardi 30 juin 2026\nLien : https://openagenda.com/ales-agglomeration/events/concert-3020440",
+    "kept": true,
+    "reason": "C’est un concert incluant du jazz."
+   },
+   {
+    "uid": "91145736",
+    "title": "Concert de jazz",
+    "city": "Gaillac",
+    "url": "https://openagenda.com/ndm-2026-occitanie/events/concert-de-jazz-5929169",
+    "score": 0.8481,
+    "context": "[2]\nTitre : Concert de jazz\nDates : Samedi 23 mai, 20h00\nLieu : Musée de l'Abbaye Saint-Michel, Place Saint-Michel, 81600 Gaillac, France, Gaillac, Tarn\nRésumé : Au musée de l'Abbaye Saint-Michel, vous serez plongés dans une ambiance cosy. Vous découvrirez les collections du musée sur un air de Jazz, en présence d'un saxophoniste et d’un contrebassiste.\nDescription : Au musée de l'Abbaye Saint-Michel, vous serez plongés dans une ambiance cosy. Vous découvrirez les collections du musée sur un air de Jazz, en présence d'un saxophoniste et d’un contrebassiste.\nOrganisateur : Nuit européenne des musées 2026 : Occitanie\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap moteur']\nPériode exacte : le samedi 23 mai 2026\nLien : https://openagenda.com/ndm-2026-occitanie/events/concert-de-jazz-5929169",
+    "kept": true,
+    "reason": "C’est un concert de jazz."
+   },
+   {
+    "uid": "37085071",
+    "title": "Jam Jazz",
+    "city": "Castanet-Tolosan",
+    "url": "https://openagenda.com/mervilla/events/jam-jazz-5035039",
+    "score": 0.848,
+    "context": "[3]\nTitre : Jam Jazz\nDates : 1 et 15 octobre\nLieu : Le Grenier, 16 bis avenue de Toulouse - 31320 Castanet Tolosan, 16 bis avenue de Toulouse - 31320 Castanet Tolosan, Castanet-Tolosan, Haute-Garonne\nRésumé : Musique Jazz et \"variétés\"\nDescription : Jam Jazz chanson française/ variété / jazz Comme tous les 1er et 3ème jeudis de chaque mois, découvrez des musicien·nes diverses réuni·es le temps d'une soirée musicale variée ! Venez écouter et vous régaler les oreilles, et pourquoi pas si vous êtes vous même musicien·ne, vous mêler aux artistes du jour... • Bar dès 18h • Restauration sur place avec Colibris • Vous pouvez aussi apportez vos repas mais merci de faire attention à vos déchets, privilégiez le \"non jetable\", vous serez en accord ;) Retrouvez toute notre programmation ici\nMots-clés : Le Grenier, Asso Ressources, chansons française, Jam Jazz mensuelle, Boeuf Jazz, bimensuel\nOrganisateur : Agenda de la Ville de Castanet-Tolosan\nConditions : Gratuit\nÂge : à partir de 3 ans\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap moteur']\nPériode exacte : du jeudi 1 octobre 2026 au jeudi 15 octobre 2026\nLien : https://openagenda.com/mervilla/events/jam-jazz-5035039",
+    "kept": true,
+    "reason": "Jam Jazz, soirée musicale centrée sur le jazz."
+   },
+   {
+    "uid": "98552246",
+    "title": "Concert",
+    "city": "Sainte-Croix-de-Caderle",
+    "url": "https://openagenda.com/ales-agglomeration/events/concert-9590035",
+    "score": 0.8471,
+    "context": "[4]\nTitre : Concert\nDates : Samedi 8 août, 18h30\nLieu : Chapelle, La Chapelle, 30460 Sainte-Croix-de-Caderle, Sainte-Croix-de-Caderle, Gard\nRésumé : Jazz et musiques improvisées\nMots-clés : Jazz, Concert, Musique\nOrganisateur : Alès Agglomération\nMode : Sur place\nStatut : Programmé\nPériode exacte : le samedi 8 août 2026\nLien : https://openagenda.com/ales-agglomeration/events/concert-9590035",
+    "kept": true,
+    "reason": "Concert avec du jazz et musiques improvisées."
+   },
+   {
+    "uid": "96855032",
+    "title": "Concert : “Yellbow”",
+    "city": "La Grand-Combe",
+    "url": "https://openagenda.com/ales-agglomeration/events/concert-yellbow",
+    "score": 0.8459,
+    "context": "[5]\nTitre : Concert : “Yellbow”\nDates : Jeudi 30 juillet, 21h00\nLieu : Espace Frida Kahlo, 1 rue des Tuileries, 30110 La Grand-Combe, La Grand-Combe, Gard\nRésumé : Jazz New Orleans.\nMots-clés : Jazz, Concert, Musique\nOrganisateur : Alès Agglomération\nConditions : Prix libre\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le jeudi 30 juillet 2026\nLien : https://openagenda.com/ales-agglomeration/events/concert-yellbow",
+    "kept": true,
+    "reason": "Concert de jazz New Orleans."
+   }
+  ],
+  "answer": "Voici une sélection de concerts de jazz programmés en Occitanie :\n\n- **CONCERT** – le mardi 30 juin 2026 – Auditorium de Rousson, Espace Jean‑Jaurès, 30340 Rousson (Gard) – Atelier Jazz et groupe vocal de musiques actuelles dirigés par Jean‑Marie Sion. Condition : sur réservation. [En savoir plus](https://openagenda.com/ales-agglomeration/events/concert-3020440)\n\n- **Concert de jazz** – le samedi 23 mai 2026 – Musée de l’Abbaye Saint‑Michel, Place Saint‑Michel, 81600 Gaillac (Tarn) – Découverte des collections du musée accompagnée d’un saxophoniste et d’un contrebassiste. Accessibilité : handicap moteur. [En savoir plus](https://openagenda.com/ndm-2026-occitanie/events/concert-de-jazz-5929169)\n\n- **Jam Jazz** – du jeudi 1 octobre 2026 au jeudi 15 octobre 2026 – Le Grenier, 16 bis avenue de Toulouse, 31320 Castanet‑Tolosan (Haute‑Garonne) – Soirées mensuelles de jazz, variété et chanson française où le public peut également monter sur scène. Gratuit, à partir de 3 ans. [En savoir plus](https://openagenda.com/mervilla/events/jam-jazz-5035039)\n\n- **Concert** – le samedi 8 août 2026 – Chapelle, La Chapelle, 30460 Sainte‑Croix‑de‑Caderle (Gard) – Concert de jazz et musiques improvisées. [En savoir plus](https://openagenda.com/ales-agglomeration/events/concert-9590035)\n\n- **Concert : “Yellbow”** – le jeudi 30 juillet 2026 – Espace Frida Kahlo, 1 rue des Tuileries, 30110 La Grand‑Combe (Gard) – Jazz New Orleans. Prix libre, inscription requise. [En savoir plus](https://openagenda.com/ales-agglomeration/events/concert-yellbow)",
+  "seconds": 10.9
+ },
+ "c5fc70f4eb2ed00985b51139d5481062fa13b7f86b2a261ba0f0f2ed8209fba5": {
+  "id": "Q02",
+  "type": "thématique",
+  "today": "2026-03-13",
+  "turns": [
+   "Une dégustation de vins"
+  ],
+  "request": {
+   "query": "Une dégustation de vins",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026"
+  ],
+  "events": [
+   {
+    "uid": "22228414",
+    "title": "Dégustation de Romanum Vinum",
+    "city": "Beaucaire",
+    "url": "https://openagenda.com/jea-2026/events/degustation-de-romanum-vinum-4443621",
+    "score": 0.8438,
+    "context": "[1]\nTitre : Dégustation de Romanum Vinum\nDates : 13 et 14 juin\nLieu : Mas des Tourelles, 4294 Route de Saint-gilles, 30300 Beaucaire, France, Beaucaire, Gard\nRésumé : Place à la dégustation. Osez goûter des vins élaborés selon des recettes d'auteurs latins dans notre cave gallo-romaine reconstituée. laissez-vous surprendre par des saveurs héritées directement de…\nDescription : Place à la dégustation. Osez goûter des vins élaborés selon des recettes d'auteurs latins dans notre cave gallo-romaine reconstituée. laissez-vous surprendre par des saveurs héritées directement de l'Antiquité. C'est un voyage sensoriel, gustatif et historique qui vous attend au Mas des Tourelles!\nOrganisateur : Journées européennes de l’archéologie 2026 - France\nConditions : Dernière dégustation 45 minutes avant l'heure de fermeture\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap moteur']\nPériode exacte : du samedi 13 juin 2026 au dimanche 14 juin 2026\nLien : https://openagenda.com/jea-2026/events/degustation-de-romanum-vinum-4443621",
+    "kept": true,
+    "reason": "Propose une dégustation de vins dans une cave gallo‑romaine, donc correspond."
+   },
+   {
+    "uid": "12285437",
+    "title": "Dégustation des vins du domaine en biodynamie",
+    "city": "Cahuzac-sur-Vère",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/degustation-des-vins-du-domaine-en-biodynamie-8795948",
+    "score": 0.8412,
+    "context": "[2]\nTitre : Dégustation des vins du domaine en biodynamie\nDates : 19 et 20 septembre\nLieu : Château de Mayragues, 332 Chemin de Mayragues 81140 Castelnau de Montmiral, Cahuzac-sur-Vère, Tarn\nRésumé : Vous pourrez déguster gratuitement les vins du domaine : blancs, rouges, doux et effervillants élaborés selon la méthode ancestrale.\nDescription : Vous pourrez déguster gratuitement les vins du domaine : blancs, rouges, doux et effervillants élaborés selon la méthode ancestrale. Depuis plus de 20 ans, la culture de la vigne et la vinification sont menées selon les principes de l’agriculture biodynamique.\nOrganisateur : Journées européennes du patrimoine 2026 - Occitanie\nConditions : Gratuit. Sans réservation.\nMode : Sur place\nStatut : Programmé\nPériode exacte : du samedi 19 septembre 2026 au dimanche 20 septembre 2026\nLien : https://openagenda.com/jep-2026-occitanie/events/degustation-des-vins-du-domaine-en-biodynamie-8795948",
+    "kept": true,
+    "reason": "Offre une dégustation gratuite de vins du domaine, correspond."
+   },
+   {
+    "uid": "72924700",
+    "title": "Grande dégustation des vins des terroirs cévenols",
+    "city": "Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/grande-degustation-des-vins-des-terroirs-cevenols",
+    "score": 0.841,
+    "context": "[3]\nTitre : Grande dégustation des vins des terroirs cévenols\nDates : Mercredi 10 juin, 19h00\nLieu : Les Châtaigniers, 35 rue Soubeyranne, 30100 Alès, Alès, Gard\nRésumé : Dégustations avec une quinzaine de domaines, cocktail dinatoire, grillades.\nDescription : Au profit des œuvres sociales du Lions Club Alès Vallées des Gardons.\nOrganisateur : Alès Agglomération\nConditions : 25 €\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mercredi 10 juin 2026\nLien : https://openagenda.com/ales-agglomeration/events/grande-degustation-des-vins-des-terroirs-cevenols",
+    "kept": true,
+    "reason": "Comprend une grande dégustation de vins, même avec cocktail, correspond."
+   },
+   {
+    "uid": "38254577",
+    "title": "Initiation et découverte de l’appellation Saint-Chinian",
+    "city": "Saint-Chinian",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/initiation-et-decouverte-de-lappellation-saint-chinian",
+    "score": 0.8407,
+    "context": "[4]\nTitre : Initiation et découverte de l’appellation Saint-Chinian\nDates : 19 et 20 septembre\nLieu : Maison des Vins de Saint-Chinian, 1 avenue Charles Trenet 34360 Saint-Chinian, Saint-Chinian, Hérault\nDescription : Partez à la découverte des vins de l’appellation à travers une dégustation commentée mettant en lumière les caractéristiques de chaque cuvée et les spécificités des différents terroirs qui composent son aire de production. Cette rencontre sera également l’occasion de mieux comprendre l’histoire de l’appellation, son implantation géographique, son terroir ainsi que les influences climatiques qui façonnent le vignoble, notamment le rôle des principaux courants d’air sur la qualité des raisins. Les grandes étapes qui ont marqué son évolution et sa reconnaissance seront également présentées. Entre découverte sensorielle et transmission de connaissances, cette dégustation vous permettra d’apprécier toute la richesse et la diversité des vins de l’appellation, tout en approfondissant votre compréhension des liens entre le terroir, le climat et les caractéristiques des vins.\nOrganisateur : Journées européennes du patrimoine 2026 - Occitanie\nPériode exacte : du samedi 19 septembre 2026 au dimanche 20 septembre 2026\nConditions : Gratuit. Sans réservation. Accueil tout au long de la journée sur les horaires d’ouvertures. Au-delà de 10 personnes merci de prendre contact auprès de la boutique.\nLien : https://openagenda.com/jep-2026-occitanie/events/initiation-et-decouverte-de-lappellation-saint-chinian",
+    "kept": true,
+    "reason": "Inclut une dégustation commentée des vins de l’appellation, correspond."
+   },
+   {
+    "uid": "6617547",
+    "title": "Visite commentée du sentier de découverte, de la cave et dégustation",
+    "city": "Villeneuve-lès-Maguelone",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/visite-du-sentier-de-decouverte-de-la-cave-et-degustation",
+    "score": 0.834,
+    "context": "[5]\nTitre : Visite commentée du sentier de découverte, de la cave et dégustation\nDates : Samedi 19 septembre, 11h00\nLieu : Domaine du Chapitre, 170 boulevard du Chapitre, 34750 Villeneuve-lès-Maguelone, Villeneuve-lès-Maguelone, Hérault\nRésumé : Rendez-vous à 11h dans la cour du Domaine. Nous commencerons par une petite balade commentée, le long du sentier de découverte que nous avons créé sur la parcelle de vigne qui fait face à nos Nous le…\nDescription : Rendez-vous à 11h dans la cour du Domaine. Nous commencerons par une petite balade commentée, le long du sentier de découverte que nous avons créé sur la parcelle de vigne qui fait face à nos bâtiments. Nous présenterons les panneaux illustrés installés le long du parcours, qui racontent l'histoire du Domaine, l'évolution récente des pratiques viticoles et notre volonté de développer une viticulture durable respectueuse de son environnement. Puis direction notre cave pour une visite guidée. Vous pourrez déguster la vendange 2026 encore en cuve et découvrir notre nouveauté : le Floréal, un vin blanc fruité et séducteur ! Il y aura aussi du jus de raisin pour les amateurs. Nous terminerons par un moment convivial autour d’un verre.\nPériode exacte : le samedi 19 septembre 2026\nConditions : Gratuit - 40 personnes maximum - Le sentier n'est pas accessible au PMR mais la cave oui. Sur réservation.\nLien : https://openagenda.com/jep-2026-occitanie/events/visite-du-sentier-de-decouverte-de-la-cave-et-degustation",
+    "kept": true,
+    "reason": "Propose une dégustation de vin après visite, correspond."
+   }
+  ],
+  "answer": "Voici une sélection d’événements de dégustation de vins en Occitanie :\n\n- **Dégustation de Romanum Vinum** – du samedi 13 juin 2026 au dimanche 14 juin 2026 – Mas des Tourelles, 4294 Route de Saint‑gilles, 30300 Beaucaire (Gard). Voyage sensoriel dans une cave gallo‑romaine reconstituée où vous goûterez des vins d’inspiration latine. Condition : dernière dégustation 45 min avant la fermeture. Accessibilité : handicap moteur. [En savoir plus](https://openagenda.com/jea-2026/events/degustation-de-romanum-vinum-4443621)\n\n- **Dégustation des vins du domaine en biodynamie** – du samedi 19 septembre 2026 au dimanche 20 septembre 2026 – Château de Mayragues, 332 Chemin de Mayragues, 81140 Castelnau de Montmiral (Cahuzac‑sur‑Vère, Tarn). Dégustation gratuite de vins blancs, rouges, doux et effervescents élaborés selon une méthode ancestrale. Condition : gratuit, sans réservation. [En savoir plus](https://openagenda.com/jep-2026-occitanie/events/degustation-des-vins-du-domaine-en-biodynamie-8795948)\n\n- **Grande dégustation des vins des terroirs cévenols** – le mercredi 10 juin 2026 – Les Châtaigniers, 35 rue Soubeyranne, 30100 Alès (Gard). Une quinzaine de domaines proposent une dégustation accompagnée d’un cocktail dînatoire et de grillades, au profit du Lions Club Alès Vallées des Gardons. Condition : 25 € (inscription requise). [En savoir plus](https://openagenda.com/ales-agglomeration/events/grande-degustation-des-vins-des-terroirs-cevenols)\n\n- **Initiation et découverte de l’appellation Saint‑Chinian** – du samedi 19 septembre 2026 au dimanche 20 septembre 2026 – Maison des Vins de Saint‑Chinian, 1 avenue Charles Trenet, 34360 Saint‑Chinian (Hérault). Dégustation commentée des cuvées de l’appellation, avec explications sur le terroir, le climat et l’histoire du vignoble. Condition : gratuit, sans réservation (contact obligatoire au‑delà de 10 personnes). [En savoir plus](https://openagenda.com/jep-2026-occitanie/events/initiation-et-decouverte-de-lappellation-saint-chinian)\n\n- **Visite commentée du sentier de découverte, de la cave et dégustation** – le samedi 19 septembre 2026 à 11 h00 – Domaine du Chapitre, 170 boulevard du Chapitre, 34750 Villeneuve‑lès‑Maguelone (Hérault). Balade guidée sur un sentier viticole, visite de la cave et dégustation du vin blanc « Floréal » ainsi que du jus de raisin. Condition : gratuit, 40 personnes max, sur réservation; le sentier n’est pas accessible aux PMR (cave accessible). [En savoir plus](https://openagenda.com/jep-2026-occitanie/events/visite-du-sentier-de-decouverte-de-la-cave-et-degustation)",
+  "seconds": 11.2
+ },
+ "1aab5255ff0bb0359e1eab6170247d08ba33fbea12d29f8b5abd340d538b8b67": {
+  "id": "Q03",
+  "type": "combinée",
+  "today": "2026-03-13",
+  "turns": [
+   "Une sortie nature dans le Gard en décembre 2025"
+  ],
+  "request": {
+   "query": "Une sortie nature dans le Gard en décembre 2025",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [
+    "Gard"
+   ],
+   "start_date": "2025-12-01",
+   "end_date": "2025-12-31"
+  },
+  "criteria": [
+   "période : du 01/12/2025 au 31/12/2025",
+   "départements : Gard"
+  ],
+  "events": [
+   {
+    "uid": "26305796",
+    "title": "Les Journées du Climat 2025",
+    "city": "Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/les-journees-du-climat-2025",
+    "score": 0.8617,
+    "context": "[1]\nTitre : Les Journées du Climat 2025\nDates : Dimanche 7 décembre 2025, 10h00\nLieu : Pôle culturel et scientifique de Rochebelle, 155 faubourg de Rochebelle, 30100 Alès, Alès, Gard\nObjectifs : réduire l’empreinte carbone, maîtriser les factures et renforcer le lien social autour des énergies renouvelables. Proposé par le Syndicat des Hautes Vallées Cévenoles / Tout au long de la journée - Tous publics CLIMAT ET ÉNERGIE Et si vous passiez un moment à vous amuser tout en apprenant sur le sujet du climat et de l’énergie ? Seul, en famille ou entre amis, venez découvrir des jeux de société lors de la journée du climat\". Proposé par le Syndicat des Hautes Vallées Cévenoles / Tout au long de la journée – Dès 6 ans, sans inscription. ENTER THE BOX Participez à un escape game inversé pour résoudre une situation d’inondation en équipe. Une manière ludique de comprendre les risques de crues et les bons réflexes à adopter.\nPériode exacte : le dimanche 7 décembre 2025\nConditions : Gratuit\nLien : https://openagenda.com/ales-agglomeration/events/les-journees-du-climat-2025",
+    "kept": false,
+    "reason": "L'événement est une journée d'information et de jeux sur le climat en intérieur, pas une sortie nature."
+   },
+   {
+    "uid": "65159268",
+    "title": "IA & Tourisme : après les prompts... on passe à la vitesse supérieure",
+    "city": "Nîmes",
+    "url": "https://openagenda.com/agenda-numerique-occitanie/events/ia-and-tourisme-apres-les-prompts-on-passe-a-la-vitesse-superieure",
+    "score": 0.856,
+    "context": "[2]\nTitre : IA & Tourisme : après les prompts... on passe à la vitesse supérieure\nDates : Lundi 1 décembre 2025, 08h00\nLieu : CCI GARD  - Nîmes, 111 chemin de la tour de l'Eveque, Nîmes, Gard\nAprès-midi : ateliers pratiques & solutions durables Avec Google Ateliers Numériques et les experts de la CCI Gard : • Accélérez votre transition numérique • Découvrez des solutions inspirantes pour un tourisme plus durable : gestion de l’eau, solaire thermique, sobriété hydrique… 👥 Public : tous les professionnels du tourisme du territoire 📩 Inscription gratuite mais obligatoire\nPériode exacte : le lundi 1 décembre 2025\nConditions : Entrée libre sur inscription.\nLien : https://openagenda.com/agenda-numerique-occitanie/events/ia-and-tourisme-apres-les-prompts-on-passe-a-la-vitesse-superieure",
+    "kept": false,
+    "reason": "Conférence et ateliers numériques pour les professionnels du tourisme, aucune activité nature."
+   },
+   {
+    "uid": "99250417",
+    "title": "Exposition \" Intelligences : du naturel au numérique \"",
+    "city": "Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/exposition-intelligences-du-naturel-au-numerique",
+    "score": 0.8537,
+    "context": "[3]\nTitre : Exposition \" Intelligences : du naturel au numérique \"\nDates : 11 octobre - 10 décembre 2025\nLieu : Pôle culturel et scientifique de Rochebelle, 155 faubourg de Rochebelle, 30100 Alès, Alès, Gard\nDescription : Cette exposition interactive vous propose un parcours en plusieurs étapes pour découvrir la richesse des intelligences : humaines, animales et artificielles. Un cheminement allant de l'observation à l'action, où chaque espace permet de comprendre notre façon de percevoir, de mémoriser, de raisonner et d'agir. Vous découvrirez , dans une ambiance joyeuse et ludique, que l'intelligence ne se limite ni à un quotient intellectuel ni à une définition unique. Grâce à des jeux, des quiz et des expériences pratiques, les visiteurs sont invités à réfléchir sur leurs propres capacités cognitives ainsi que sur celles des autres espèces et des intelligences artificielles.\nPériode exacte : du samedi 11 octobre 2025 au mercredi 10 décembre 2025\nConditions : Gratuit\nLien : https://openagenda.com/ales-agglomeration/events/exposition-intelligences-du-naturel-au-numerique",
+    "kept": false,
+    "reason": "Exposition interactive en salle, ne correspond pas à une sortie nature."
+   },
+   {
+    "uid": "71829677",
+    "title": "L'Hirondelle, espace culturel itinérant revient en plein hiver !",
+    "city": "La Vernarède",
+    "url": "https://openagenda.com/ales-agglomeration/events/lhirondelle-espace-culturel-itinerant-revient-en-plein-hiver",
+    "score": 0.8506,
+    "context": "[4]\nTitre : L'Hirondelle, espace culturel itinérant revient en plein hiver !\nDates : 8 et 9 décembre 2025\nLieu : La Vernarède, 30530 La Vernarède, La Vernarède, Gard\nRésumé : En itinérance dans les Hautes Vallées Cévenoles, l'Hirondelle se pose et vous accueille pendant 2 jours : espace de discussion, ateliers artistiques, spectacle, salon de thé....\nPériode exacte : du lundi 8 décembre 2025 au mardi 9 décembre 2025\nConditions : Entrée libre (boîte à dons)\nLien : https://openagenda.com/ales-agglomeration/events/lhirondelle-espace-culturel-itinerant-revient-en-plein-hiver",
+    "kept": false,
+    "reason": "Espace culturel itinérant avec ateliers et spectacles, pas spécifiquement une activité nature."
+   },
+   {
+    "uid": "69293943",
+    "title": "Tech The Futur",
+    "city": "Aramon",
+    "url": "https://openagenda.com/toutes-les-chambres-agriculture-agregees/events/tech-the-futur",
+    "score": 0.849,
+    "context": "[5]\nTitre : Tech The Futur\nDates : 12 et 13 décembre 2025\nLieu : CleanTech Vallée – 2010 Route de Beaucaire - Aramon (30), 30390 Aramon, Aramon, Gard\nOrganisateur : Chambre d'agriculture du Gard\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : du vendredi 12 décembre 2025 au samedi 13 décembre 2025\nLien : https://openagenda.com/toutes-les-chambres-agriculture-agregees/events/tech-the-futur",
+    "kept": false,
+    "reason": "Événement technologique, aucune dimension nature."
+   }
+  ],
+  "answer": "Parmi les événements trouvés (période : du 01/12/2025 au 31/12/2025 ; départements : Gard), aucun ne correspond à votre demande. Essayez de la formuler autrement, ou d'élargir la période ou la zone de recherche.",
+  "seconds": 28.6
+ },
+ "ea9c61ccc316c65fd236381c6b0f54b118cf74f54cff92b7b33fee0608cf1c26": {
+  "id": "Q04",
+  "type": "géographique",
+  "today": "2026-03-13",
+  "turns": [
+   "Une exposition près de Montpellier"
+  ],
+  "request": {
+   "query": "Une exposition près de Montpellier",
+   "city": null,
+   "near_city": "Montpellier",
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026",
+   "à moins de 20 km de Montpellier"
+  ],
+  "events": [
+   {
+    "uid": "89384577",
+    "title": "Vernissage \"Méridionalité ?\"",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/planlibre/events/vernissage-meridionalite",
+    "score": 0.8626,
+    "context": "[1]\nTitre : Vernissage \"Méridionalité ?\"\nDates : Jeudi 15 octobre, 18h00\nLieu : Halle Tropisme, 121 rue de Font Couverte, 34070 Montpellier, Montpellier, Hérault\nRésumé : Exposition des AJAP et autres voies de l’Architecture en Occitanie\nPériode exacte : le jeudi 15 octobre 2026\nConditions : Accès libre\nLien : https://openagenda.com/planlibre/events/vernissage-meridionalite",
+    "kept": true,
+    "reason": "C’est le vernissage d’une exposition d’architecture en Occitanie."
+   },
+   {
+    "uid": "71964299",
+    "title": "Visite et Médiation autour de l'exposition \"TOUT DOIT DISPARAITRE, terrains à rendre\"",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/jnarchi-2026-occitanie/events/visite-et-mediation-autour-de-lexposition-tout-doit-disparaitre-terrains-a-rendre",
+    "score": 0.8606,
+    "context": "[2]\nTitre : Visite et Médiation autour de l'exposition \"TOUT DOIT DISPARAITRE, terrains à rendre\"\nDates : Samedi 17 octobre, 10h00\nLieu : La Salle du CAUE34, 19, rue Saint Louis 34000 Montpellier, Montpellier, Hérault\nRésumé : Agence NO-FUTUR\nPériode exacte : le samedi 17 octobre 2026\nConditions : Entrée Libre - Gratuit\nLien : https://openagenda.com/jnarchi-2026-occitanie/events/visite-et-mediation-autour-de-lexposition-tout-doit-disparaitre-terrains-a-rendre",
+    "kept": true,
+    "reason": "Il s’agit d’une visite guidée autour d’une exposition, donc lié à une exposition."
+   },
+   {
+    "uid": "61387810",
+    "title": "Veillée-Projection",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/veillee-projection",
+    "score": 0.8556,
+    "context": "[3]\nTitre : Veillée-Projection\nDates : Dimanche 20 septembre, 20h00\nLieu : Le Réservoir, 55 rue Montels Saint-Pierre, 34070 Montpellier, Montpellier, Hérault\nLe 20 septembre à 20h, rendez-vous à la Fabrique M28, 515 rue de l’Industrie, Montpellier ! Pour plus d’informations sur la résidence, consultez le site internet : maom.fr.\nPériode exacte : le dimanche 20 septembre 2026\nConditions : Gratuit.\nLien : https://openagenda.com/jep-2026-occitanie/events/veillee-projection",
+    "kept": false,
+    "reason": "Il s’agit d’une soirée projection, pas d’exposition."
+   },
+   {
+    "uid": "43605566",
+    "title": "Exposition : 1+1=11 de Fabien Verschaere x Centre Pompidou",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/billet-dentree-exposition-1111-fabien-verschaere-x-centre-pompidou",
+    "score": 0.8555,
+    "context": "[4]\nTitre : Exposition : 1+1=11 de Fabien Verschaere x Centre Pompidou\nDates : 18 - 20 septembre\nLieu : Musée Parcelle473, 425 avenue des Frères Buhler, 34080 Montpellier, Montpellier, Hérault\nRésumé : Conçue par l’artiste plasticien Fabien Verschaere en partenariat avec le Centre Pompidou l’exposition-atelier _1 + 1 = 11_ transforme les espaces du musée en un univers immersif spécialement imaginé …\nPériode exacte : du vendredi 18 septembre 2026 au dimanche 20 septembre 2026\nConditions : Payant, réservation obligatoire.\nLien : https://openagenda.com/jep-2026-occitanie/events/billet-dentree-exposition-1111-fabien-verschaere-x-centre-pompidou",
+    "kept": true,
+    "reason": "C’est une exposition d’art contemporain au Musée Parcelle473."
+   },
+   {
+    "uid": "50568270",
+    "title": "Visites flash de l'exposition Être ici | Maintenant | Partout",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/visites-flash-9476766",
+    "score": 0.8551,
+    "context": "[5]\nTitre : Visites flash de l'exposition Être ici | Maintenant | Partout\nDates : Dimanche 20 septembre, 11h30, 13h30, 15h00, 16h00, 17h00\nLieu : Le MO.CO., 13 Rue de la République, 34000 Montpellier, France, Montpellier, Hérault\nRésumé : Des visites de 30 mn à la découverte d'une sélection d'œuvres de l'exposition Être ici | Maintenant | Partout, de Kiki Smith.\nDescription : Des visites de 30 mn à la découverte d'une sélection d'œuvres de l'exposition Être ici | Maintenant | Partout , de Kiki Smith.\nOrganisateur : Journées européennes du patrimoine 2026 - Occitanie\nConditions : Gratuit. Sur inscription à l'accueil.\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap moteur']\nPériode exacte : le dimanche 20 septembre 2026\nLien : https://openagenda.com/jep-2026-occitanie/events/visites-flash-9476766",
+    "kept": true,
+    "reason": "Ce sont des visites flash d’une exposition d’art, donc pertinent."
+   }
+  ],
+  "answer": "Voici les expositions et activités proches de Montpellier que nous avons sélectionnées :\n\n- **Vernissage \"Méridionalité ?\"**  \n  Date : le jeudi 15 octobre 2026  \n  Lieu : Halle Tropisme, 121 rue de Font Couverte, 34070 Montpellier (Hérault)  \n  Description : Exposition des AJAP et d’autres voies de l’architecture en Occitanie.  \n  Conditions : Accès libre.  \n  Lien : https://openagenda.com/planlibre/events/vernissage-meridionalite  \n\n- **Visite et Médiation autour de l’exposition \"TOUT DOIT DISPARAITRE, terrains à rendre\"**  \n  Date : le samedi 17 octobre 2026  \n  Lieu : La Salle du CAUE34, 19 rue Saint Louis, 34000 Montpellier (Hérault)  \n  Description : Présentation de l’exposition de l’agence NO‑FUTUR.  \n  Conditions : Entrée libre – gratuit.  \n  Lien : https://openagenda.com/jnarchi-2026-occitanie/events/visite-et-mediation-autour-de-lexposition-tout-doit-disparaitre-terrains-a-rendre  \n\n- **Exposition : 1+1=11 de Fabien Verschaere x Centre Pompidou**  \n  Date : du vendredi 18 septembre 2026 au dimanche 20 septembre 2026  \n  Lieu : Musée Parcelle473, 425 avenue des Frères Buhler, 34080 Montpellier (Hérault)  \n  Description : L’artiste plasticien Fabien Verschaere, en partenariat avec le Centre Pompidou, transforme les espaces du musée en un univers immersif.  \n  Conditions : Payant, réservation obligatoire.  \n  Lien : https://openagenda.com/jep-2026-occitanie/events/billet-dentree-exposition-1111-fabien-verschaere-x-centre-pompidou  \n\n- **Visites flash de l’exposition Être ici | Maintenant | Partout**  \n  Date : le dimanche 20 septembre 2026 (sessions à 11h30, 13h30, 15h00, 16h00, 17h00)  \n  Lieu : Le MO.CO., 13 rue de la République, 34000 Montpellier (France, Hérault)  \n  Description : Visites guidées de 30 minutes pour découvrir une sélection d’œuvres de l’exposition de Kiki Smith.  \n  Conditions : Gratuit, sur inscription à l’accueil. Accessibilité : handicap moteur.  \n  Lien : https://openagenda.com/jep-2026-occitanie/events/visites-flash-9476766",
+  "seconds": 34.5
+ },
+ "f657ec75cbe214c3a9b640e6aec7cf8506fb262179976ebd9bdcfef995f0e1c6": {
+  "id": "Q05",
+  "type": "temporelle",
+  "today": "2026-03-13",
+  "turns": [
+   "Que faire à Toulouse ce week-end ?"
+  ],
+  "request": {
+   "query": "Que faire à Toulouse ce week-end ?",
+   "city": "Toulouse",
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": "2026-03-14",
+   "end_date": "2026-03-15"
+  },
+  "criteria": [
+   "période : du 14/03/2026 au 15/03/2026",
+   "commune : Toulouse"
+  ],
+  "events": [
+   {
+    "uid": "29977558",
+    "title": "[Espace Roguet] Les actions culturelles",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-les-actions-culturelles",
+    "score": 0.8448,
+    "context": "[1]\nTitre : [Espace Roguet] Les actions culturelles\nDates : 12 janvier - 6 juin\nLieu : Espace Roguet, 9 rue de Gascogne 31300 Toulouse, Toulouse, Haute-Garonne\nPublic : 10 places, accessible aux malentendant·es Pour en savoir + : [Espace Roguet ] La Nuit du Slam – Association Contre-Courant Mars/avril 2026 - Brevet musical départemental L’Espace Roguet accueillera les jeunes musicien·nes amateurs pour les épreuves de musiques actuelles. Juin 2026 - Clôture de saison Atelier de portés avec les artistes de La côte folle pour devenir une protagoniste du spectacle “Parmi les vaches” qui aborde avec sensibilité l’oubli, la vieillesse et les souvenirs. Public : 2-5 séniores Pour en savoir plus : [Espace Roguet ] Parmi les vaches – La Côte Folle / En extérieur\nPériode exacte : du lundi 12 janvier 2026 au samedi 6 juin 2026\nConditions : Gratuit sur inscription / réservation\nLien : https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-les-actions-culturelles",
+    "kept": true,
+    "reason": "Propose des activités culturelles variées à l’Espace Roguet, donc pertinent pour un week‑end."
+   },
+   {
+    "uid": "95516169",
+    "title": "[Espace Roguet – Printemps du Rire] D.E.U.I.L – Popatex",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-printemps-du-rire-deuil-popatex",
+    "score": 0.8434,
+    "context": "[2]\nTitre : [Espace Roguet – Printemps du Rire] D.E.U.I.L – Popatex\nDates : Samedi 14 mars, 20h30\nLieu : Espace Roguet, 9 rue de Gascogne 31300 Toulouse, Toulouse, Haute-Garonne\nnous vous encourageons à privilégier les transports les moins polluants possibles : 🚇 Métro A stations Saint-Cyprien (6 minutes à pied) ou Patte d’Oie (7 minutes à pied) 🚌 Lignes 14/66/45 - Arrêt bus Espace Roguet (3 minutes à pied) 🚲 Espace de stationnement pour vélos aux abords du site ‎‎‎‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ 🌐 https://www.haute-garonne.fr/service/espace-roguet ☎️ 05 34 45 58 30 Les soirs de spectacles : 05 62 86 01 67 ✉️ contact.dav@cd31.fr 👉 https://www.facebook.com/CulturesHG / https://www.facebook.com/EspaceRoguet/ ‎‎‎‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ 🎟️ Les représentations sont gratuites et sans réservation dans la limite des places disponibles.\nPériode exacte : le samedi 14 mars 2026\nConditions : Les représentations sont gratuites et sans réservation dans la limite des places disponibles. Les billets sont à retirer à l’entrée 30 minutes avant le début des spectacles. Les billets seront uniquement remis aux personnes présentes physiquement.\nLien : https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-printemps-du-rire-deuil-popatex",
+    "kept": true,
+    "reason": "Spectacle gratuit le samedi, correspond à une sortie culturelle ce week‑end."
+   },
+   {
+    "uid": "8176769",
+    "title": "Exposition \"Au moment voulu\" - Ekaterina Bunits, Pierre Fauret et Gilivanka Kedzior",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/haute-garonne-le-departement/events/exposition-au-moment-voulu-ekaterina-bunits-pierre-fauret-gilivanka-kedzior",
+    "score": 0.8431,
+    "context": "[3]\nTitre : Exposition \"Au moment voulu\" - Ekaterina Bunits, Pierre Fauret et Gilivanka Kedzior\nDates : 5 février - 23 mai\nLieu : La galerie 3.1, 7 rue Jules Chalande 31000 Toulouse, Toulouse, Haute-Garonne\nElle rend visible, anime et interroge ce qui était oublié, confondu ou tu. Chaque geste présenté, offert et répété agit sur le temps, l’espace et le corps du public. Ces actions invitent à prendre le temps de contempler, de faire ensemble autrement. https://gilivankakedzior.wixsite.com/gilivankakedzior ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ 🎨 7 RENCONTRES PERFORMATIVES* Jeudi 19 février à 19h Jeudi 5 mars à 19h Jeudi 19 mars à 19h (+ visite commentée LSF à 18h) Jeudi 2 avril à 19h Jeudi 16 avril à 19h Jeudi 30 avril à 19h Jeudi 7 mai à 19h ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ Samedi 23 mai - Nuit des musées JAM YOUR BODY avec 31InDaHouse, en lien avec la semaine des Cultures Urbaines (du 26 au 31 mai) . ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ * sous réserve de modification. Suivez toute notre actualité sur Instagram à @Lagalerie3.1 ou sur Facebook à Haute-Garonne Culture.\nPériode exacte : du jeudi 5 février 2026 au samedi 23 mai 2026\nLien : https://openagenda.com/haute-garonne-le-departement/events/exposition-au-moment-voulu-ekaterina-bunits-pierre-fauret-gilivanka-kedzior",
+    "kept": true,
+    "reason": "Exposition permanente à la Galerie 3.1, visite possible le week‑end."
+   },
+   {
+    "uid": "83726820",
+    "title": "[SCROLL !] \"Chut ! Le podcast des bibliothèques de Toulouse Métropole\"",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/bibliotheques-de-toulouse/events/scroll-chut-le-podcast-des-bibliotheques-de-toulouse-metropole",
+    "score": 0.8385,
+    "context": "[4]\nTitre : [SCROLL !] \"Chut ! Le podcast des bibliothèques de Toulouse Métropole\"\nDates : 28 février - 15 mars\nLieu : Médiathèque José Cabanis, 1 All Jacques Chaban-Delmas, 31500 Toulouse, Toulouse, Haute-Garonne\nRésumé : Profitez du festival Scroll ! pour venir découvrir en podcast les bibliothèques de Toulouse Métropole.\nDescription : Du 28 février au 15 mars \"Chut ! Le podcast des bibliothèques de Toulouse Métropole\" Profitez du festival Scroll ! pour venir découvrir en podcast les bibliothèques de Toulouse Métropole. Enquêtes, chasse aux Fake News, imaginaire, témoignages d'usagers, immersion dans le Jeu Vidéo ou les mangas ou tout simplement vie quotidienne des lieux, chaque épisode est l'occasion de découvrir une bibliothèque, les personnes qui l'a font vivre et une thématique particulière. Alors n'hésitez pas, installez-vous sur l'un des deux ordinateurs à disposition, enfilez votre casque et venez vous immerger dans le quotidien pas si ordinaire des bibliothèques ! Médiathèque José Cabanis - Pôle Actualité En continu\nOrganisateur : Bibliothèques de Toulouse\nMode : Sur place\nStatut : Programmé\nPériode exacte : du samedi 28 février 2026 au dimanche 15 mars 2026\nLien : https://openagenda.com/bibliotheques-de-toulouse/events/scroll-chut-le-podcast-des-bibliotheques-de-toulouse-metropole",
+    "kept": true,
+    "reason": "Atelier podcast dans une médiathèque, activité originale à faire le week‑end."
+   },
+   {
+    "uid": "6157251",
+    "title": "Parcours humour et fantaisie",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/musee-des-augustins-toulouse/events/parcours-humour-et-fantaisie",
+    "score": 0.8382,
+    "context": "[5]\nTitre : Parcours humour et fantaisie\nDates : 21 décembre 2025 - 19 avril 2026\nLieu : Musée des Augustins, 21 rue de Metz 31000 Toulouse, Toulouse, Haute-Garonne\nRésumé : Avec un personnage décalé, Béatrice Forêt guide les familles dans le musée.\nDescription : Avec un personnage décalé, Béatrice Forêt guide les familles dans le musée. Arpentons la maison, du cloître aux salons Une cousine lointaine cherche ses souvenirs dans le musée rouvert. --> Dimanche 21 et lundi 29 décembre, dimanche 19 avril à 15h À tes amours, cours toujours ! Pour la Saint-Valentin, explorez le thème de l'amour à travers les collections du musée des Augustins. --> Samedi 14 février à 18h (dans le cadre de la nocturne) > Durée : 1h > 9€ / 7€\nMots-clés : visite famille humour\nOrganisateur : Musée des Augustins\nÂge : à partir de 6 ans\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : du dimanche 21 décembre 2025 au dimanche 19 avril 2026\nLien : https://openagenda.com/musee-des-augustins-toulouse/events/parcours-humour-et-fantaisie",
+    "kept": true,
+    "reason": "Parcours humoristique au Musée des Augustins, visite ludique adaptée au week‑end."
+   }
+  ],
+  "answer": "Voici quelques suggestions d’activités à Toulouse pour le week‑end du 14‑15 mars 2026 :\n\n**[Espace Roguet] Les actions culturelles**  \nPériode exacte : du lundi 12 janvier 2026 au samedi 6 juin 2026  \nLieu : Espace Roguet, 9 rue de Gascogne, 31300 Toulouse  \nDescription : ateliers et performances variés (musique, théâtre, ateliers créatifs) ouverts à tous les publics.  \nConditions : gratuit sur inscription / réservation.  \nLien : https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-les-actions-culturelles  \n\n**[Espace Roguet – Printemps du Rire] D.E.U.I.L – Popatex**  \nPériode exacte : le samedi 14 mars 2026  \nLieu : Espace Roguet, 9 rue de Gascogne, 31300 Toulouse  \nDescription : spectacle de stand‑up et de performances humoristiques.  \nConditions : représentation gratuite, sans réservation, dans la limite des places disponibles (billets à retirer 30 min avant l’entrée).  \nLien : https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-printemps-du-rire-deuil-popatex  \n\n**Exposition « Au moment voulu » – Ekaterina Bunits, Pierre Fauret et Gilivanka Kedzior**  \nPériode exacte : du jeudi 5 février 2026 au samedi 23 mai 2026  \nLieu : La galerie 3.1, 7 rue Jules Chalande, 31000 Toulouse  \nDescription : installation artistique qui interroge le temps, l’espace et le corps du public, accompagnée de rencontres performatives.  \nLien : https://openagenda.com/haute-garonne-le-departement/events/exposition-au-moment-voulu-ekaterina-bunits-pierre-fauret-gilivanka-kedzior  \n\n**[SCROLL !] « Chut ! Le podcast des bibliothèques de Toulouse Métropole »**  \nPériode exacte : du samedi 28 février 2026 au dimanche 15 mars 2026  \nLieu : Médiathèque José Cabanis, 1 All. Jacques Chaban‑Delmas, 31500 Toulouse  \nDescription : écoutez des podcasts immersifs dans la médiathèque, explorant les collections, les usagers et les thématiques culturelles.  \nLien : https://openagenda.com/bibliotheques-de-toulouse/events/scroll-chut-le-podcast-des-bibliotheques-de-toulouse-metropole  \n\n**Parcours humour et fantaisie**  \nPériode exacte : du dimanche 21 décembre 2025 au dimanche 19 avril 2026  \nLieu : Musée des Augustins, 21 rue de Metz, 31000 Toulouse  \nDescription : visite guidée ludique animée par le personnage Béatrice Forêt, destinée aux familles.  \nConditions : tarif 9 € (adulte) / 7 € (enfant) pour les séances programmées (ex. 14 février 18 h).  \nLien : https://openagenda.com/musee-des-augustins-toulouse/events/parcours-humour-et-fantaisie  ",
+  "seconds": 52.0
+ },
+ "07bf5d5c8a730c89bc14fdc7c92dbfefc7d39417828f515948c1e683a48b049b": {
+  "id": "Q06",
+  "type": "temporelle",
+  "today": "2026-03-13",
+  "turns": [
+   "Des spectacles de Noël pour la fin d'année"
+  ],
+  "request": {
+   "query": "Des spectacles de Noël pour la fin d'année",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": "2026-12-01",
+   "end_date": "2026-12-31"
+  },
+  "criteria": [
+   "période : du 01/12/2026 au 31/12/2026"
+  ],
+  "events": [
+   {
+    "uid": "49949471",
+    "title": "Choeur ZINGARO",
+    "city": "Anduze",
+    "url": "https://openagenda.com/ales-agglomeration/events/zingaro-8498909",
+    "score": 0.804,
+    "context": "[1]\nTitre : Choeur ZINGARO\nDates : 29 septembre - 15 décembre, les mardis\nLieu : Espace Pélico - Salle des Casernes, 2 rue Pelico, 30140 Anduze, Anduze, Gard\nRésumé : L’Odyssée des vies voyageuses - Chants tziganes & du monde\nDescription : Choeur ZINGARO - L’Odyssée des vies voyageuses Dans cet atelier, le chant, le récit et le mouvement se rencontrent pour donner vie à un spectacle collectif, sensible et profondément humain. À travers l’univers des chants tziganes et des musiques du monde, nous explorerons les thèmes du voyage, de l’exil, des racines et des chemins de vie. Au fil des séances, paroles, polyphonies et mouvements s’entrelaceront pour nourrir cette création commune, offrant à chacun l’espace d'incarner les chants et de trouver sa place. Des représentations publiques sont programmées tout au long de l’année. Pas besoin d’être chanteur ou comédien : c’est la rencontre de nos voix, de nos histoires et de nos sensibilités qui fera naître le spectacle. Animé par : Tiziana VALENTINI (chanteuse, musicienne et animatrice socioculturelle) Inscriptions ouvertes jusqu’en décembre. 2 séance d'essai gratuites lesartsdeslezards.fr\nPériode exacte : du mardi 29 septembre 2026 au mardi 15 décembre 2026\nConditions : 180€/an + 12€ adhésion\nLien : https://openagenda.com/ales-agglomeration/events/zingaro-8498909",
+    "kept": false,
+    "reason": "Le spectacle porte sur des chants tziganes, aucun lien avec Noël."
+   },
+   {
+    "uid": "43795049",
+    "title": "Spectacle musical TOP 80",
+    "city": "Vernet",
+    "url": "https://openagenda.com/haute-garonne-tourisme/events/top-80-614389",
+    "score": 0.7997,
+    "context": "[2]\nTitre : Spectacle musical TOP 80\nDates : 3 octobre - 5 décembre\nLieu : Le Robinson, 348 Avenue de Toulouse, 31810 Vernet, France, Vernet, Haute-Garonne\nRésumé : Cabaret\nDescription : Revivez lors de votre dîner spectacle au cabaret le Robinson le Meilleur, le Pire et le Meilleur du Pire des Années 80. Spectacle haut en couleurs, où nos artistes revisitent la musique de la génération TOP50, la télévision, la publicité & le cinéma. 2 heures de rire au son des Années 80 Dès votre arrivée au Robinson près de Toulouse, attendez-vous à une soirée pleine d’humour et de nostalgie. PERFORMANCES LIVE – CHANT – DANSE – INTERACTIVITE – RIRE – EMOTION\nOrganisateur : Saison Cabaret\nConditions : à partir de 59€ - tarif groupe à partir de 12 personnes\nMode : Sur place\nStatut : Programmé\nPériode exacte : du samedi 3 octobre 2026 au samedi 5 décembre 2026\nLien : https://openagenda.com/haute-garonne-tourisme/events/top-80-614389",
+    "kept": false,
+    "reason": "Spectacle musical des années 80, pas thématique Noël."
+   },
+   {
+    "uid": "42903038",
+    "title": "Les Cinéphiles anonymes",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/bibliotheques-de-toulouse/events/les-cinephiles-anonymes-6685321",
+    "score": 0.7977,
+    "context": "[3]\nTitre : Les Cinéphiles anonymes\nDates : 26 septembre - 19 décembre, certains samedis\nLieu : Médiathèque José Cabanis, 1 All Jacques Chaban-Delmas, 31500 Toulouse, Toulouse, Haute-Garonne\nRésumé : Accros au pop-corn, cinéphiles de tout poil, fans de films de genres ou amoureux occasionnels du septième art, vous avez envie d’en parler ? -\nDescription : Accros au pop-corn, cinéphiles de tout poil, fans de films de genres ou amoureux occasionnels du septième art, vous avez envie d’en parler ? Les bibliothécaires vous proposent une rencontre autour du cinéma et vous invitent à échanger vos coups de cœur ou à débattre de vos coups de griffe une fois par mois dans une ambiance conviviale et décomplexée ! Médiathèque José Cabanis - Petit auditorium (3e étage) Durée : 1h30\nMots-clés : club de lecteurs, cinema, rencontre, Biblis en folie\nOrganisateur : Bibliothèques de Toulouse\nConditions : entrée libre\nMode : Sur place\nStatut : Programmé\nPériode exacte : du samedi 26 septembre 2026 au samedi 19 décembre 2026\nLien : https://openagenda.com/bibliotheques-de-toulouse/events/les-cinephiles-anonymes-6685321",
+    "kept": false,
+    "reason": "Rencontre autour du cinéma, pas un spectacle de Noël."
+   },
+   {
+    "uid": "17529889",
+    "title": "Et toi, comment tu te sens ?",
+    "city": "Grenade",
+    "url": "https://openagenda.com/haute-garonne-le-departement/events/et-toi-comment-tu-te-sens-2362441",
+    "score": 0.793,
+    "context": "[4]\nTitre : Et toi, comment tu te sens ?\nDates : 29 octobre - 22 décembre\nLieu : Médiathèque de Grenade, 1 rue Paul Bert, 31330 Grenade, Grenade, Haute-Garonne\nRésumé : Cette exposition a pour objectif d’aider les enfants, à partir de 3 ans, à mettre un nom sur ce qu’ils ressentent, pour apprivoiser leurs émotions et mieux vivre avec elles\nDescription : Une exposition pour reconnaître et partager ses émotions. Texte et Illustrations : Didier JEAN & ZAD Il nous arrive à tous de rougir, d’être en colère, ou au contraire de nous sentir pousser des ailes. Mais pour les plus jeunes, il est souvent difficile de maîtriser ses émotions. Cette exposition a pour objectif d’aider les enfants, à partir de 3 ans, à mettre un nom sur ce qu’ils ressentent, pour apprivoiser leurs émotions et mieux vivre avec elles. 13 émotions sont abordées au fil des panneaux, en suivant une progression du niveau de langage et de compréhension : - Timide, triste, honteux, amoureux, en colère, content, dégouté, malheureux, apeuré, jaloux, fier, inquiet, heureux.\nMots-clés : émotions\nOrganisateur : Les rendez-vous de la Médiathèque\nConditions : Entrée libre\nPériode exacte : du jeudi 29 octobre 2026 au mardi 22 décembre 2026\nLien : https://openagenda.com/haute-garonne-le-departement/events/et-toi-comment-tu-te-sens-2362441",
+    "kept": false,
+    "reason": "Exposition sur les émotions, pas un spectacle de Noël."
+   },
+   {
+    "uid": "28186451",
+    "title": "Rêve ta ville • Soia et l'équipe d'ARTO",
+    "city": "Ramonville-Saint-Agne",
+    "url": "https://openagenda.com/mervilla/events/reve-ta-ville-9897454",
+    "score": 0.7923,
+    "context": "[5]\nTitre : Rêve ta ville • Soia et l'équipe d'ARTO\nDates : 6 octobre 2026 - 2 avril 2027\nLieu : Le Kiwi (Place Jean Jaures), Allée Georges Pompidou 31520 Ramonville Saint-Agne, Ramonville-Saint-Agne, Haute-Garonne\nRésumé : Exposition - créatures ramonvilloises\nDescription : Et si les visuels du Kiwi racontaient encore davantage son territoire et celles et ceux qui le font vivre ? Aux côtés de David Perpère (photographe), de Soia (artiste plasticienne) et de l’équipe d’ARTO, des habitant·e·s ont photographié, dessiné, découpé, collé et imaginé de nouveaux visuels hauts en couleur pour la saison. Découvrez le résultat en expo pour le lancement de saison et aux Extras ! Plus d'infos sur le site du Kiwi\nMots-clés : Exposition, Photographie, illustration\nOrganisateur : Agenda de Ramonville Saint-Agne\nConditions : Entrée libre\nÂge : à partir de 3 ans\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap auditif', 'handicap moteur']\nPériode exacte : du mardi 6 octobre 2026 au vendredi 2 avril 2027\nLien : https://openagenda.com/mervilla/events/reve-ta-ville-9897454",
+    "kept": false,
+    "reason": "Exposition photographique, aucun thème de Noël."
+   }
+  ],
+  "answer": "Parmi les événements trouvés (période : du 01/12/2026 au 31/12/2026), aucun ne correspond à votre demande. Essayez de la formuler autrement, ou d'élargir la période ou la zone de recherche.",
+  "seconds": 29.1
+ },
+ "009ca86a149eb647f10fd4df45e83094353c44252778a3a08527c3a0c580cd16": {
+  "id": "Q07",
+  "type": "combinée",
+  "today": "2026-03-13",
+  "turns": [
+   "Un atelier pour enfants dans le Gard en février 2026"
+  ],
+  "request": {
+   "query": "Un atelier pour enfants dans le Gard en février 2026",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [
+    "Gard"
+   ],
+   "start_date": "2026-02-01",
+   "end_date": "2026-02-28"
+  },
+  "criteria": [
+   "période : du 01/02/2026 au 28/02/2026",
+   "départements : Gard"
+  ],
+  "events": [
+   {
+    "uid": "36913976",
+    "title": "Atelier : fabrication de marionnettes à doigts",
+    "city": "Saint-Christol-lez-Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/atelier-fabrication-de-marionnettes-a-doigts",
+    "score": 0.8684,
+    "context": "[1]\nTitre : Atelier : fabrication de marionnettes à doigts\nDates : Mardi 24 février, 14h00\nLieu : Médiathèque, Place du Millénaire, 30380 Saint-Christol-lès-Alès, Saint-Christol-lez-Alès, Gard\nRésumé : Pour les 4 - 7 ans.\nMots-clés : Atelier, Enfants\nOrganisateur : Alès Agglomération\nConditions : Gratuit\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mardi 24 février 2026\nLien : https://openagenda.com/ales-agglomeration/events/atelier-fabrication-de-marionnettes-a-doigts",
+    "kept": true,
+    "reason": "Atelier de fabrication de marionnettes à doigts, destiné aux 4-7 ans, le 24 février."
+   },
+   {
+    "uid": "74153718",
+    "title": "Atelier : création d’attrape-rêves",
+    "city": "Saint-Christol-lez-Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/atelier-creation-dattrape-reves",
+    "score": 0.8636,
+    "context": "[2]\nTitre : Atelier : création d’attrape-rêves\nDates : Mardi 24 février, 15h30\nLieu : Médiathèque, Place du Millénaire, 30380 Saint-Christol-lès-Alès, Saint-Christol-lez-Alès, Gard\nRésumé : Pour les 8 - 12 ans.\nMots-clés : Atelier, Enfants\nOrganisateur : Alès Agglomération\nConditions : Gratuit\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mardi 24 février 2026\nLien : https://openagenda.com/ales-agglomeration/events/atelier-creation-dattrape-reves",
+    "kept": true,
+    "reason": "Atelier de création d’attrape‑rêves pour les 8‑12 ans, le 24 février."
+   },
+   {
+    "uid": "74088553",
+    "title": "Vacances d'hiver : ateliers enfants",
+    "city": "La Grand-Combe",
+    "url": "https://openagenda.com/ales-agglomeration/events/vacances-dhiver-ateliers-enfants",
+    "score": 0.8597,
+    "context": "[3]\nTitre : Vacances d'hiver : ateliers enfants\nDates : 25 février - 6 mars\nLieu : Maison du Mineur, Rue Victor Fumat, 30110 La Grand'Combe, La Grand-Combe, Gard\nDescription : Ateliers ludiques autour du monde de la mine Mercredis 25 février et 4 mars 2026 – 15h La vie du mineur d'autrefois Explorez une habitation ouvrière du siècle dernier et découvrez la vie quotidienne d’autrefois à travers des objets anciens. Un véritable voyage dans le temps, propice aux échanges entre petits et grands sur les habitudes passées et actuelles. Vendredis 27 février et 6 mars 2026 – 15h Construis ton chevalement de mine ! Découvrez le rôle essentiel du chevalement dans l’extraction du charbon et le fonctionnement de sa mécanique ingénieuse. Puis, place à la pratique en construisant votre propre maquette lors d’un atelier créatif, comme un véritable ingénieur. Informations pratiques À partir de 6 ans Tarif : 4 € par enfant Durée : 1h à 1h30 par atelier Réservation obligatoire : 04 66 34 28 93\nMots-clés : atelier enfant\nOrganisateur : Maison du Mineur\nConditions : 4 € par enfant - Réservations au 04 66 34 28 93\nMode : Sur place\nStatut : Programmé\nPériode exacte : du mercredi 25 février 2026 au vendredi 6 mars 2026\nLien : https://openagenda.com/ales-agglomeration/events/vacances-dhiver-ateliers-enfants",
+    "kept": true,
+    "reason": "Ateliers ludiques pour enfants du 25 février au 6 mars, dont des sessions en février."
+   },
+   {
+    "uid": "779458",
+    "title": "Un épouvantail au jardin",
+    "city": "Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/un-epouvantail-au-jardin",
+    "score": 0.8595,
+    "context": "[4]\nTitre : Un épouvantail au jardin\nDates : Mardi 24 février, 14h00\nLieu : Les Terrasses du Bosquet, Rue d’Hombres Firmas, parc du Bosquet, 30100 Alès, Alès, Gard\nRésumé : Un atelier spécial enfants, accompagnés de leurs parents.\nDescription : Enfants et parents, venez confectionner ensemble un bel épouvantail pour le jardin des Terrasses du Bosquet. Un moment ludique de création pour donner vie à un nouvel habitant fait d’éléments naturels et de récupération. Dès 6 ans.\nMots-clés : Jardin, Récupération, Epouvantail, Atelier enfants\nOrganisateur : Centre national de Pomologie\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap visuel', 'handicap auditif', 'handicap moteur', 'handicap intellectuel', 'handicap psychique']\nInscription : sur inscription\nPériode exacte : le mardi 24 février 2026\nLien : https://openagenda.com/ales-agglomeration/events/un-epouvantail-au-jardin",
+    "kept": true,
+    "reason": "Atelier de confection d’épouvantail pour enfants (et parents) le 24 février."
+   },
+   {
+    "uid": "84113658",
+    "title": "Vacances d'hiver : ateliers enfants",
+    "city": "Vézénobres",
+    "url": "https://openagenda.com/ales-agglomeration/events/vacances-dhiver-ateliers-enfants-3255167",
+    "score": 0.8581,
+    "context": "[5]\nTitre : Vacances d'hiver : ateliers enfants\nDates : 25 février - 5 mars\nLieu : Maison de la Figue, Les Terrasses du Château, 30360 Vézénobres, Vézénobres, Gard\nLes enfants choisissent motifs, couleurs et symboles tout en découvrant leur signification et les règles de base de l’héraldique. Le blason est ensuite réalisé à l’aide de tissus feutrés, avec la possibilité de le transformer en petit drapeau. Atelier archéologique Jeudi 5 mars à 14h Un atelier ludique pour découvrir les bases de l’archéologie. Accompagnés par un animateur, les enfants apprennent comment se déroulent des fouilles archéologiques et explorent l’histoire de Vézénobres à travers des activités adaptées. Informations pratiques (valables pour tous les ateliers) À partir de 6 ans. Réservation obligatoire pour tous les ateliers. 10 participants maximum par atelier À 14h. Durée de chaque atelier : environ 1h à 1h30. Tarif : 6€, goûter compris.\nPériode exacte : du mercredi 25 février 2026 au jeudi 5 mars 2026\nConditions : 6€/enfant, goûter compris\nLien : https://openagenda.com/ales-agglomeration/events/vacances-dhiver-ateliers-enfants-3255167",
+    "kept": true,
+    "reason": "Ateliers pour enfants du 25 février au 5 mars, incluant des dates en février."
+   }
+  ],
+  "answer": "Voici les ateliers pour enfants proposés dans le Gard pendant le mois de février 2026 :\n\n- **Atelier : fabrication de marionnettes à doigts**  \n  **Date** : le mardi 24 février 2026, 14 h 00  \n  **Lieu** : Médiathèque, Place du Millénaire, 30380 Saint‑Christol‑lès‑Alès (Gard)  \n  **Description** : atelier créatif destiné aux 4‑7 ans.  \n  **Conditions** : gratuit, inscription obligatoire.  \n  **Lien** : <https://openagenda.com/ales-agglomeration/events/atelier-fabrication-de-marionnettes-a-doigts>\n\n- **Atelier : création d’attrape‑rêves**  \n  **Date** : le mardi 24 février 2026, 15 h 30  \n  **Lieu** : Médiathèque, Place du Millénaire, 30380 Saint‑Christol‑lès‑Alès (Gard)  \n  **Description** : atelier ludique pour les 8‑12 ans.  \n  **Conditions** : gratuit, inscription obligatoire.  \n  **Lien** : <https://openagenda.com/ales-agglomeration/events/atelier-creation-dattrape-reves>\n\n- **Vacances d’hiver : ateliers enfants** (Maison du Mineur)  \n  **Date** : du mercredi 25 février 2026 au vendredi 6 mars 2026 (sessions les 25 février, 27 février, 4 mars et 6 mars)  \n  **Lieu** : Maison du Mineur, Rue Victor Fumat, 30110 La Grand‑Combe (Gard)  \n  **Description** : ateliers ludiques autour du monde de la mine (visite d’une habitation ouvrière, construction d’un chevalement de mine) à partir de 6 ans.  \n  **Conditions** : 4 € par enfant, réservation obligatoire (04 66 34 28 93).  \n  **Lien** : <https://openagenda.com/ales-agglomeration/events/vacances-dhiver-ateliers-enfants>\n\n- **Un épouvantail au jardin**  \n  **Date** : le mardi 24 février 2026, 14 h 00  \n  **Lieu** : Les Terrasses du Bosquet, Rue d’Hombres Firmas, parc du Bosquet, 30100 Alès (Gard)  \n  **Description** : confection d’un épouvantail en famille, dès 6 ans, avec accessibilité aux handicaps visuel, auditif, moteur, intellectuel et psychique.  \n  **Conditions** : inscription obligatoire, gratuit.  \n  **Lien** : <https://openagenda.com/ales-agglomeration/events/un-epouvantail-au-jardin>\n\n- **Vacances d’hiver : ateliers enfants** (Maison de la Figue)  \n  **Date** : du mercredi 25 février 2026 au jeudi 5 mars 2026 (sessions multiples)  \n  **Lieu** : Maison de la Figue, Les Terrasses du Château, 30360 Vézénobres (Gard)  \n  **Description** : ateliers d’héraldique (création de blason) et d’archéologie pour les 6 ans et plus.  \n  **Conditions** : 6 € par enfant, goûter compris, réservation obligatoire (maximum 10 participants).  \n  **Lien** : <https://openagenda.com/ales-agglomeration/events/vacances-dhiver-ateliers-enfants-3255167>",
+  "seconds": 36.1
+ },
+ "cd4286baf6043001991b45f3e49563b10c00f62d569ece4014edb90fdd67cf4a": {
+  "id": "Q08",
+  "type": "pratique",
+  "today": "2026-03-13",
+  "turns": [
+   "Une activité gratuite à faire avec des enfants"
+  ],
+  "request": {
+   "query": "Une activité gratuite à faire avec des enfants",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026"
+  ],
+  "events": [
+   {
+    "uid": "13341191",
+    "title": "Semaine sans écrans de loisirs",
+    "city": "Lagardelle-sur-Lèze",
+    "url": "https://openagenda.com/agenda-de-lagardelle-sur-leze/events/semaine-sans-ecrans-de-loisirs",
+    "score": 0.8357,
+    "context": "[1]\nTitre : Semaine sans écrans de loisirs\nDates : 18 - 24 mai\nLieu : Lagardelle-sur-Lèze, Lagardelle-sur-Lèze, Lagardelle-sur-Lèze, Haute-Garonne\nAU PROGRAMME : – LUNDI 18 MAI – 18h15-19h15 : Portes ouvertes MUSIQUE, atelier chant et percussions avec l’École de musique 📍 Espace associatif 1901 (rez-de-chaussée, côté place) ℹ️ Pour les enfants de 7 à 9 ans – Sur inscription ICI – MARDI 19 MAI – 17h15-18h : Portes ouvertes DANSE, éveil à la danse avec Cassiopée Danse 📍 Espace associatif 1901 (rez-de-chaussée, côté jardin) ℹ️ Pour les enfants de 4 à 5 ans – Sur inscription ICI – MERCREDI 20 MAI – 11h30-12h30 : Lecture kamishibaï avec l’association KID’IZI 📍 Médiathèque municipale (2ème étage de la mairie) ℹ️ Pour les enfants de tous âges – Sans inscription 14h30-16h30 : Atelier « Art en papier » avec l’association PAHLM (Pratiques Artistiques Hors Les Murs) Parents et enfants pourront participer à la fabrication d’une œuvre d’art commune en papier recyclé.\nPériode exacte : du lundi 18 mai 2026 au dimanche 24 mai 2026\nConditions : GRATUIT / Certaines activités sont sur inscription\nLien : https://openagenda.com/agenda-de-lagardelle-sur-leze/events/semaine-sans-ecrans-de-loisirs",
+    "kept": true,
+    "reason": "Activité gratuite proposée aux enfants."
+   },
+   {
+    "uid": "43139785",
+    "title": "Visite libre : jardin avec vues",
+    "city": "Varen",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/visita-gratuita-jardin-con-vistas",
+    "score": 0.8287,
+    "context": "[2]\nTitre : Visite libre : jardin avec vues\nDates : 19 et 20 septembre\nLieu : Les jardins de Quercy, 1049 chemin de Quercy 82330 Verfeil sur Seye, Varen, Tarn-et-Garonne\nConditions : 6€ par personne. 2€ pour les enfants de 4 à 13 ans. Gratuit pour les enfants de moins de 4 ans.\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap psychique', 'handicap auditif', 'handicap intellectuel']\nPériode exacte : du samedi 19 septembre 2026 au dimanche 20 septembre 2026\nLien : https://openagenda.com/jep-2026-occitanie/events/visita-gratuita-jardin-con-vistas",
+    "kept": true,
+    "reason": "Gratuité non confirmée pour tous les enfants (payant pour 4-13 ans)."
+   },
+   {
+    "uid": "61308873",
+    "title": "Bébés joueurs",
+    "city": "Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/bebes-joueurs-6856546",
+    "score": 0.8284,
+    "context": "[3]\nTitre : Bébés joueurs\nDates : 19 septembre 2026 - 26 juin 2027, certains samedis\nLieu : Médiathèque Alphonse Daudet - Espace Maison des contes, 24 rue Edgar Quinet, 30100 Alès, Alès, Gard\nRésumé : Atelier\nDescription : Venez partager des rires, des découvertes et des souvenirs inoubliables. Vous cherchez une activité enrichissante pour votre tout-petit ? Les RDV bébés joueurs sont l'occasion parfaite pour éveiller les sens de votre enfant tout en partageant des moments précieux ensemble.\nMots-clés : Bébés, 0 / 3 ans\nOrganisateur : Médiathèque Alphonse Daudet\nConditions : Entrée libre\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : du samedi 19 septembre 2026 au samedi 26 juin 2027\nLien : https://openagenda.com/ales-agglomeration/events/bebes-joueurs-6856546",
+    "kept": true,
+    "reason": "Activité gratuite pour les tout‑petits."
+   },
+   {
+    "uid": "37535832",
+    "title": "Atelier de Pâques",
+    "city": "Saint-Privat-des-Vieux",
+    "url": "https://openagenda.com/ales-agglomeration/events/atelier-de-paques-353653",
+    "score": 0.8255,
+    "context": "[4]\nTitre : Atelier de Pâques\nDates : Mercredi 1 avril, 14h30\nLieu : Médiathèque La Bergerie, 11 Rue Jean Giono, 30340 Saint-Privat-des-Vieux, Saint-Privat-des-Vieux, Gard\nRésumé : Animation gratuite pour les enfants dès 6 ans.\nOrganisateur : Alès Agglomération\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mercredi 1 avril 2026\nLien : https://openagenda.com/ales-agglomeration/events/atelier-de-paques-353653",
+    "kept": true,
+    "reason": "Animation gratuite pour les enfants dès 6 ans."
+   },
+   {
+    "uid": "86392807",
+    "title": "LES JARDINIers.ères DE LA LECTURE",
+    "city": "Riscle",
+    "url": "https://openagenda.com/escambis-agenda-du-reseau-des-bibliotheques-du-gers/events/les-jardinierseres-de-la-lecture-7033217",
+    "score": 0.8239,
+    "context": "[5]\nTitre : LES JARDINIers.ères DE LA LECTURE\nDates : Mercredi 13 mai, 09h45\nLieu : Médiathèque de Riscle, place de la libération 32400 RISCLE, Riscle, Gers\nRésumé : A destination des enfants et de leurs familles. Les Jardiniers.ères de la lecture se déclinent en deux moments partagés : Les majuscules et les minuscules !\nDescription : • Les Majuscules (3-7 ans) : 9h45 à 10h30 et leurs accompagnateurs sont accueillis pour un plongeon dans une histoire racontée, et prolongent leur découverte avec un atelier créatif. • Les Minuscules (0-3 ans) : 11h à 11h45 et leurs accompagnateurs ont aussi leur moment tout doux, autour d’une lecture et d’une activité adaptée à leur âge.\nMots-clés : contes, lecture, atelier, solidarité, loisirs créatifs\nOrganisateur : mediariscle\nConditions : Gratuit. Inscription recommandée.\nÂge : jusqu'à 8 ans\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mercredi 13 mai 2026\nLien : https://openagenda.com/escambis-agenda-du-reseau-des-bibliotheques-du-gers/events/les-jardinierseres-de-la-lecture-7033217",
+    "kept": true,
+    "reason": "Activité gratuite pour enfants et familles."
+   }
+  ],
+  "answer": "Voici une sélection d’activités gratuites (ou majoritairement gratuites) à faire avec des enfants en Occitanie :\n\n- **Semaine sans écrans de loisirs** – du lundi 18 mai 2026 au dimanche 24 mai 2026 – Lagardelle‑sur‑Lèze (Haute‑Garonne). Des ateliers musique, danse, lecture et art en papier sont proposés aux enfants de 4 à 9 ans ; certaines séances nécessitent une inscription. Gratuit (inscriptions obligatoires pour certaines activités). [En savoir plus](https://openagenda.com/agenda-de-lagardelle-sur-leze/events/semaine-sans-ecrans-de-loisirs)\n\n- **Visite libre : jardin avec vues** – du samedi 19 septembre 2026 au dimanche 20 septembre 2026 – Les jardins de Quercy, 1049 chemin de Quercy, 82330 Verfeil sur Seye (Tarn‑et‑Garonne). Balade dans un jardin offrant de belles perspectives ; l’accès est tarifé : 6 € adulte, 2 € pour les 4‑13 ans, gratuit pour les moins de 4 ans. *Cette activité n’est pas entièrement gratuite pour les enfants.* [En savoir plus](https://openagenda.com/jep-2026-occitanie/events/visita-gratuita-jardin-con-vistas)\n\n- **Bébés joueurs** – du samedi 19 septembre 2026 au samedi 26 juin 2027 (certains samedis) – Médiathèque Alphonse Daudet, 24 rue Edgar Quinet, 30100 Alès (Gard). Ateliers ludiques pour éveiller les sens des tout‑petits (0‑3 ans) en partageant rires et découvertes. Entrée libre (inscription requise). [En savoir plus](https://openagenda.com/ales-agglomeration/events/bebes-joueurs-6856546)\n\n- **Atelier de Pâques** – le mercredi 1 avril 2026 à 14 h 30 – Médiathèque La Bergerie, 11 rue Jean Giono, 30340 Saint‑Privat‑des‑Vieux (Gard). Animation gratuite destinée aux enfants dès 6 ans autour d’un atelier créatif de Pâques. Gratuit (inscription requise). [En savoir plus](https://openagenda.com/ales-agglomeration/events/atelier-de-paques-353653)\n\n- **LES JARDINIERS·ères DE LA LECTURE** – le mercredi 13 mai 2026 à 09 h 45 – Médiathèque de Riscle, place de la Libération, 32400 Riscle (Gers). Lecture d’histoires et ateliers créatifs pour les 0‑8 ans, séparés en « Majuscules » (3‑7 ans) et « Minuscules » (0‑3 ans). Gratuit (inscription recommandée). [En savoir plus](https://openagenda.com/escambis-agenda-du-reseau-des-bibliotheques-du-gers/events/les-jardinierseres-de-la-lecture-7033217)",
+  "seconds": 44.3
+ },
+ "8409d7a06142f76b0f8ebcff4416d9d61cc34ae75ee05603baeef29d872839f1": {
+  "id": "Q09",
+  "type": "formulation libre",
+  "today": "2026-03-13",
+  "turns": [
+   "J'aime regarder le ciel la nuit, que me conseillez-vous ?"
+  ],
+  "request": {
+   "query": "J'aime regarder le ciel la nuit, que me conseillez-vous ?",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026"
+  ],
+  "events": [
+   {
+    "uid": "5082920",
+    "title": "Et si un manuscrit médiéval pouvait encore nous parler du ciel d’aujourd’hui ?",
+    "city": "Cordes-sur-Ciel",
+    "url": "https://openagenda.com/ndm-2026-occitanie/events/et-si-un-manuscrit-medieval-pouvait-encore-nous-parler-du-ciel-daujourdhui",
+    "score": 0.8096,
+    "context": "[1]\nTitre : Et si un manuscrit médiéval pouvait encore nous parler du ciel d’aujourd’hui ?\nDates : Samedi 23 mai, 20h00\nLieu : Musée Charles Portal - Histoire et patrimoine, 1 Rue Saint-Michel, 81170 Cordes-sur-Ciel, France, Cordes-sur-Ciel, Tarn\nDes saints qui furent des hommes et femmes bien réels, locaux ou non, parfois oubliés aujourd’hui. À travers la lecture du mois de mai, découvrez comment nos ancêtres suivaient les cycles de la Lune… et comment ces mêmes méthodes permettent encore aujourd’hui de retrouver les lunaisons. Le voyage se poursuit avec un détour par le ciel de 1222, sur les traces du passage de la célèbre comète de Halley. Bien qu'elle fut à l'époque essentiellement observée en Asie, on en trouve quelques traces en Europe. Puis changement de siècle avec la remarquable “machine à éclipses” de M. de La Hire : un outil du XVIIIᵉ siècle pour prévoir lunaisons et éclipses, témoin d’une astronomie en pleine évolution. Et parce que rien ne remplace le ciel lui-même, la soirée se prolonge par des observations au télescope depuis la Tour Nord du musée. La Lune, en premier quartier, éclairera doucement la nuit… et ouvrira la porte aux merveilles du ciel profond.\nPériode exacte : le samedi 23 mai 2026\nLien : https://openagenda.com/ndm-2026-occitanie/events/et-si-un-manuscrit-medieval-pouvait-encore-nous-parler-du-ciel-daujourdhui",
+    "kept": true,
+    "reason": "Propose une observation du ciel au télescope, donc correspond."
+   },
+   {
+    "uid": "66265046",
+    "title": "La Nuit des Étoiles 2026",
+    "city": "Alès",
+    "url": "https://openagenda.com/aplf-planetariums/events/la-nuit-des-etoiles-2026",
+    "score": 0.8096,
+    "context": "[2]\nTitre : La Nuit des Étoiles 2026\nDates : Vendredi 14 août, 21h00\nLieu : École municipale d’Astronomie, Pôle Culturel et Scientifique, 155 rue du Faubourg de Rochebelle, 30100 Alès, Alès, Gard\n🌤️ Sous réserve des conditions météorologiques 🥾 Tenue et chaussures adaptées obligatoires. 📋 Visite sur inscription et sous condition d’accès au site. 👉 Inscription en ligne : https://ecoleastro.ales.fr/?uid=50875430 🔭 À PARTIR DE 22H15 – OBSERVATION DU CIEL AU TÉLESCOPE Avec l’association L’Étoile Cévenole 🌟 Selon les conditions du ciel, partez à la découverte de : 🌌 Galaxies ✨ Étoiles doubles ⭐ Amas d’étoiles ☁️ Nébuleuses 🔭 Et bien d’autres merveilles du ciel profond ! Animation gratuite. 🦋 22H15 – ATELIER DE RECHERCHE PARTICIPATIVE « Insectes et ciel étoilé » animé par Michel Albaret Découvrez comment chacun peut contribuer à l’étude de l’impact de la pollution lumineuse sur la biodiversité nocturne.\nPériode exacte : le vendredi 14 août 2026\nConditions : Gratuit sauf séance de planétarium au tarif unique de 3€\nLien : https://openagenda.com/aplf-planetariums/events/la-nuit-des-etoiles-2026",
+    "kept": true,
+    "reason": "Observation du ciel au télescope la nuit, correspond."
+   },
+   {
+    "uid": "14349644",
+    "title": "Nuit de l'Équinoxe 2026",
+    "city": "Alès",
+    "url": "https://openagenda.com/aplf-planetariums/events/nuit-de-lequinoxe-2026",
+    "score": 0.8082,
+    "context": "[3]\nTitre : Nuit de l'Équinoxe 2026\nDates : Samedi 21 mars, 18h00\nLieu : École municipale d’Astronomie, Pôle Culturel et Scientifique, 155 rue du Faubourg de Rochebelle, 30100 Alès, Alès, Gard\nLes places pour la conférence sont également à réserver sur cette page avec le lien dans les outils d'inscription Observation du ciel en soirée La soirée se poursuivra à partir de 19h30 avec une séance d’observation du ciel à l’aide des instruments de l’association L’Étoile Cévenole. Les participants pourront découvrir les astres visibles ce soir-là et apprendre à repérer constellations et objets célestes. Cette observation aura lieu sous réserve de conditions météorologiques favorables. Entrée Libre est gratuite. Un événement pour tous les curieux du ciel À travers La Nuit de l’Équinoxe, l’École Municipale d’Astronomie et l’association L’Étoile Cévenole souhaitent partager leur passion et rendre l’astronomie accessible à tous, des familles aux amateurs curieux, en passant par les passionnés d’astronomie. Un rendez-vous unique pour remonter le fil de l’histoire de l’Univers et terminer la soirée sous les étoiles.\nPériode exacte : le samedi 21 mars 2026\nConditions : inscription gratuit pour la conférence\nLien : https://openagenda.com/aplf-planetariums/events/nuit-de-lequinoxe-2026",
+    "kept": true,
+    "reason": "Observation du ciel nocturne et conférence, correspond."
+   },
+   {
+    "uid": "36672618",
+    "title": "Le jour de la nuit : à la découverte de la biodiversité nocturne",
+    "city": "Cendras",
+    "url": "https://openagenda.com/ales-agglomeration/events/le-jour-de-la-nuit-a-la-decouverte-de-la-biodiversite-nocturne",
+    "score": 0.8065,
+    "context": "[4]\nTitre : Le jour de la nuit : à la découverte de la biodiversité nocturne\nDates : Samedi 10 octobre, 18h00\nLieu : Biosphéra, 18 rue Vincent Faita, 30480 Cendras, Cendras, Gard\nRésumé : Soirée de sensibilisation à destination du grand public sur les menaces qui pèsent sur l’écosystème.\nDescription : Au programme : Dès 18h00 : inauguration de l’exposition de Carole Reboul autour de la nuit. Au travers de ces photos, Carole vous invite à observer, imaginer et vous laisser porter par l’incroyable beauté des paysages nocturnes et du ciel cévenol. À 18h30 : conférence sur la nuit et ses enjeux (biodiversité nocturne, ciel étoilé, pollution lumineuse, ses impacts et les solutions). Dès la nuit couchée : balade nocturne dans la commune de Cendras, avec un focus sur les voltigeuses de la nuit : les chauves-souris. Émerveillez-vous et découvrez les richesses de la nuit, à préserver absolument. En cas de fringale n’hésitez pas à prendre de quoi grignoter.\nOrganisateur : Alès Agglomération\nConditions : Gratuit, sans inscription.\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le samedi 10 octobre 2026\nLien : https://openagenda.com/ales-agglomeration/events/le-jour-de-la-nuit-a-la-decouverte-de-la-biodiversite-nocturne",
+    "kept": false,
+    "reason": "Principalement axé sur biodiversité nocturne, pas d’observation du ciel, ne correspond pas."
+   },
+   {
+    "uid": "61847774",
+    "title": "CÉVENNES - Spectacle Déployer la nuit",
+    "city": "Gorges du Tarn Causses",
+    "url": "https://openagenda.com/darkskyfrance/events/cevennes-spectacle-deployer-la-nuit",
+    "score": 0.8057,
+    "context": "[5]\nTitre : CÉVENNES - Spectacle Déployer la nuit\nDates : Samedi 20 juin, 21h30\nLieu : Hameau La Condamine - Causse Méjean, montbrun 48210, Gorges du Tarn Causses, Lozère\nDescription : Sous le ciel étoilé, la nuit devient musique. Quand le soleil se couche, quatre musicien·ne·s nous invitent à un voyage musical dans la nuit. Une chanteuse, un violoncelle, une flûte, un saxophone et des percussions nous guident dans l’obscurité. La nuit est douce, mystérieuse et pleine de rêves. Elle appartient à tous les êtres vivants. Elle est le début et la fin de chaque jour. Avec des musiques anciennes (Monteverdi, Merula…) et modernes (Cage, Stockhausen), le quatuor joue une nuit pleine de poésie, de magie et d’écoute. Le coeur de ce concert, c’est O Notte, une pièce créée spécialement pour ce moment unique. On ferme les yeux, on tend l’oreille, ici, la nuit est vivante. Elle nous rassemble. Elle nous ouvre les sens. Un moment rare, à vivre ensemble, à la belle étoile.\nPériode exacte : le samedi 20 juin 2026\nConditions : 6 € (enfants) / 10 € (groupes de + de 10 pers, demandeurs d'emploi, + 65 ans, ...) / 12 € (plein tarif)\nLien : https://openagenda.com/darkskyfrance/events/cevennes-spectacle-deployer-la-nuit",
+    "kept": false,
+    "reason": "Spectacle musical sous les étoiles, pas d’observation du ciel, ne correspond pas."
+   }
+  ],
+  "answer": "Voici trois soirées d’observation du ciel qui pourraient vous intéresser :\n\n- **Et si un manuscrit médiéval pouvait encore nous parler du ciel d’aujourd’hui ?**  \n  Date : le samedi 23 mai 2026  \n  Lieu : Musée Charles Portal - Histoire et patrimoine, 1 Rue Saint‑Michel, 81170 Cordes‑sur‑Ciel, Tarn  \n  Description : une soirée mêlant lecture d’un manuscrit du XIIᵉ siècle, démonstration d’une « machine à éclipses » du XVIIIᵉ siècle, puis observation de la Lune et du ciel profond au télescope depuis la Tour Nord du musée.  \n  Conditions / prix : non précisé.  \n  Lien : https://openagenda.com/ndm-2026-occitanie/events/et-si-un-manuscrit-medieval-pouvait-encore-nous-parler-du-ciel-daujourdhui  \n\n- **La Nuit des Étoiles 2026**  \n  Date : le vendredi 14 août 2026  \n  Lieu : École municipale d’Astronomie, Pôle Culturel et Scientifique, 155 rue du Faubourg de Rochebelle, 30100 Alès, Gard  \n  Description : observation du ciel au télescope (galaxies, nébuleuses, amas, etc.) à partir de 22 h 15, accompagnée d’un atelier participatif sur la pollution lumineuse et la biodiversité nocturne.  \n  Conditions / prix : animation gratuite ; séance de planétarium facturée 3 €.  \n  Lien : https://openagenda.com/aplf-planetariums/events/la-nuit-des-etoiles-2026  \n\n- **Nuit de l’Équinoxe 2026**  \n  Date : le samedi 21 mars 2026  \n  Lieu : École municipale d’Astronomie, Pôle Culturel et Scientifique, 155 rue du Faubourg de Rochebelle, 30100 Alès, Gard  \n  Description : conférence suivie d’une observation du ciel à 19 h 30 avec les instruments de l’association L’Étoile Cévenole, pour découvrir constellations et objets célestes.  \n  Conditions / prix : inscription gratuite pour la conférence ; entrée libre pour l’observation.  \n  Lien : https://openagenda.com/aplf-planetariums/events/nuit-de-lequinoxe-2026  ",
+  "seconds": 43.5
+ },
+ "03157d657795bc94368f48d06458ebf928a35c6f4d122a004cf9bc20e047a732": {
+  "id": "Q10",
+  "type": "géographique",
+  "today": "2026-03-13",
+  "turns": [
+   "Une randonnée dans les Pyrénées"
+  ],
+  "request": {
+   "query": "Une randonnée dans les Pyrénées",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [
+    "Ariège",
+    "Haute-Garonne",
+    "Hautes-Pyrénées",
+    "Pyrénées-Orientales"
+   ],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026",
+   "départements : Ariège, Haute-Garonne, Hautes-Pyrénées, Pyrénées-Orientales"
+  ],
+  "events": [
+   {
+    "uid": "68726008",
+    "title": "Aventure photo Bouquetin des Pyrénées",
+    "city": "Arrens-Marsous",
+    "url": "https://openagenda.com/econature/events/aventure-photo-bouquetin-des-pyrenees",
+    "score": 0.8565,
+    "context": "[1]\nTitre : Aventure photo Bouquetin des Pyrénées\nDates : 25 avril 2026 - 17 avril 2027, certains samedis\nLieu : Arrens-Marsous, Arrens-Marsous, Arrens-Marsous, Hautes-Pyrénées\nSelon leur situation, une ascension de 200 m de dénivelé pourra être proposée. Le pique-nique se fait en pleine nature. Ensuite, vous descendez progressivement pour rejoindre le point de départ de la veille, ponctuant la marche d'observations et de prises de vues. Retour entre 16h30-17h00. 🏔️ Dénivelé positif : 500m à 600m 🧭 Distance total (2 jours) : 15km 🍽️ dîner J1 et petit-déjeuner J2 inclus. Prévenir l’organisateur de tout régime alimentaire spécifique (allergies, intolérances, …) Durée : 32h30 Activité organisée par Hadrien - Accompagnateur Montagne et photographe naturaliste Infos et réservation sur EcoNature : https://www.eco-nature.org/experience/aventure-photo-bouquetin-des-pyrenees-3859\nPériode exacte : du samedi 25 avril 2026 au dimanche 18 avril 2027\nConditions : Tarifs : Adulte 280€\nLien : https://openagenda.com/econature/events/aventure-photo-bouquetin-des-pyrenees",
+    "kept": true,
+    "reason": "Randonnée de deux jours en montagne dans les Pyrénées."
+   },
+   {
+    "uid": "31651941",
+    "title": "Tours et détours à Cazaux-Debat",
+    "city": "Cazaux-Debat",
+    "url": "https://openagenda.com/jpp2026/events/tours-et-detours-a-cazaux-debat",
+    "score": 0.8463,
+    "context": "[2]\nTitre : Tours et détours à Cazaux-Debat\nDates : Dimanche 28 juin, 09h30\nLieu : en face du pont de Cazaux-Debat, 65590 Cazaux-Debat, Cazaux-Debat, Hautes-Pyrénées\nRésumé : Une randonnée d'une douzaine de kilomètres autour et dans le village de Cazaux-Debat pour en découvrir les secrets\nDescription : Rendez-vous en face du pont de Cazaux-Debat, à 9h30. Départ par le chemin d'Ilhan avant de traverser la Neste et de remonter vers le village ; visite du village et de l'église (sous réserve). Montée vers Ris par Houtadaous ; pique-nique à la chapelle des neiges ; descente vers le mail de Lagarde, puis chapelle des Torents, Pas de Gat (sous réserve) et retour aux voitures. En cas d'intemperie, le parcours sera adapté et réduit. S'équiper pour une randonnée en montagne, avec 500 mètres de dénivellé, des sentiers pouvant être escarpés et raides par endroit ; prévoir le pique-nique, Poncho, chaussures de randonnée...\nMots-clés : circuit, découverte, randonnée, village, montagne\nOrganisateur : Journées du Patrimoine de Pays 2026\nConditions : Entrée libre\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le dimanche 28 juin 2026\nLien : https://openagenda.com/jpp2026/events/tours-et-detours-a-cazaux-debat",
+    "kept": true,
+    "reason": "Randonnée d'une douzaine de km autour de Cazaux‑Debat, dans les Pyrénées."
+   },
+   {
+    "uid": "40489987",
+    "title": "Fermes en Fête le 6&7 juin à la Coma Llarga",
+    "city": "Matemale",
+    "url": "https://openagenda.com/les-evenements-bienvenue-a-la-ferme-pyrenees-orientales/events/fermes-en-fete-le-6and7-juin-a-la-coma-llarga",
+    "score": 0.845,
+    "context": "[3]\nTitre : Fermes en Fête le 6&7 juin à la Coma Llarga\nDates : 6 et 7 juin\nLieu : Matemale (66), Matemale, Matemale, Pyrénées-Orientales\nLes produits de la ferme : Chèvres, brebis, savons et peaux tannés ➡️ AU PROGRAMME : Samedi 6 juin : 9h30 : Partir pour chercher le troupeau sous le barrage / Retour à la ferme avec le troupeau à travers la forêt (A/R 3km à plat) Visite commentée de la ferme, démonstration traite à la main et démonstration de chiens de troupeau 12h00 : Repas fermier (Proposé par le GAEC le Dourmidou au restaurant La Chèvre'rit - réserver auprès du Dourmidou : 06 73 98 72 85) Dimanche 7 juin Journée transhumance (sur réservation) (10 personnes maximum) Départ de la ferme et guidage du troupeau de Matemale à Railleu (10 km; dénivelé positif 200m; dénivelé négatif 400m) / Pause au Col de Creu : Pique-nique froid proposé par la ferme (10€/personne) Chiens interdits, prévoir chaussures et vêtements adaptés à la randonnée, ainsi que de l'eau.\nPériode exacte : du samedi 6 juin 2026 au dimanche 7 juin 2026\nConditions : Entrée libre\nLien : https://openagenda.com/les-evenements-bienvenue-a-la-ferme-pyrenees-orientales/events/fermes-en-fete-le-6and7-juin-a-la-coma-llarga",
+    "kept": false,
+    "reason": "Événement fermier, la marche n'est pas l'activité principale."
+   },
+   {
+    "uid": "73215493",
+    "title": "Balade de l’émerveillement à 2 voix",
+    "city": "Bonnemazon",
+    "url": "https://openagenda.com/jpp2026/events/balade-de-lemerveillement-a-2-voix",
+    "score": 0.8445,
+    "context": "[4]\nTitre : Balade de l’émerveillement à 2 voix\nDates : Samedi 27 juin, 14h30\nLieu : Ancienne abbaye cistercienne de l'Escaladieu, Route de Bagnères 65130 BONNEMAZON, Bonnemazon, Hautes-Pyrénées\nRésumé : Une balade le long de l'Arros entre histoire des moines et créativité !\nDescription : Sur le parcours le long de l'Arros, on se rappelle de l’importance historique de l’eau pour les moines cisterciens du Moyen-âge jusqu’au XVIII°siècle, on convoque ses sens et on s’ouvre à la créativité le long de la rivière. Balade menée par Manon Luneau (La cactée qui caquette) et une médiatrice culturelle de l'abbaye. Durée : 2h30 Tous publics Réservation conseillée Prévoir tenue adaptée à la randonnée.\nMots-clés : balade, histoire, créativité\nOrganisateur : Journées du Patrimoine de Pays 2026\nConditions : 5€/adulte, 2€/enfant\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le samedi 27 juin 2026\nLien : https://openagenda.com/jpp2026/events/balade-de-lemerveillement-a-2-voix",
+    "kept": false,
+    "reason": "Balade culturelle de 2h30, pas une vraie randonnée."
+   },
+   {
+    "uid": "72409954",
+    "title": "La Gourgue d'Asque",
+    "city": "Lomné",
+    "url": "https://openagenda.com/jpp2026/events/la-gourgue-dasque",
+    "score": 0.8423,
+    "context": "[5]\nTitre : La Gourgue d'Asque\nDates : Vendredi 26 juin, 10h00\nLieu : La Gourgue d'Asque, Route d'Esparros, Lomné, Hautes-Pyrénées\nRésumé : Jean-Sébastien GION nous mènera des sources de l'Arros à la découverte du travail de l'eau et à la découverte de la Petite Amazonie (forêt humide à ambiance tropicale). RDV 10H parking.\nDescription : Jean-Sébastien GION, \"Maison de la Découverte Pyrénéenne\", est un fidèle partenaire de la Maison des Ferrère et du Baroque Pyrénéen d'Asté, lors des animations des Journées du Patrimoines de Pays. Cette année, nous changeons de vallée et il nous propose une randonnée au départ de la Gourgue d'Asque, sur les rives de l'Arros pour nous faire découvrir l'impact de l'eau sur le milieu botanique et sur l'érosion créatrice de grottes et modulatrice du paysage. RDV à 10h au parking et n'oubliez pas votre pique-nique !\nMots-clés : marche, découverte, randonnée, eau, érosion\nOrganisateur : Journées du Patrimoine de Pays 2026\nConditions : 12 euros\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le vendredi 26 juin 2026\nLien : https://openagenda.com/jpp2026/events/la-gourgue-dasque",
+    "kept": true,
+    "reason": "Randonnée guidée le long de l'Arros, dans les Pyrénées."
+   }
+  ],
+  "answer": "Voici trois randonnées proposées dans les Pyrénées :\n\n**Aventure photo Bouquetin des Pyrénées**  \n*Période exacte :* du samedi 25 avril 2026 au dimanche 18 avril 2027  \n*Lieu :* Arrens‑Marsous, Hautes‑Pyrénées  \nRandonnée de deux jours avec ascension (500‑600 m de dénivelé), prises de vues du bouquetin, dîner J1 et petit‑déjeuner J2 inclus.  \n*Tarif :* Adulte 280 €  \n🔗 <https://openagenda.com/econature/events/aventure-photo-bouquetin-des-pyrenees>\n\n**Tours et détours à Cazaux‑Debat**  \n*Période exacte :* le dimanche 28 juin 2026  \n*Lieu :* en face du pont de Cazaux‑Debat, 65590 Cazaux‑Debat, Hautes‑Pyrénées  \nRandonnée d’une douzaine de kilomètres autour du village, visite du centre et pique‑nique à la chapelle des neiges, avec 500 m de dénivelé.  \n*Conditions :* Entrée libre (inscription sur place)  \n🔗 <https://openagenda.com/jpp2026/events/tours-et-detours-a-cazaux-debat>\n\n**La Gourgue d’Asque**  \n*Période exacte :* le vendredi 26 juin 2026  \n*Lieu :* La Gourgue d’Asque, Route d’Esparros, Lomné, Hautes‑Pyrénées  \nRandonnée le long de l’Arros pour découvrir l’impact de l’eau sur le milieu botanique et la « Petite Amazonie », guidée par Jean‑Sébastien GION.  \n*Tarif :* 12 € (inscription obligatoire)  \n🔗 <https://openagenda.com/jpp2026/events/la-gourgue-dasque>",
+  "seconds": 46.0
+ },
+ "b2115e76dda1beb07b039026d0d9d6c709fed8369a8231259952574f35dac0b3": {
+  "id": "Q11",
+  "type": "pratique",
+  "today": "2026-03-13",
+  "turns": [
+   "Un spectacle accessible en fauteuil roulant"
+  ],
+  "request": {
+   "query": "Un spectacle accessible en fauteuil roulant",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026"
+  ],
+  "events": [
+   {
+    "uid": "22926709",
+    "title": "Figure.S",
+    "city": "Rousson",
+    "url": "https://openagenda.com/ales-agglomeration/events/figures",
+    "score": 0.8388,
+    "context": "[1]\nTitre : Figure.S\nDates : Dimanche 29 mars, 16h30\nLieu : Auditorium de Rousson, Espace Jean-Jaurès, 30340 Rousson, Rousson, Gard\nÉcriture Filip Forgeau, sur une idée originale de Théo Kremel | Mise en scène Philippe Flahaut | Interprétation Théo Kremel | Création sonore et musique live Victor Pol Occasion unique de porter un nouveau regard sur le handicap dans le domaine de la création artistique, de s'interroger sur ce que la différence peut apporter, et surtout de briser les préjugés qui y sont associés, u n temps d'échange et de rencontre avec l'acteur Théo Kermel et le metteur en scène Philippe Flahaut est prévu en bord de scène à l'issue de la représentation.\nPériode exacte : le dimanche 29 mars 2026\nConditions : Durée 1h | Tout public à partir de 14 ans | Plein tarif 8€ / -18 ans 3€ | Billetterie en mairie de Rousson et sur place le jour du spectacle (ouverte 45 minutes avant la représentation)\nLien : https://openagenda.com/ales-agglomeration/events/figures",
+    "kept": true,
+    "reason": "Spectacle, accessibilité en fauteuil roulant non précisée."
+   },
+   {
+    "uid": "57213360",
+    "title": "[Espace Roguet] Dès que possible, rejoignez la route en surbrillance - Ultra Lux Météores",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-des-que-possible-rejoignez-la-route-en-surbrillance-ultra-lux-meteores",
+    "score": 0.8381,
+    "context": "[2]\nTitre : [Espace Roguet] Dès que possible, rejoignez la route en surbrillance - Ultra Lux Météores\nDates : Vendredi 10 avril, 20h30\nLieu : Espace Roguet, 9 rue de Gascogne 31300 Toulouse, Toulouse, Haute-Garonne\nMots-clés : Gratuit, Roguet, Espace Roguet, Haute-Garonne, Conseil départemental Haute-Garonne, Toulouse, Spectacle, Création, Résidence, Théâtre, Ultra Lux Météores, Dès que possible rejoignez la route en surbrillance, féminisme, égalité, système médical, Rétroprojection\nOrganisateur : Espace Roguet\nConditions : Les représentations sont gratuites et sans réservation dans la limite des places disponibles. Les billets sont à retirer à l’entrée 30 minutes avant le début des spectacles. Les billets seront uniquement remis aux personnes présentes physiquement.\nÂge : à partir de 12 ans\nMode : Sur place\nStatut : Programmé\nPériode exacte : le vendredi 10 avril 2026\nLien : https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-des-que-possible-rejoignez-la-route-en-surbrillance-ultra-lux-meteores",
+    "kept": true,
+    "reason": "Spectacle, accessibilité en fauteuil roulant non précisée."
+   },
+   {
+    "uid": "28411405",
+    "title": "Soirée de présentation de la saison culturelle 26-27",
+    "city": "Perpignan",
+    "url": "https://openagenda.com/tac-troupuscule/events/soiree-de-presentation-de-la-saison-culturelle-26-27",
+    "score": 0.8369,
+    "context": "[3]\nTitre : Soirée de présentation de la saison culturelle 26-27\nDates : Vendredi 25 septembre, 19h00\nLieu : Théâtre Aux Croisements, 31 rue des Romarins, 66000 Perpignan, Perpignan, Pyrénées-Orientales\nRésumé : Un premier rendez-vous pour ouvrir la saison, rencontrer les artistes et partager les envies qui traverseront l’année.\nDescription : Pour lancer la saison 26-27, le Théâtre Aux Croisements vous invite à une soirée de présentation conviviale et ouverte à toutes et tous. Au fil de la soirée, l’équipe partagera les temps forts de la programmation, les rendez-vous à ne pas manquer, les projets menés avec les artistes, les actions culturelles et les propositions accessibles aux publics sourds et entendants. Ce moment permet de découvrir l’esprit de la saison, de poser des questions, d’échanger avec l’équipe et, selon les présences confirmées, de rencontrer plusieurs artistes accueilli·es au TAC. Une soirée simple, chaleureuse et festive pour ouvrir ensemble cette nouvelle année culturelle.\nOrganisateur : TAC - Troupuscule\nConditions : Entrée libre\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap moteur']\nInscription : sur inscription\nPériode exacte : le vendredi 25 septembre 2026\nLien : https://openagenda.com/tac-troupuscule/events/soiree-de-presentation-de-la-saison-culturelle-26-27",
+    "kept": false,
+    "reason": "Événement de présentation, pas un spectacle."
+   },
+   {
+    "uid": "9477486",
+    "title": "[Espace Roguet] L’empreinte de l’ange - Compagnie Samuel Mathieu",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-lempreinte-de-lange-compagnie-samuel-mathieu",
+    "score": 0.8344,
+    "context": "[4]\nTitre : [Espace Roguet] L’empreinte de l’ange - Compagnie Samuel Mathieu\nDates : Vendredi 3 avril, 20h30\nLieu : Espace Roguet, 9 rue de Gascogne 31300 Toulouse, Toulouse, Haute-Garonne\nLes représentations sont gratuites et sans réservation dans la limite des places disponibles. Les billets sont à retirer à l’entrée 30 minutes avant le début des spectacles. Les billets seront uniquement remis aux personnes présentes physiquement. Les spectacles commencent à l’heure. ‎‎‎‎‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎‎ ‎ ‎ ‎ ‎ ‎ ‎ ▼ ACCESSIBILITÉ Personnes à mobilité réduite : une place de parking est en accès direct au site. Des places en bord de scène sont disponibles. Système d’aide à l’écoute : lieu équipé d’un système d’amplification sonore Opus Technologies spécifique pour les personnes malentendantes. Pour les personnes non appareillées 5 casques avec boucle tour de cou sont disponibles. Pour les personnes appareillées (avec fonction T), une boucle magnétique pourra être utilisée pour les spectacles amplifiés.\nPériode exacte : le vendredi 3 avril 2026\nConditions : Les représentations sont gratuites et sans réservation dans la limite des places disponibles. Les billets sont à retirer à l’entrée 30 minutes avant le début des spectacles. Les billets seront uniquement remis aux personnes présentes physiquement.\nLien : https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-lempreinte-de-lange-compagnie-samuel-mathieu",
+    "kept": true,
+    "reason": "Spectacle avec accessibilité en fauteuil roulant confirmée."
+   },
+   {
+    "uid": "84778542",
+    "title": "Citadelles du Pays cathare",
+    "city": "Toulouse",
+    "url": "https://openagenda.com/o-agenda-des-tiers-lieux/events/citadelles-du-pays-cathare",
+    "score": 0.8341,
+    "context": "[5]\nTitre : Citadelles du Pays cathare\nDates : Vendredi 26 juin, 18h00\nLieu : Ostal d'Occitania (Tolosa), 11 rue Malcousinat 31000 Toulouse, Toulouse, Haute-Garonne\nLe trottoir est étroit et souvent encombré par des vélos attachés au mobilier urbain. Accès à la rue Malcousinat par la rue de la Bourse : des voitures sont souvent en stationnement à l'entrée de la rue pouvant gêner l'accès aux personnes en fauteuil roulant. Le trottoir est plus large que du côté de la rue des changes mais peut également être encombré de vélos. Salle Perbòsc (lieu de l'événement) Salle située au rez de chaussée de l'Ostal d'Occitania. Il y a une petite marche de quelques centimètres pour accéder à la salle. Une rampe d'accès mobile est installée. Des chaises dont disponibles dans la salle. Des bouchons d'oreille sont à prévoir pour les concerts ou Parladissas. La salle est sombre même avec l'éclairage. Des toilettes PMR avec barre d'appui sont accessibles à quelques mètres de la salle dans la Cour de l'Ostal d'Occitania. Les Manoeuvres en fauteuil roulant sont possibles à l'intérieur.\nPériode exacte : le vendredi 26 juin 2026\nConditions : Entrée libre\nLien : https://openagenda.com/o-agenda-des-tiers-lieux/events/citadelles-du-pays-cathare",
+    "kept": true,
+    "reason": "Spectacle (concert) avec accessibilité en fauteuil roulant confirmée."
+   }
+  ],
+  "answer": "Voici une sélection de spectacles dont l’accessibilité en fauteuil roulant est confirmée ou non :\n\n- **Figure.S**  \n  Date : le dimanche 29 mars 2026  \n  Lieu : Auditorium de Rousson, Espace Jean‑Jaurès, 30340 Rousson (Gard)  \n  Description : création artistique qui propose un nouveau regard sur le handicap et invite à briser les préjugés.  \n  Conditions : plein tarif 8 €, -18 ans 3 € ; billetterie en mairie et sur place (ouvert 45 min avant).  \n  Accessibilité : aucune information sur l’accès en fauteuil roulant n’est fournie.  \n  <https://openagenda.com/ales-agglomeration/events/figures>\n\n- **[Espace Roguet] Dès que possible, rejoignez la route en surbrillance – Ultra Lux Météores**  \n  Date : le vendredi 10 avril 2026  \n  Lieu : Espace Roguet, 9 rue de Gascogne, 31300 Toulouse (Haute‑Garonne)  \n  Description : spectacle gratuit mêlant création théâtrale, féminisme et réflexion sur le système médical.  \n  Conditions : gratuit, sans réservation, billets à retirer 30 min avant le spectacle.  \n  Accessibilité : aucune indication concernant l’accès en fauteuil roulant.  \n  <https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-des-que-possible-rejoignez-la-route-en-surbrillance-ultra-lux-meteores>\n\n- **[Espace Roguet] L’empreinte de l’ange – Compagnie Samuel Mathieu**  \n  Date : le vendredi 3 avril 2026  \n  Lieu : Espace Roguet, 9 rue de Gascogne, 31300 Toulouse (Haute‑Garonne)  \n  Description : représentation gratuite qui explore les traces invisibles laissées par les êtres.  \n  Conditions : gratuit, sans réservation, billets à retirer 30 min avant le spectacle.  \n  Accessibilité : **accessible** ; places de parking en accès direct, places en bord de scène, rampe d’accès et système d’amplification sonore pour malentendants.  \n  <https://openagenda.com/haute-garonne-le-departement/events/espace-roguet-lempreinte-de-lange-compagnie-samuel-mathieu>\n\n- **Citadelles du Pays cathare**  \n  Date : le vendredi 26 juin 2026  \n  Lieu : Ostal d’Occitania (Salle Perbòsc), 11 rue Malcousinat, 31000 Toulouse (Haute‑Garonne)  \n  Description : concert immersif au cœur du patrimoine cathare, avec ambiance sombre et sonorités fortes.  \n  Conditions : entrée libre.  \n  Accessibilité : **accessible** ; petite marche compensée par une rampe mobile, manoeuvres en fauteuil roulant possibles à l’intérieur, toilettes PMR à proximité.  \n  <https://openagenda.com/o-agenda-des-tiers-lieux/events/citadelles-du-pays-cathare>",
+  "seconds": 45.4
+ },
+ "71c6fdb170ab4cba2aa6b7fca4707ee9ce1f9ef5f49a2ed32542fb04ab186648": {
+  "id": "Q12",
+  "type": "géographique",
+  "today": "2026-03-13",
+  "turns": [
+   "Un atelier pour m'aider à trouver un emploi à Montpellier"
+  ],
+  "request": {
+   "query": "Un atelier pour m'aider à trouver un emploi à Montpellier",
+   "city": "Montpellier",
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026",
+   "commune : Montpellier"
+  ],
+  "events": [
+   {
+    "uid": "70246962",
+    "title": "Boostez votre recherche d'emploi : atelier spécial sortants de formation",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/francetravail/events/boostez-votre-recherche-demploi-atelier-special-sortants-de-formation",
+    "score": 0.8705,
+    "context": "[1]\nTitre : Boostez votre recherche d'emploi : atelier spécial sortants de formation\nDates : Mardi 28 avril, 14h00\nLieu : Agence MONTPELLIER CEVENNES, 34080 Montpellier, Montpellier, Hérault\nRésumé : Rejoignez-nous pour un atelier collectif spécialement conçu pour les sortants de formation.\nDescription : Rejoignez-nous pour un atelier collectif spécialement conçu pour les sortants de formation. Cet événement vous présentera les outils et dispositifs essentiels pour vous aider à retrouver un emploi après la fin de votre formation. Vous aurez l'opportunité de rencontrer des professionnels et d'obtenir des conseils précieux pour booster votre recherche d'emploi. Ne manquez pas cette occasion de vous équiper des meilleures ressources pour réussir votre insertion professionnelle. Accueil et présenta\nMots-clés : Marché du travail, Se préparer, S'informer, Insertion, Stratégie et techniques de recherches d'emploi\nOrganisateur : Mes événements France Travail\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mardi 28 avril 2026\nLien : https://openagenda.com/francetravail/events/boostez-votre-recherche-demploi-atelier-special-sortants-de-formation",
+    "kept": true,
+    "reason": "Atelier dédié à la recherche d'emploi, correspond à la demande."
+   },
+   {
+    "uid": "36432437",
+    "title": "Atelier de préparation au salon Handijob 2026",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/francetravail/events/atelier-de-preparation-au-salon-handijob-2026-4878368",
+    "score": 0.8666,
+    "context": "[2]\nTitre : Atelier de préparation au salon Handijob 2026\nDates : Mercredi 14 octobre, 09h00\nLieu : Agence MONTPELLIER CEVENNES, 34080 Montpellier, Montpellier, Hérault\nRésumé : Atelier de préparation au salon de l'emploi Handijob (Handicap, Emploi et Formation), qui aura lieu à la salle des rencontres de la Mairie de Montpellier lors de la semaine du handicap.\nDescription : Atelier de préparation au salon de l'emploi Handijob (Handicap, Emploi et Formation), qui aura lieu à la salle des rencontres de la Mairie de Montpellier lors de la semaine du handicap. Réunion d'information collective. Notre objectif: vous donner les clés pour réussir votre participation à cet évènement et en faire une source d'opportunités. Prévoir deux heures.\nMots-clés : La semaine du handicap, Découverte secteur / métier, S'informer, Aides à l'emploi, Se préparer\nOrganisateur : Mes événements France Travail\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mercredi 14 octobre 2026\nLien : https://openagenda.com/francetravail/events/atelier-de-preparation-au-salon-handijob-2026-4878368",
+    "kept": true,
+    "reason": "Atelier de préparation au salon d'emploi, pertinent pour trouver un emploi."
+   },
+   {
+    "uid": "45103508",
+    "title": "Automne de l'emploi - Atelier préparatoire Soyez prêt !",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/francetravail/events/automne-de-lemploi-atelier-preparatoire-soyez-pret-7665434",
+    "score": 0.8644,
+    "context": "[3]\nTitre : Automne de l'emploi - Atelier préparatoire Soyez prêt !\nDates : Mardi 27 octobre, 09h30\nLieu : Agence MONTPELLIER CEVENNES, 34080 Montpellier, Montpellier, Hérault\nRésumé : Participez à notre atelier préparatoire, pour maximiser vos chances de réussite en vue de l'automne de l'emploi qui aura lieu du 02 au 06 Novembre !\nDescription : Participez à notre atelier préparatoire, pour maximiser vos chances de réussite en vue de l'automne de l'emploi qui aura lieu du 02 au 06 Novembre ! L'automne de l'Emploi est un événement spécialement conçu pour vous, afin de faciliter votre rencontre avec des employeurs potentiels. Il s'agit d'un job dating, une formule dynamique et efficace pour échanger directement avec des recruteurs et découvrir des opportunités professionnelles. Pour assister à cet atelier préparatoire, inscrivez vous dés\nMots-clés : Marché du travail, Coaching, Se préparer, S'informer, Stratégie et techniques de recherches d'emploi\nOrganisateur : Mes événements France Travail\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mardi 27 octobre 2026\nLien : https://openagenda.com/francetravail/events/automne-de-lemploi-atelier-preparatoire-soyez-pret-7665434",
+    "kept": true,
+    "reason": "Atelier préparatoire à l'événement 'Automne de l'emploi', aide à la recherche d'emploi."
+   },
+   {
+    "uid": "77026153",
+    "title": "Dynamique emploi : faire le point et passer à l'action",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/francetravail/events/dynamique-emploi-faire-le-point-et-passer-a-laction",
+    "score": 0.8632,
+    "context": "[4]\nTitre : Dynamique emploi : faire le point et passer à l'action\nDates : Mardi 21 avril, 14h00\nLieu : Agence MONTPELLIER CEVENNES, 34080 Montpellier, Montpellier, Hérault\nRésumé : Participez à un atelier collectif dynamique pour faire le point sur votre situation professionnelle et relancer votre recherche d'emploi.\nDescription : Participez à un atelier collectif dynamique pour faire le point sur votre situation professionnelle et relancer votre recherche d'emploi. Cet atelier, animé par des conseillers à l'emploi, vous permet d'échanger en groupe (petits groupes et temps collectif) autour de votre parcours, de vos objectifs et des difficultés rencontrées. Vous pourrez : - clarifier votre métier recherché et votre objectif de retour à l'emploi - partager vos expériences et bénéficier du regard des autres participants - i\nMots-clés : Se préparer, Marché du travail, S'informer, Les outils du numérique\nOrganisateur : Mes événements France Travail\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mardi 21 avril 2026\nLien : https://openagenda.com/francetravail/events/dynamique-emploi-faire-le-point-et-passer-a-laction",
+    "kept": true,
+    "reason": "Atelier collectif pour relancer la recherche d'emploi, correspond."
+   },
+   {
+    "uid": "93179608",
+    "title": "ATELIER DYNAMISATION RESERVE AUX PERSONNES EN SITUATION D 'HANDICAP",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/francetravail/events/atelier-dynamisation-reserve-aux-personnes-en-situation-d-handicap-5721828",
+    "score": 0.8608,
+    "context": "[5]\nTitre : ATELIER DYNAMISATION RESERVE AUX PERSONNES EN SITUATION D 'HANDICAP\nDates : Vendredi 18 septembre, 09h30\nLieu : Agence MONTPELLIER CEVENNES, 34080 Montpellier, Montpellier, Hérault\nRésumé : Donnez un nouvel élan à votre projet professionnel Vous souhaitez faire le point sur votre situation, mieux comprendre vos atouts et choisir les solutions qui vous conviennent ?\nDescription : Donnez un nouvel élan à votre projet professionnel Vous souhaitez faire le point sur votre situation, mieux comprendre vos atouts et choisir les solutions qui vous conviennent ? Cet atelier vous accompagne pour penser votre parcours dans un cadre collectif bienveillant et dynamique. Objectifs de l'atelier Prendre du recul sur votre parcours et vos besoins actuels. Identifier vos contraintes, vos atouts et vos motivations. Découvrir les prestations existantes pour avancer dans votre projet profes\nMots-clés : Insertion, S'informer, Aides à l'emploi, Se préparer\nOrganisateur : Mes événements France Travail\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le vendredi 18 septembre 2026\nLien : https://openagenda.com/francetravail/events/atelier-dynamisation-reserve-aux-personnes-en-situation-d-handicap-5721828",
+    "kept": true,
+    "reason": "Atelier d'accompagnement à l'emploi pour personnes en situation de handicap, reste un atelier d'aide à l'emploi."
+   }
+  ],
+  "answer": "Voici les ateliers proposés à Montpellier pour vous aider dans votre recherche d’emploi :\n\n- **Boostez votre recherche d'emploi : atelier spécial sortants de formation**  \n  **Date :** mardi 28 avril 2026, 14 h00  \n  **Lieu :** Agence MONTPELLIER CEVENNES, 34080 Montpellier (Hérault)  \n  Atelier collectif destiné aux sortants de formation, présentant outils et dispositifs pour retrouver un emploi.  \n  **Condition :** inscription obligatoire.  \n  **Lien :** https://openagenda.com/francetravail/events/boostez-votre-recherche-demploi-atelier-special-sortants-de-formation  \n\n- **Atelier de préparation au salon Handijob 2026**  \n  **Date :** mercredi 14 octobre 2026, 09 h00  \n  **Lieu :** Agence MONTPELLIER CEVENNES, 34080 Montpellier (Hérault)  \n  Réunion d’information collective pour vous donner les clés de réussite lors du salon Handijob.  \n  **Condition :** inscription obligatoire.  \n  **Lien :** https://openagenda.com/francetravail/events/atelier-de-preparation-au-salon-handijob-2026-4878368  \n\n- **Automne de l'emploi – Atelier préparatoire Soyez prêt !**  \n  **Date :** mardi 27 octobre 2026, 09 h30  \n  **Lieu :** Agence MONTPELLIER CEVENNES, 34080 Montpellier (Hérault)  \n  Atelier préparatoire visant à maximiser vos chances pour le job‑dating « Automne de l’emploi ».  \n  **Condition :** inscription obligatoire.  \n  **Lien :** https://openagenda.com/francetravail/events/automne-de-lemploi-atelier-preparatoire-soyez-pret-7665434  \n\n- **Dynamique emploi : faire le point et passer à l'action**  \n  **Date :** mardi 21 avril 2026, 14 h00  \n  **Lieu :** Agence MONTPELLIER CEVENNES, 34080 Montpellier (Hérault)  \n  Atelier collectif pour clarifier votre projet professionnel et relancer votre recherche d’emploi.  \n  **Condition :** inscription obligatoire.  \n  **Lien :** https://openagenda.com/francetravail/events/dynamique-emploi-faire-le-point-et-passer-a-laction  \n\n- **ATELIER DYNAMISATION – Réservé aux personnes en situation de handicap**  \n  **Date :** vendredi 18 septembre 2026, 09 h30  \n  **Lieu :** Agence MONTPELLIER CEVENNES, 34080 Montpellier (Hérault)  \n  Atelier bienveillant pour faire le point sur votre parcours, identifier atouts et contraintes, et découvrir les prestations d’accompagnement.  \n  **Condition :** inscription obligatoire.  \n  **Lien :** https://openagenda.com/francetravail/events/atelier-dynamisation-reserve-aux-personnes-en-situation-d-handicap-5721828  \n\n*Toutes ces sessions nécessitent une inscription au préalable ; aucune information sur la gratuité ou l’accessibilité n’est précisée dans les fiches.*",
+  "seconds": 40.3
+ },
+ "88c7a39f9995442bea8c298d74cf7918ebf265a36346b7d72a930626a8d47960": {
+  "id": "Q13",
+  "type": "combinée",
+  "today": "2026-03-13",
+  "turns": [
+   "Un festival de musique dans l'Hérault cet été"
+  ],
+  "request": {
+   "query": "Un festival de musique dans l'Hérault cet été",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [
+    "Hérault"
+   ],
+   "start_date": "2026-06-21",
+   "end_date": "2026-09-22"
+  },
+  "criteria": [
+   "période : du 21/06/2026 au 22/09/2026",
+   "départements : Hérault"
+  ],
+  "events": [
+   {
+    "uid": "67739406",
+    "title": "Occitanià en Musica - Total Festum",
+    "city": "Soubès",
+    "url": "https://openagenda.com/o-agenda-des-tiers-lieux/events/occitania-en-musica-total-festum",
+    "score": 0.8342,
+    "context": "[1]\nTitre : Occitanià en Musica - Total Festum\nDates : Samedi 20 juin, 16h00\nLieu : rue de la Coural, Soubès (34), rue de la Coural, 34700 Soubès, France, Soubès, Hérault\nRésumé : avec Astéroïdes Diatoniques, Cie de la Joyeuse gravité, Josiane Ubaud, Olivier Samouillan, Salvatjonas et Èdra\nDescription : 16h – balade bilingue occitan le long du sentier botanique avec l’ethnobotaniste Josiane Ubaud (durée environ 2h30, prévoir chaussures adaptées et eau). passejada bilingua al caminòl botanic de Soubès amb l'ethnobotanista Josiane UBAUD RDV au parking du sentier botanique / r endètz-vos al parking de… source: Occitanià en Musica - Total Festum - AgendaTrad\nMots-clés : baltrad, balfolk, concert, occitan, Hérault\nOrganisateur : AgendaTrad\nConditions : Gratuit\nMode : Sur place\nStatut : Programmé\nPériode exacte : du samedi 20 juin 2026 au dimanche 21 juin 2026\nLien : https://openagenda.com/o-agenda-des-tiers-lieux/events/occitania-en-musica-total-festum",
+    "kept": false,
+    "reason": "Ce n'est pas un festival de musique mais une balade culturelle."
+   },
+   {
+    "uid": "62686486",
+    "title": "QG en Terrasse & 3 concerts",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/fetedelamusique2026/events/qg-en-terrasse-and-3-concerts",
+    "score": 0.8341,
+    "context": "[2]\nTitre : QG en Terrasse & 3 concerts\nDates : Dimanche 21 juin, 15h00\nLieu : Le quartier Généreux, 2 quai des tanneurs, 34000 Montpellier, Montpellier, Hérault\nOrganisateur : Fête de la musique 2026\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap psychique', 'handicap moteur']\nPériode exacte : le dimanche 21 juin 2026\nLien : https://openagenda.com/fetedelamusique2026/events/qg-en-terrasse-and-3-concerts",
+    "kept": false,
+    "reason": "Il s'agit de concerts ponctuels, pas d'un festival."
+   },
+   {
+    "uid": "14683697",
+    "title": "Musique médiévale à la salle Pétrarque",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/musique-medievale-a-la-salle-petrarque",
+    "score": 0.8326,
+    "context": "[3]\nTitre : Musique médiévale à la salle Pétrarque\nDates : 19 et 20 septembre\nLieu : Hôtel de Varennes, 2 place Pétrarque, 34000 Montpellier, Montpellier, Hérault\nRésumé : Partez pour un voyage musical autour de la figure féminine d’Yseult dont la particularité est de ne pas incarner l’idéal chrétien de son temps. Ni vierge, ni sorcière, elle constitue un entre-deux, à…\nDescription : Partez pour un voyage musical autour de la figure d'Yseult, héroïne médiévale qui échappe aux modèles féminins de son époque. Ni vierge ni sorcière, elle incarne une mystérieuse enchanteresse, à la fois fascinante et inquiétante. À travers ce concert, Nathanaëlle Blanc-Pélissier et Mona Hilaly vous entraînent dans les univers musicaux de l'Europe et de la Méditerranée médiévales, où se mêlent les sonorités d'ici et d'ailleurs, entre légendes, poésie et traditions.\nOrganisateur : Journées européennes du patrimoine 2026 - Occitanie\nConditions : Gratuit.\nMode : Sur place\nStatut : Programmé\nPériode exacte : du samedi 19 septembre 2026 au dimanche 20 septembre 2026\nLien : https://openagenda.com/jep-2026-occitanie/events/musique-medievale-a-la-salle-petrarque",
+    "kept": false,
+    "reason": "Concerts médiévaux en septembre, hors été et pas un festival."
+   },
+   {
+    "uid": "40364524",
+    "title": "Musique et saveurs avec Saoul & Pepper et Welo",
+    "city": "Laurens",
+    "url": "https://openagenda.com/fetedelamusique2026/events/fete-de-la-musique-1987391",
+    "score": 0.8317,
+    "context": "[4]\nTitre : Musique et saveurs avec Saoul & Pepper et Welo\nDates : 21 et 22 juin\nLieu : Place du 14 Juillet 34480 LAURENS, Place du 14 Juillet 34480 LAURENS, Laurens, Hérault\nRésumé : Concerts gratuits des groupes « Saoul & Pepper » et « Welo ». Participation des commerçants, avec le bar Rock'n Lilith, Les Pies se Rient, Le snack poulet Monster, La Chichinette et Open Rice…\nDescription : Concerts gratuits des groupes « Saoul & Pepper » et « Welo ». Participation des commerçants, avec le bar Rock'n Lilith, Les Pies se Rient, Le snack poulet Monster, La Chichinette et Open Rice spécialités chinoises.\nOrganisateur : Fête de la musique 2026\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap auditif', 'handicap psychique', 'handicap moteur', 'handicap visuel', 'handicap intellectuel']\nPériode exacte : du dimanche 21 juin 2026 au lundi 22 juin 2026\nLien : https://openagenda.com/fetedelamusique2026/events/fete-de-la-musique-1987391",
+    "kept": false,
+    "reason": "Concerts gratuits, pas un festival de musique."
+   },
+   {
+    "uid": "63588185",
+    "title": "live in Balaruc par SOL'n 7",
+    "city": "Balaruc-les-Bains",
+    "url": "https://openagenda.com/fetedelamusique2026/events/live-in-balaruc-par-soln-7",
+    "score": 0.829,
+    "context": "[5]\nTitre : live in Balaruc par SOL'n 7\nDates : Dimanche 21 juin, 17h30\nLieu : Balaruc-les-bains, promenade brassens /spinosi, Balaruc-les-Bains, Hérault\nRésumé : reprises en live du duo acoustique, chants, guitare, repertoire francais, anglais, esp...18h-21h\nDescription : reprises en live du duo acoustique, chants, guitare, repertoire francais, anglais, esp...18h-21h\nOrganisateur : Fête de la musique 2026\nConditions : prévoir des sièges pliables\nMode : Sur place\nStatut : Programmé\nPériode exacte : le dimanche 21 juin 2026\nLien : https://openagenda.com/fetedelamusique2026/events/live-in-balaruc-par-soln-7",
+    "kept": false,
+    "reason": "Performance unique, pas un festival."
+   }
+  ],
+  "answer": "Parmi les événements trouvés (période : du 21/06/2026 au 22/09/2026 ; départements : Hérault), aucun ne correspond à votre demande. Essayez de la formuler autrement, ou d'élargir la période ou la zone de recherche.",
+  "seconds": 27.3
+ },
+ "58a8001cc0032dd2dfbedda2aad34d628e4c15b323d896b47d4753f48ad38bc1": {
+  "id": "Q14",
+  "type": "sans réponse",
+  "today": "2026-03-13",
+  "turns": [
+   "Un concert de Taylor Swift à Rodez"
+  ],
+  "request": {
+   "query": "Un concert de Taylor Swift à Rodez",
+   "city": "Rodez",
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026",
+   "commune : Rodez"
+  ],
+  "events": [
+   {
+    "uid": "51926817",
+    "title": "Concert Renaud R",
+    "city": "Rodez",
+    "url": "https://openagenda.com/biblisenfolie-2026/events/concert-renaud-r",
+    "score": 0.8321,
+    "context": "[1]\nTitre : Concert Renaud R\nDates : Vendredi 2 octobre, 20h00\nLieu : Médiathèque-Ludothèque de Rodez, 7 rue Camille Douls 12000 RODEZ, Rodez, Aveyron\nRésumé : Biblis en folie 2026\nDescription : Dans le cadre des Biblis en folie 2026, concert de Renaud R et Martin Garcia dans le hall de la Médiathèque.\nOrganisateur : Biblis en folie 2026\nMode : Sur place\nStatut : Programmé\nPériode exacte : le vendredi 2 octobre 2026\nLien : https://openagenda.com/biblisenfolie-2026/events/concert-renaud-r",
+    "kept": false,
+    "reason": "Concert de Renaud R, pas de Taylor Swift."
+   },
+   {
+    "uid": "61958409",
+    "title": "Conférence poétique et théâtrale sur les oiseaux animée par Sidonie Chevalier",
+    "city": "Rodez",
+    "url": "https://openagenda.com/biblisenfolie-2026/events/conference-poetique-et-theatrale-sur-les-oiseaux-animee-par-sidonie-chevalier",
+    "score": 0.8123,
+    "context": "[2]\nTitre : Conférence poétique et théâtrale sur les oiseaux animée par Sidonie Chevalier\nDates : 2 et 3 octobre\nLieu : Médiathèque-Ludothèque de Rodez, 7 rue Camille Douls 12000 RODEZ, Rodez, Aveyron\nRésumé : Biblis en folie 2026\nDescription : Petite conférence poétique et théâtrale sur les oiseaux animée par Sidonie Chevalier dans la salle de lecture de la Médiathèque.\nOrganisateur : Biblis en folie 2026\nMode : Sur place\nStatut : Programmé\nPériode exacte : du vendredi 2 octobre 2026 au samedi 3 octobre 2026\nLien : https://openagenda.com/biblisenfolie-2026/events/conference-poetique-et-theatrale-sur-les-oiseaux-animee-par-sidonie-chevalier",
+    "kept": false,
+    "reason": "Conférence poétique, pas un concert de Taylor Swift."
+   },
+   {
+    "uid": "31723562",
+    "title": "Concert « Ursa Pops »",
+    "city": "Rodez",
+    "url": "https://openagenda.com/ndm-2026-occitanie/events/concert-ursa-pops",
+    "score": 0.8097,
+    "context": "[3]\nTitre : Concert « Ursa Pops »\nDates : Samedi 23 mai, 22h00\nLieu : Musée Fenaille, 14 Place Eugene Raynaldy, 12000 Rodez, France, Rodez, Aveyron\nRésumé : Avec Up, son premier album, Ursa Pops déploie une pop électrique et habitée, où se mêlent l’énergie du rock indépendant, les nappes du shoegaze et l’esprit lo-fi des débuts. Entre tensions noisy et à…\nDescription : Avec Up, son premier album, Ursa Pops déploie une pop électrique et habitée, où se mêlent l’énergie du rock indépendant, les nappes du shoegaze et l’esprit lo-fi des débuts. Entre tensions noisy et éclats mélodiques, le groupe construit un univers riche en contrastes, à la fois rugueux et lumineux, immédiat et profondément travaillé. Chanté en français comme en anglais, souvent en retrait derrière les guitares, Up cultive une émotion singulière, entre mélancolie diffuse et élans lumineux.\nOrganisateur : Nuit européenne des musées 2026 : Occitanie\nConditions : Gratuit, sans réservation.\nMode : Sur place\nStatut : Programmé\nPériode exacte : le samedi 23 mai 2026\nLien : https://openagenda.com/ndm-2026-occitanie/events/concert-ursa-pops",
+    "kept": false,
+    "reason": "Concert d'Ursa Pops, pas de Taylor Swift."
+   },
+   {
+    "uid": "8351905",
+    "title": "Soirée jeux à la Ludothèque",
+    "city": "Rodez",
+    "url": "https://openagenda.com/biblisenfolie-2026/events/soiree-jeux-a-la-ludotheque-3212288",
+    "score": 0.8009,
+    "context": "[4]\nTitre : Soirée jeux à la Ludothèque\nDates : Vendredi 2 octobre, 20h00\nLieu : Médiathèque-Ludothèque de Rodez, 7 rue Camille Douls 12000 RODEZ, Rodez, Aveyron\nRésumé : Biblis en folie 2026\nDescription : Dans le cadre de Biblis en folie, la Ludothèque propose une soirée jeux ouverte à toutes et à tous.\nOrganisateur : Biblis en folie 2026\nMode : Sur place\nStatut : Programmé\nPériode exacte : le vendredi 2 octobre 2026\nLien : https://openagenda.com/biblisenfolie-2026/events/soiree-jeux-a-la-ludotheque-3212288",
+    "kept": false,
+    "reason": "Soirée jeux, pas un concert de Taylor Swift."
+   },
+   {
+    "uid": "46760156",
+    "title": "Atelier créatif sur le thème des oiseaux avec Claire Cassat",
+    "city": "Rodez",
+    "url": "https://openagenda.com/biblisenfolie-2026/events/atelier-creatif-sur-le-theme-des-oiseaux-avec-claire-cassat",
+    "score": 0.7987,
+    "context": "[5]\nTitre : Atelier créatif sur le thème des oiseaux avec Claire Cassat\nDates : Samedi 3 octobre, 10h00\nLieu : Médiathèque-Ludothèque de Rodez, 7 rue Camille Douls 12000 RODEZ, Rodez, Aveyron\nRésumé : Biblis en folie 2026\nDescription : Dans le cadre de biblis en folie, atelier créatif sur le thème des oiseaux avec Claire Cassat. Venez créer un mobile participatif dans le secteur jeunesse de la Médiathèque.\nOrganisateur : Biblis en folie 2026\nMode : Sur place\nStatut : Programmé\nPériode exacte : le samedi 3 octobre 2026\nLien : https://openagenda.com/biblisenfolie-2026/events/atelier-creatif-sur-le-theme-des-oiseaux-avec-claire-cassat",
+    "kept": false,
+    "reason": "Atelier créatif, pas un concert de Taylor Swift."
+   }
+  ],
+  "answer": "Parmi les événements trouvés (période : à partir du 13/03/2026 ; commune : Rodez), aucun ne correspond à votre demande. Essayez de la formuler autrement, ou d'élargir la période ou la zone de recherche.",
+  "seconds": 16.7
+ },
+ "2690d4f342bd024b6d55abfe8f9f65f1ddf50049096d23fd540186f6c8a2caa1": {
+  "id": "Q15",
+  "type": "sans réponse",
+  "today": "2026-03-13",
+  "turns": [
+   "Une compétition de ski nautique en Lozère"
+  ],
+  "request": {
+   "query": "Une compétition de ski nautique en Lozère",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [
+    "Lozère"
+   ],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026",
+   "départements : Lozère"
+  ],
+  "events": [
+   {
+    "uid": "79570424",
+    "title": "Le Souffle du Berger",
+    "city": "Mont Lozère et Goulet",
+    "url": "https://openagenda.com/pci-occitanie/events/le-souffle-du-berger-2889717",
+    "score": 0.8267,
+    "context": "[1]\nTitre : Le Souffle du Berger\nDates : Dimanche 21 juin, 15h00\nLieu : Chapelle du Mont-Lozère, 48190 Mont Lozère et Goulet, Mont Lozère et Goulet, Lozère\nOrganisateur : Vivre le patrimoine culturel immatériel : Occitanie\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le dimanche 21 juin 2026\nLien : https://openagenda.com/pci-occitanie/events/le-souffle-du-berger-2889717",
+    "kept": false,
+    "reason": "Il s'agit d'un spectacle culturel, pas d'une compétition de ski nautique."
+   },
+   {
+    "uid": "99547317",
+    "title": "CÉVENNES - Pleine lune sur le Mont Lozère",
+    "city": "Saint-Étienne-du-Valdonnez",
+    "url": "https://openagenda.com/darkskyfrance/events/cevennes-pleine-lune-sur-le-mont-lozere",
+    "score": 0.8195,
+    "context": "[2]\nTitre : CÉVENNES - Pleine lune sur le Mont Lozère\nDates : Mercredi 29 juillet, 19h00\nLieu : Parking de l’étang de Barrandon, étang de Barrandon, Saint-Étienne-du-Valdonnez, Lozère\nCommunes traversées : Saint-Étienne-du-Valdonnez Informations et réservations OT Mont Lozère, bureau de Bagnols-les-Bains 04 66 47 61 13 Accessibilité : Difficile (hors sentier) Organisateur : PNC Intervenant : Maël Cassé (PNC) Public visé : Tout public, enfants à partir de 12 ans Information pratique : Prévoir jumelles, bonnes chaussures de marche indispensables (parcours parfois difficile), pique-nique et lampe frontale (retour de nuit) Réservation : OT Mont Lozère, bureau de Bagnols-les-Bains 04 66 47 61 13\nPériode exacte : le mercredi 29 juillet 2026\nConditions : Gratuit (?), sur inscription.\nLien : https://openagenda.com/darkskyfrance/events/cevennes-pleine-lune-sur-le-mont-lozere",
+    "kept": false,
+    "reason": "L'événement est une observation nocturne, aucune activité de ski nautique."
+   },
+   {
+    "uid": "36563982",
+    "title": "La Reine vs. Blanche-Neige",
+    "city": "La Canourgue",
+    "url": "https://openagenda.com/rncap/events/la-reine-vs-blanche-neige",
+    "score": 0.8159,
+    "context": "[3]\nTitre : La Reine vs. Blanche-Neige\nDates : Samedi 3 octobre, 15h00\nLieu : Maison Saint-Martin, 48500 LA CANOURGUE, La Canourgue, Lozère\nRésumé : Conte participatif autour de l'histoire de Blanche-Neige revisitée en écho à la fête de la science 2026 sur le thème \"Saveurs savantes et battantes\".\nDescription : L’histoire de Blanche-Neige comme vous ne l’avez jamais vue : une Reine qui vit au rythme d’un ukulélé, une jeune princesse qui s’essaie au ruban et aux sports de combat, des 7 nains qui s’entraînent pour les jeux olympiques dans un cadre naturel préservé … La conteuse musicienne Clara Madec nous ravit en éclairant ce conte avec humour et modernité tout en soulevant des questions sur la place de chacun dans un monde à la fois sauvage et civilisé. En clôture, le poème « La plainte du bois » de Jean Richepin, résonne sur la difficulté et la beauté des changements d’état du vivant.\nMots-clés : Conte, Musique, Ruban, Arts martiaux\nOrganisateur : Tempus Ludicari\nConditions : Entrée libre\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap moteur']\nInscription : sur inscription\nPériode exacte : le samedi 3 octobre 2026\nLien : https://openagenda.com/rncap/events/la-reine-vs-blanche-neige",
+    "kept": false,
+    "reason": "C'est un conte participatif, pas une compétition de ski nautique."
+   },
+   {
+    "uid": "17163736",
+    "title": "Ouverture du domaine des Choisinets et Fresque du climat",
+    "city": "Saint-Flour-de-Mercoire",
+    "url": "https://openagenda.com/jpp2026/events/ouverture-du-domaine-des-choisinets-et-fresque-du-climat",
+    "score": 0.8128,
+    "context": "[4]\nTitre : Ouverture du domaine des Choisinets et Fresque du climat\nDates : Samedi 27 juin, 10h00\nLieu : Orphelinat des Choisinets, Saint-Flour-de-mercoire, 48300, orphelinat des Choisinets, Saint-Flour-de-Mercoire, Lozère\nRésumé : Ouverture du domaine de 10H à 18H - Visites du site - Pique-nique tiré du sac - A 14H30 Fresque du climat (Inscription recommandée 04 66 69 01 38)\nDescription : Ouverture du Domaine des Choisinets de 10H00 à 18H00 Dans le cadre des Journées du Patrimoine de pays 2026 - Visites en accès libre ou accompagnées par les bénévoles de l’association - Pique-nique tiré du sac (tables et sièges mis à disposition) - A 14H30 Fresque du climat animée par Bénédicte Varvat La Fresque du climat est une animation sous forme d’atelier-jeu qui permet à chacun.e de comprendre le fonctionnement, l’ampleur et la complexité des enjeux liés aux changements climatiques afin de se les approprier et d’agir dans sa vie sans chambouler son quotidien. C’est gratuit ou don libre Inscription recommandée auprès de l’office de tourisme 04 66 69 01 38 En savoir plus : https://choisinait.fr/journees-du-patrimoine-de-pays-et-moulins-2026/\nPériode exacte : le samedi 27 juin 2026\nConditions : Entrée, libre, pour la Fresque, participation libre\nLien : https://openagenda.com/jpp2026/events/ouverture-du-domaine-des-choisinets-et-fresque-du-climat",
+    "kept": false,
+    "reason": "Il s'agit d'une ouverture de domaine et d'un atelier sur le climat, pas de ski nautique."
+   },
+   {
+    "uid": "78970891",
+    "title": "CÉVENNES - La nuit révélée",
+    "city": "Saint-Privat-de-Vallongue",
+    "url": "https://openagenda.com/darkskyfrance/events/cevennes-la-nuit-revelee",
+    "score": 0.8103,
+    "context": "[5]\nTitre : CÉVENNES - La nuit révélée\nDates : Lundi 20 juillet, 20h30\nLieu : Village de vacances des hauts de Saint Privat, Saint-Privat-de-Vallongue, Saint-Privat-de-Vallongue, Lozère\nRésumé : Une soirée entre jeu et nature ! Escape game suivi d'une observation du ciel étoilé et de la découverte des espèces qui peuplent les nuits cévenoles.\nDescription : Une soirée entre jeu et nature ! Plongez dans l’univers de « Gardienne de la nuit », un escape game imaginé par les Parcs nationaux des Cévennes et des Pyrénées. Après ce temps ludique et familial, place à l’observation du ciel étoilé et à la découverte des espèces qui peuplent les nuits cévenoles. Informations et réservations OT des Cévennes au Mont Lozère 04 66 45 81 94 Organisateur : Parc national des Cévennes Intervenant : Juliette Wettstein et Laurent Bélier, (PNC) Public visé : tout public, à partir de 7 ans Réservation : OT des Cévennes au Mont Lozère 04 66 45 81 94 Rdv devant l’accueil du village de gîtes des Hauts de Saint Privat.\nMots-clés : RICE Cévennes\nOrganisateur : Dark Sky France, les évènements autour des RICE\nConditions : Gratuit (?), sur réservation.\nÂge : à partir de 7 ans\nMode : Mixte\nPériode exacte : le lundi 20 juillet 2026\nLien : https://openagenda.com/darkskyfrance/events/cevennes-la-nuit-revelee",
+    "kept": false,
+    "reason": "L'événement propose un escape game et de l'astronomie, aucune compétition de ski nautique."
+   }
+  ],
+  "answer": "Parmi les événements trouvés (période : à partir du 13/03/2026 ; départements : Lozère), aucun ne correspond à votre demande. Essayez de la formuler autrement, ou d'élargir la période ou la zone de recherche.",
+  "seconds": 21.5
+ },
+ "d02d88d06f304b99aeab4b42b1a05624001cf5e6ad5d64fb0c4a980387dc24a8": {
+  "id": "Q01-suivi",
+  "type": "suivi de conversation",
+  "today": "2026-03-13",
+  "turns": [
+   "Je cherche un concert de jazz",
+   "Et à Montpellier ?"
+  ],
+  "request": {
+   "query": "Un concert de jazz à Montpellier",
+   "city": "Montpellier",
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 13/03/2026",
+   "commune : Montpellier"
+  ],
+  "events": [
+   {
+    "uid": "12377485",
+    "title": "Concert à Montpellier : Debussy, Ravel, Bizet, Aznavour, Saint-Saëns, Dutilleux",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/unidivers-oui-sortir/events/concert-a-montpellier-debussy-ravel-bizet-aznavour-saint-saens-dutilleux",
+    "score": 0.8615,
+    "context": "[1]\nTitre : Concert à Montpellier : Debussy, Ravel, Bizet, Aznavour, Saint-Saëns, Dutilleux\nDates : Jeudi 30 avril, 20h00\nLieu : Basilique Notre Dame des Tables, 43 Rue de l'aiguillerie, 34000 Montpellier, Montpellier, Hérault\nRésumé : Concert Musicâme à Montpellier : Debussy, Aznavour et grands classiques français pour une expérience musicale immersive et émouvante. Réservez vite !\nPériode exacte : le jeudi 30 avril 2026\nConditions : De 25 à 30€\nLien : https://openagenda.com/unidivers-oui-sortir/events/concert-a-montpellier-debussy-ravel-bizet-aznavour-saint-saens-dutilleux",
+    "kept": false,
+    "reason": "Programme de musique classique, pas de jazz."
+   },
+   {
+    "uid": "67147633",
+    "title": "Concert à Montpellier : Ravel, Debussy, Cantemir, Bach, Puccini, Doppler, Vivaldi",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/unidivers-oui-sortir/events/concert-a-montpellier-ravel-debussy-cantemir-bach-puccini-doppler-vivaldi",
+    "score": 0.8604,
+    "context": "[2]\nTitre : Concert à Montpellier : Ravel, Debussy, Cantemir, Bach, Puccini, Doppler, Vivaldi\nDates : Jeudi 13 août, 20h00\nLieu : Basilique Notre Dame des Tables, 43 Rue de l'aiguillerie, 34000 Montpellier, Montpellier, Hérault\nSoucieux d’offrir à son public une expérience musicale unique et incomparable, il réunit des musiciens internationaux et locaux de haute volée issus de grandes formations. Présent dans plus de 100 villes à travers le monde, l’Ensemble Musicâme France défend une musique qui touche le cœur et élève l’esprit au-delà des frontières.\nPériode exacte : le jeudi 13 août 2026\nConditions : De 20 à 30€\nLien : https://openagenda.com/unidivers-oui-sortir/events/concert-a-montpellier-ravel-debussy-cantemir-bach-puccini-doppler-vivaldi",
+    "kept": false,
+    "reason": "Programme de musique classique, pas de jazz."
+   },
+   {
+    "uid": "73983770",
+    "title": "Georges Nounou, \"Ressuscité\", nouvel album",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/unidivers-oui-sortir/events/georges-nounou-ressuscite-nouvel-album",
+    "score": 0.8561,
+    "context": "[3]\nTitre : Georges Nounou, \"Ressuscité\", nouvel album\nDates : Samedi 17 octobre, 21h00\nLieu : JAM, 100 Rue Ferdinand de Lesseps, 34070 Montpellier, Montpellier, Hérault\nRésumé : Un concert exceptionnel, une soirée vibrante et habitée, entre mémoire, humour, tendresse et envolées musicales. Première partie avec le groove incandescent de Docteur Schnock !\nDescription : Figure incontournable de la scène montpelliéraine, GEORGES NOUNOU trace depuis des années un parcours libre, intense et profondément humain, entre chanson poétique, rock sensible et folk song aux accents latins et méditerranéens. Héritier d’une tradition exigeante proche d’artistes comme Bob Dylan ou Alain Bashung, son univers est un métissage où les chansons intimistes côtoient des éclats pop-rock. À l’occasion de la sortie de son nouvel album Ressuscité, il investit le Jam le 17 octobre 2026 pour un concert exceptionnel, une soirée vibrante et habitée, entre mémoire, humour, tendresse et envolées musicales. En première partie, le groove incandescent de Docteur Schnock, généreux et jubilatoire ouvrira la fête ! Tout public CB acceptées\nPériode exacte : le samedi 17 octobre 2026\nConditions : Réservation conseillée\nLien : https://openagenda.com/unidivers-oui-sortir/events/georges-nounou-ressuscite-nouvel-album",
+    "kept": false,
+    "reason": "Concert de rock/folk, pas de jazz."
+   },
+   {
+    "uid": "46583013",
+    "title": "Concert La Mal Coiffée à Montpellier !",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/o-agenda-des-tiers-lieux/events/concert-la-mal-coiffee-a-montpellier",
+    "score": 0.8507,
+    "context": "[4]\nTitre : Concert La Mal Coiffée à Montpellier !\nDates : Vendredi 3 avril, 21h00\nLieu : Le JAM, 100 rue Ferdinand de Lesseps 34000 MONTPELLIER, Montpellier, Hérault\nOrganisateur : Sirventés\nÂge : à partir de 7 ans\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le vendredi 3 avril 2026\nLien : https://openagenda.com/o-agenda-des-tiers-lieux/events/concert-la-mal-coiffee-a-montpellier",
+    "kept": false,
+    "reason": "Genre non précisé mais pas indiqué comme jazz."
+   },
+   {
+    "uid": "74533467",
+    "title": "Azal - Concert au Festival Arabesques (Montpellier)",
+    "city": "Montpellier",
+    "url": "https://openagenda.com/saison-mediterranee-2026/events/azal-concert-au-festival-arabesques-montpellier",
+    "score": 0.8481,
+    "context": "[5]\nTitre : Azal - Concert au Festival Arabesques (Montpellier)\nDates : Vendredi 18 septembre, 18h30\nLieu : Domaine d'O, Montpellier, 178 Rue de la Carrierasse, 34090 Montpellier, Montpellier, Hérault\nRésumé : Après une semaine de résidence à Tilal Utique (Tunisie), Mariem Labidi et Steven Fougères présentent, en format duo : Azal, voix soufies de Méditerranée.\nDescription : Après une semaine de résidence à Tilal Utique (Tunisie), Mariem Labidi et Steven Fougères présentent, en format duo : Azal, voix soufies de Méditerranée. Inspirée par les grands interprètes qui ont marqué son rapport à la musique, tels que Brel, Fairouz et Mercedes Sosa, Mariem Labidi tisse un dialogue musical vibrant aux parures orientales et universelles, conférées par la fraîcheur émotive de la guitare flamenca. Le projet musical Azal est une invitation à l’écoute intérieure, à l’extase paisible et parfois tourmenté, une invitation à vivre l’amour dans tous ses états et ses sens. Il explore et revisite certains classiques nord-africains ainsi que des compositions et poèmes interprétés en dialectes arabes et en langue espagnole. https://www.festivalarabesques.fr/\nOrganisateur : Saison Méditerranée 2026\nPériode exacte : le vendredi 18 septembre 2026\nLien : https://openagenda.com/saison-mediterranee-2026/events/azal-concert-au-festival-arabesques-montpellier",
+    "kept": false,
+    "reason": "Musique méditerranéenne/arabesque, pas de jazz."
+   }
+  ],
+  "answer": "Parmi les événements trouvés (période : à partir du 13/03/2026 ; commune : Montpellier), aucun ne correspond à votre demande. Essayez de la formuler autrement, ou d'élargir la période ou la zone de recherche.",
+  "seconds": 30.9
+ },
+ "afcbb2b536f90a6d02db3cf66449db46ad686021f47054aba305adf56197f4a5": {
+  "id": "Q02-piège",
+  "type": "piège de titre",
+  "today": "2026-03-01",
+  "turns": [
+   "Une dégustation de vins"
+  ],
+  "request": {
+   "query": "Une dégustation de vins",
+   "city": null,
+   "near_city": null,
+   "radius_km": null,
+   "departments": [],
+   "start_date": null,
+   "end_date": null
+  },
+  "criteria": [
+   "période : à partir du 01/03/2026"
+  ],
+  "events": [
+   {
+    "uid": "22228414",
+    "title": "Dégustation de Romanum Vinum",
+    "city": "Beaucaire",
+    "url": "https://openagenda.com/jea-2026/events/degustation-de-romanum-vinum-4443621",
+    "score": 0.8438,
+    "context": "[1]\nTitre : Dégustation de Romanum Vinum\nDates : 13 et 14 juin\nLieu : Mas des Tourelles, 4294 Route de Saint-gilles, 30300 Beaucaire, France, Beaucaire, Gard\nRésumé : Place à la dégustation. Osez goûter des vins élaborés selon des recettes d'auteurs latins dans notre cave gallo-romaine reconstituée. laissez-vous surprendre par des saveurs héritées directement de…\nDescription : Place à la dégustation. Osez goûter des vins élaborés selon des recettes d'auteurs latins dans notre cave gallo-romaine reconstituée. laissez-vous surprendre par des saveurs héritées directement de l'Antiquité. C'est un voyage sensoriel, gustatif et historique qui vous attend au Mas des Tourelles!\nOrganisateur : Journées européennes de l’archéologie 2026 - France\nConditions : Dernière dégustation 45 minutes avant l'heure de fermeture\nMode : Sur place\nStatut : Programmé\nAccessibilité : ['handicap moteur']\nPériode exacte : du samedi 13 juin 2026 au dimanche 14 juin 2026\nLien : https://openagenda.com/jea-2026/events/degustation-de-romanum-vinum-4443621",
+    "kept": true,
+    "reason": "L'événement propose une dégustation de vins dans une cave gallo‑romaine."
+   },
+   {
+    "uid": "12285437",
+    "title": "Dégustation des vins du domaine en biodynamie",
+    "city": "Cahuzac-sur-Vère",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/degustation-des-vins-du-domaine-en-biodynamie-8795948",
+    "score": 0.8412,
+    "context": "[2]\nTitre : Dégustation des vins du domaine en biodynamie\nDates : 19 et 20 septembre\nLieu : Château de Mayragues, 332 Chemin de Mayragues 81140 Castelnau de Montmiral, Cahuzac-sur-Vère, Tarn\nRésumé : Vous pourrez déguster gratuitement les vins du domaine : blancs, rouges, doux et effervillants élaborés selon la méthode ancestrale.\nDescription : Vous pourrez déguster gratuitement les vins du domaine : blancs, rouges, doux et effervillants élaborés selon la méthode ancestrale. Depuis plus de 20 ans, la culture de la vigne et la vinification sont menées selon les principes de l’agriculture biodynamique.\nOrganisateur : Journées européennes du patrimoine 2026 - Occitanie\nConditions : Gratuit. Sans réservation.\nMode : Sur place\nStatut : Programmé\nPériode exacte : du samedi 19 septembre 2026 au dimanche 20 septembre 2026\nLien : https://openagenda.com/jep-2026-occitanie/events/degustation-des-vins-du-domaine-en-biodynamie-8795948",
+    "kept": true,
+    "reason": "Il s'agit d'une dégustation gratuite des vins du domaine en biodynamie."
+   },
+   {
+    "uid": "72924700",
+    "title": "Grande dégustation des vins des terroirs cévenols",
+    "city": "Alès",
+    "url": "https://openagenda.com/ales-agglomeration/events/grande-degustation-des-vins-des-terroirs-cevenols",
+    "score": 0.841,
+    "context": "[3]\nTitre : Grande dégustation des vins des terroirs cévenols\nDates : Mercredi 10 juin, 19h00\nLieu : Les Châtaigniers, 35 rue Soubeyranne, 30100 Alès, Alès, Gard\nRésumé : Dégustations avec une quinzaine de domaines, cocktail dinatoire, grillades.\nDescription : Au profit des œuvres sociales du Lions Club Alès Vallées des Gardons.\nOrganisateur : Alès Agglomération\nConditions : 25 €\nMode : Sur place\nStatut : Programmé\nInscription : sur inscription\nPériode exacte : le mercredi 10 juin 2026\nLien : https://openagenda.com/ales-agglomeration/events/grande-degustation-des-vins-des-terroirs-cevenols",
+    "kept": true,
+    "reason": "Même si un cocktail dinatoire est prévu, l'activité principale est la dégustation de vins."
+   },
+   {
+    "uid": "38254577",
+    "title": "Initiation et découverte de l’appellation Saint-Chinian",
+    "city": "Saint-Chinian",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/initiation-et-decouverte-de-lappellation-saint-chinian",
+    "score": 0.8407,
+    "context": "[4]\nTitre : Initiation et découverte de l’appellation Saint-Chinian\nDates : 19 et 20 septembre\nLieu : Maison des Vins de Saint-Chinian, 1 avenue Charles Trenet 34360 Saint-Chinian, Saint-Chinian, Hérault\nDescription : Partez à la découverte des vins de l’appellation à travers une dégustation commentée mettant en lumière les caractéristiques de chaque cuvée et les spécificités des différents terroirs qui composent son aire de production. Cette rencontre sera également l’occasion de mieux comprendre l’histoire de l’appellation, son implantation géographique, son terroir ainsi que les influences climatiques qui façonnent le vignoble, notamment le rôle des principaux courants d’air sur la qualité des raisins. Les grandes étapes qui ont marqué son évolution et sa reconnaissance seront également présentées. Entre découverte sensorielle et transmission de connaissances, cette dégustation vous permettra d’apprécier toute la richesse et la diversité des vins de l’appellation, tout en approfondissant votre compréhension des liens entre le terroir, le climat et les caractéristiques des vins.\nOrganisateur : Journées européennes du patrimoine 2026 - Occitanie\nPériode exacte : du samedi 19 septembre 2026 au dimanche 20 septembre 2026\nConditions : Gratuit. Sans réservation. Accueil tout au long de la journée sur les horaires d’ouvertures. Au-delà de 10 personnes merci de prendre contact auprès de la boutique.\nLien : https://openagenda.com/jep-2026-occitanie/events/initiation-et-decouverte-de-lappellation-saint-chinian",
+    "kept": true,
+    "reason": "L'initiation comprend une dégustation commentée des vins de l'appellation Saint‑Chinian."
+   },
+   {
+    "uid": "6617547",
+    "title": "Visite commentée du sentier de découverte, de la cave et dégustation",
+    "city": "Villeneuve-lès-Maguelone",
+    "url": "https://openagenda.com/jep-2026-occitanie/events/visite-du-sentier-de-decouverte-de-la-cave-et-degustation",
+    "score": 0.834,
+    "context": "[5]\nTitre : Visite commentée du sentier de découverte, de la cave et dégustation\nDates : Samedi 19 septembre, 11h00\nLieu : Domaine du Chapitre, 170 boulevard du Chapitre, 34750 Villeneuve-lès-Maguelone, Villeneuve-lès-Maguelone, Hérault\nRésumé : Rendez-vous à 11h dans la cour du Domaine. Nous commencerons par une petite balade commentée, le long du sentier de découverte que nous avons créé sur la parcelle de vigne qui fait face à nos Nous le…\nDescription : Rendez-vous à 11h dans la cour du Domaine. Nous commencerons par une petite balade commentée, le long du sentier de découverte que nous avons créé sur la parcelle de vigne qui fait face à nos bâtiments. Nous présenterons les panneaux illustrés installés le long du parcours, qui racontent l'histoire du Domaine, l'évolution récente des pratiques viticoles et notre volonté de développer une viticulture durable respectueuse de son environnement. Puis direction notre cave pour une visite guidée. Vous pourrez déguster la vendange 2026 encore en cuve et découvrir notre nouveauté : le Floréal, un vin blanc fruité et séducteur ! Il y aura aussi du jus de raisin pour les amateurs. Nous terminerons par un moment convivial autour d’un verre.\nPériode exacte : le samedi 19 septembre 2026\nConditions : Gratuit - 40 personnes maximum - Le sentier n'est pas accessible au PMR mais la cave oui. Sur réservation.\nLien : https://openagenda.com/jep-2026-occitanie/events/visite-du-sentier-de-decouverte-de-la-cave-et-degustation",
+    "kept": true,
+    "reason": "Après la visite, une dégustation de vins est proposée, donc correspond à la demande."
+   }
+  ],
+  "answer": "Voici une sélection d’événements de dégustation de vins en Occitanie :\n\n- **Dégustation de Romanum Vinum** – du samedi 13 juin 2026 au dimanche 14 juin 2026 – Mas des Tourelles, 4294 Route de Saint‑gilles, 30300 Beaucaire (Gard). Voyage sensoriel dans une cave gallo‑romaine reconstituée où vous goûterez des vins d’inspiration latine. Condition : dernière dégustation 45 min avant la fermeture. Accessibilité : handicap moteur. [En savoir plus](https://openagenda.com/jea-2026/events/degustation-de-romanum-vinum-4443621)\n\n- **Dégustation des vins du domaine en biodynamie** – du samedi 19 septembre 2026 au dimanche 20 septembre 2026 – Château de Mayragues, 332 Chemin de Mayragues, 81140 Castelnau de Montmiral (Cahuzac‑sur‑Vère, Tarn). Dégustation gratuite de vins blancs, rouges, doux et effervescents élaborés selon une méthode ancestrale. Condition : gratuit, sans réservation. [En savoir plus](https://openagenda.com/jep-2026-occitanie/events/degustation-des-vins-du-domaine-en-biodynamie-8795948)\n\n- **Grande dégustation des vins des terroirs cévenols** – le mercredi 10 juin 2026 – Les Châtaigniers, 35 rue Soubeyranne, 30100 Alès (Gard). Une quinzaine de domaines proposent une dégustation accompagnée d’un cocktail dînatoire et de grillades, au profit du Lions Club Alès Vallées des Gardons. Condition : 25 € (inscription requise). [En savoir plus](https://openagenda.com/ales-agglomeration/events/grande-degustation-des-vins-des-terroirs-cevenols)\n\n- **Initiation et découverte de l’appellation Saint‑Chinian** – du samedi 19 septembre 2026 au dimanche 20 septembre 2026 – Maison des Vins de Saint‑Chinian, 1 avenue Charles Trenet, 34360 Saint‑Chinian (Hérault). Dégustation commentée des cuvées de l’appellation, avec explications sur le terroir, le climat et l’histoire du vignoble. Condition : gratuit, sans réservation (contact obligatoire au‑delà de 10 personnes). [En savoir plus](https://openagenda.com/jep-2026-occitanie/events/initiation-et-decouverte-de-lappellation-saint-chinian)\n\n- **Visite commentée du sentier de découverte, de la cave et dégustation** – le samedi 19 septembre 2026 à 11 h00 – Domaine du Chapitre, 170 boulevard du Chapitre, 34750 Villeneuve‑lès‑Maguelone (Hérault). Balade guidée sur un sentier viticole, visite de la cave et dégustation du vin blanc « Floréal » ainsi que du jus de raisin. Condition : gratuit, 40 personnes max, sur réservation; le sentier n’est pas accessible aux PMR (cave accessible). [En savoir plus](https://openagenda.com/jep-2026-occitanie/events/visite-du-sentier-de-decouverte-de-la-cave-et-degustation)",
+  "seconds": 38.0
+ }
+}
