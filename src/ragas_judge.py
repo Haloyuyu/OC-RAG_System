@@ -186,9 +186,14 @@ class AnswerJudge(_CachedRagas):
 
     STRICTNESS = 1  # questions générées par réponse (3 par défaut dans RAGAS)
 
-    def __init__(self, cache_path, embeddings, llm=None, model=JUDGE_MODEL):
+    def __init__(self, cache_path, embeddings, llm=None, model=JUDGE_MODEL, cached_only=False):
+        """`cached_only` : lit le cache sans jamais appeler le juge (un score absent vaut None)."""
         self._load_cache(cache_path)
         self.model = model
+        self.cached_only = cached_only
+        if cached_only:
+            self.metrics = {}
+            return
         wrapped = LangchainLLMWrapper(llm or judge_llm(model), run_config=RunConfig(timeout=600, max_retries=2))
         self.metrics = {
             "faithfulness": Faithfulness(llm=wrapped),
@@ -205,6 +210,9 @@ class AnswerJudge(_CachedRagas):
         if metric == "faithfulness" and not contexts:
             return None  # réponse « rien trouvé » écrite sans LLM : rien à vérifier
         key = self.key(metric, question, answer, contexts)
+        if key not in self.cache and self.cached_only:
+            self.failures += 1
+            return None
         if key not in self.cache:
             sample = SingleTurnSample(user_input=question, response=answer, retrieved_contexts=list(contexts))
             try:

@@ -218,6 +218,15 @@ class TestAnswerJudge:
         assert judge.score("faithfulness", "q", "Rien trouvé", []) is None
         assert judge.metrics["faithfulness"].calls == 0
 
+    def test_cached_only_reads_the_cache_without_calling_the_judge(self, judge, tmp_path):
+        from ragas_judge import AnswerJudge
+
+        judge.score("faithfulness", "q", "r", ["c"])  # mis en cache
+        reader = AnswerJudge(tmp_path / "scores.json", DeterministicFakeEmbedding(size=8), cached_only=True)
+        assert reader.score("faithfulness", "q", "r", ["c"]) == 0.5
+        assert reader.score("faithfulness", "q", "autre réponse", ["c"]) is None
+        assert reader.failures == 1
+
     def test_failure_is_not_cached(self, judge):
         assert judge.score("answer_relevancy", "q", "r", ["c"]) is None
         assert judge.failures == 1 and judge.cache == {}
