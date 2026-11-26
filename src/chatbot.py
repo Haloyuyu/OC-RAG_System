@@ -20,29 +20,37 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.rate_limiters import InMemoryRateLimiter
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from pydantic import BaseModel, Field, field_validator
 
 from open_agenda import OCCITANIE_DEPARTMENTS, fold
 from vector_store import search_events
 
-# Modèles accessibles avec la clé actuelle (vérifié le 19/11/2026) : mistral-large n'est plus disponible dans
-# l'offre (403), mistral-small et medium sont à 0 requête/min, les « ministral » à 2 requêtes/min chacun.
-# Extraction des critères comparée sur les 15 requêtes du jeu de test : ministral-3b échoue sur 4 requêtes,
-# ministral-8b invente la date du jour comme période sur 3 requêtes ; ministral-14b est le plus fiable.
-# Le même modèle (et donc le même limiteur de débit) sert aux deux appels d'une question.
-CHAT_MODEL = "ministral-14b-latest"
-REQUESTS_PER_MINUTE = 2
+# LLM : Groq, offre gratuite. L'API Mistral est devenue payante (erreur 402 sur tous les appels depuis le
+# 26/11/2026). Modèles de chat de l'offre gratuite Groq (vérifié le 26/11/2026) : gpt-oss-120b, gpt-oss-20b,
+# qwen3.8-27b ; quota de chacun : 1 000 requêtes par jour et 8 000 tokens par minute. On prend le plus grand.
+# Historique (Mistral, 2 requêtes/min) : ministral-3b échouait sur 4 extractions sur 15, ministral-8b inventait
+# des périodes, ministral-14b (utilisé pour les versions v1 et v2) était trop sélectif.
+CHAT_MODEL = "openai/gpt-oss-120b"
+# Sous la limite de requêtes. La limite de tokens (8 000/min, environ 3 appels) est gérée par les réessais du
+# client Groq, qui attend le délai indiqué par l'API (en-tête retry-after) après une erreur 429.
+REQUESTS_PER_MINUTE = 20
 
 K = 5                    # événements donnés au LLM
 CANDIDATES_PER_EVENT = 3  # on en cherche 3 fois plus, pour qu'il en reste K après le regroupement des doublons
 DEFAULT_RADIUS_KM = 20
 HISTORY_TURNS = 3         # échanges précédents gardés en mémoire (questions de suivi)
 
-# Sortie du LLM illisible (JSON invalide, champ hors schéma : la ValidationError de Pydantic est une ValueError).
-# Seules ces erreurs ont un repli ; une erreur d'API (quota, abonnement) remonte, au lieu de dégrader la recherche
-# en silence (sans filtres).
-MALFORMED_OUTPUT = (OutputParserException, ValueError)
+
+
+def malformed_output(exc):
+    """Sortie du LLM inexploitable : JSON invalide, champ hors schéma (la ValidationError de Pydantic est une
+    ValueError), ou sortie refusée par Groq parce qu'elle ne respecte pas le schéma (erreur 400).
+
+    Seules ces erreurs ont un repli ; une autre erreur d'API (quota, clé, panne) remonte, au lieu de dégrader la
+    recherche en silence (sans filtres).
+    """
+    return isinstance(exc, (OutputParserException, ValueError)) or getattr(exc, "status_code", None) == 400
 
 DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -56,10 +64,17 @@ def french_date(d):
 
 
 def chat_llm(model=CHAT_MODEL, requests_per_minute=REQUESTS_PER_MINUTE):
-    # 80 % du quota : à 90 %, Mistral a renvoyé des 429 au bout d'une dizaine de questions
-    limiter = InMemoryRateLimiter(requests_per_second=requests_per_minute / 60 * 0.8,
+    limiter = InMemoryRateLimiter(requests_per_second=requests_per_minute / 60,
                                   check_every_n_seconds=0.2, max_bucket_size=1)
-    return ChatMistralAI(model=model, temperature=0, max_retries=6, rate_limiter=limiter)
+    return ChatGroq(model=model, temperature=0, max_retries=6, rate_limiter=limiter)
+
+
+def structured(llm, schema):
+    """Sortie structurée par schéma JSON : avec Groq, l'appel d'outil (function_calling) a été refusé pour une
+    question sur deux lors des essais, le schéma JSON jamais."""
+    if isinstance(llm, ChatGroq):
+        return llm.with_structured_output(schema, method="json_schema")
+    return llm.with_structured_output(schema)
 
 
 # --- 1. Extraction des critères ---
@@ -182,6 +197,9 @@ def event_context(number, doc):
     """Ce que le LLM voit d'un événement : le passage trouvé, les dates exactes (avec l'année) et le lien."""
     meta = doc.metadata
     lines = [f"[{number}]", doc.page_content.strip(), f"Période exacte : {event_period(meta)}"]
+    if meta.get("conditions") and "Conditions :" not in doc.page_content:
+        # les conditions sont dans le dernier passage de la fiche : sans elles, le LLM écrit « aucun tarif indiqué »
+        lines.append(f"Conditions : {meta['conditions']}")
     if meta.get("url"):
         lines.append(f"Lien : {meta['url']}")
     return "\n".join(lines)
@@ -206,7 +224,7 @@ def requested_period(request):
 class EventVerdict(BaseModel):
     number: int = Field(description="Numéro de l'événement, indiqué entre crochets dans la liste.")
     keep: bool = Field(description="true si l'événement répond à la demande, false sinon.")
-    reason: str = Field(description="La raison, en une courte phrase.")
+    reason: str = Field(description="La raison, en une courte phrase en français.")
 
 
 class Triage(BaseModel):
@@ -225,7 +243,8 @@ TRIAGE_PROMPT = ChatPromptTemplate.from_messages([
      "un spectacle intitulé « Le Marché » n'est pas un marché.\n"
      "Le lieu et les dates ont déjà été vérifiés par le moteur de recherche : ne les prends pas en compte.\n"
      "Si la demande pose une exigence (gratuité, accessibilité, public…) que la fiche ne confirme pas, garde "
-     "l'événement : la réponse le signalera."),
+     "l'événement : la réponse le signalera.\n"
+     "Rédige chaque raison en français."),
     ("human", "Demande : {question}\n\nÉvénements :\n\n{context}"),
 ])
 
@@ -270,8 +289,8 @@ class EventChatbot:
         """
         self.store = store
         self.llm = llm or chat_llm()
-        self.extractor = EXTRACTION_PROMPT | (extractor or self.llm.with_structured_output(SearchRequest))
-        self.triager = TRIAGE_PROMPT | (triager or self.llm.with_structured_output(Triage))
+        self.extractor = EXTRACTION_PROMPT | (extractor or structured(self.llm, SearchRequest))
+        self.triager = TRIAGE_PROMPT | (triager or structured(self.llm, Triage))
         self.generator = ANSWER_PROMPT | self.llm | StrOutputParser()
         self.today = today or date.today()
         self.k = k
@@ -289,8 +308,10 @@ class EventChatbot:
         try:
             return self.extractor.invoke({"question": question, "history": self._recent_history(),
                                           "today": french_date(self.today), "today_iso": self.today.isoformat()})
-        except MALFORMED_OUTPUT:  # sortie mal formée : on cherche avec la question brute, sans filtre de lieu ni de période
-            return SearchRequest(query=question)
+        except Exception as exc:
+            if not malformed_output(exc):
+                raise
+            return SearchRequest(query=question)  # on cherche avec la question brute, sans filtre de lieu ni de période
 
     def retrieve(self, request):
         filters, criteria = search_filters(request, self.today, self.places)
@@ -304,8 +325,10 @@ class EventChatbot:
         try:
             result = self.triager.invoke({"question": request.query, "context": context})
             by_number = {v.number: v for v in result.verdicts}
-        except MALFORMED_OUTPUT:  # tri illisible : on garde tout, le rédacteur présente les événements trouvés
-            return list(events), {}
+        except Exception as exc:
+            if not malformed_output(exc):
+                raise
+            return list(events), {}  # tri illisible : on garde tout, le rédacteur présente les événements trouvés
         kept, verdicts = [], {}
         for i, (doc, score) in enumerate(events, 1):
             verdict = by_number.get(i)
@@ -338,19 +361,19 @@ class EventChatbot:
 def main():
     from dotenv import load_dotenv
 
-    from mistral_embeddings import mistral_embeddings
+    from local_embeddings import local_embeddings
     from vector_store import load_vector_store
 
     parser = argparse.ArgumentParser(description="Chatbot des événements en Occitanie")
-    parser.add_argument("--index", default="data/faiss_index")
-    parser.add_argument("--cache", default="data/embeddings_cache.sqlite")
+    parser.add_argument("--index", default="data/faiss_index_e5")
+    parser.add_argument("--cache", default="data/embeddings_e5.sqlite")
     parser.add_argument("--date", default="2026-03-13",
                         help="date du jour simulée : l'index est un instantané (oct. 2025 - oct. 2026)")
     args = parser.parse_args()
 
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     load_dotenv()
-    store = load_vector_store(args.index, mistral_embeddings(args.cache))
+    store = load_vector_store(args.index, local_embeddings(args.cache))
     bot = EventChatbot(store, today=date.fromisoformat(args.date))
     print(f"{store.index.ntotal} passages indexés — nous sommes le {french_date(bot.today)}.")
     print("Posez votre question (« /nouveau » pour changer de sujet, « /quitter » pour sortir).\n")

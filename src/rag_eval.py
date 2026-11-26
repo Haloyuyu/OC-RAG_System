@@ -2,6 +2,7 @@
 
 import dataclasses
 import hashlib
+import inspect
 import json
 import os
 import re
@@ -43,8 +44,9 @@ def prompt_text(prompt):
 
 
 def chain_version(model=CHAT_MODEL):
-    """Empreinte des prompts et du modèle : modifier l'un d'eux invalide les réponses en cache."""
-    text = "\n".join([model] + [prompt_text(p) for p in (EXTRACTION_PROMPT, TRIAGE_PROMPT, ANSWER_PROMPT)])
+    """Empreinte des prompts, du format des fiches et du modèle : modifier l'un d'eux invalide les réponses en cache."""
+    prompts = [prompt_text(p) for p in (EXTRACTION_PROMPT, TRIAGE_PROMPT, ANSWER_PROMPT)]
+    text = "\n".join([model, *prompts, inspect.getsource(event_context)])
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 

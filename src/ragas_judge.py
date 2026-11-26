@@ -26,6 +26,7 @@ def _patch_ragas_imports():
 _patch_ragas_imports()
 
 from langchain_core.rate_limiters import InMemoryRateLimiter  # noqa: E402
+from langchain_groq import ChatGroq  # noqa: E402
 from langchain_mistralai import ChatMistralAI  # noqa: E402
 from ragas import SingleTurnSample  # noqa: E402
 from ragas.async_utils import apply_nest_asyncio  # noqa: E402
@@ -41,9 +42,16 @@ from ragas.metrics import (  # noqa: E402
 
 from retrieval_eval import event_card  # noqa: E402
 
-# Meilleur modèle de chat accessible avec la clé (mistral-small / medium : 0 requête/min ; mistral-large : 403)
-JUDGE_MODEL = "ministral-14b-latest"
-REQUESTS_PER_MINUTE = 2  # quota par modèle
+# Juge actuel : Groq, offre gratuite. Un autre modèle que celui du chatbot (gpt-oss-120b) : un juge tend à être
+# indulgent avec ses propres réponses, et chaque modèle a son propre quota (8 000 tokens par minute).
+# Limite : même famille que le chatbot. qwen3.8-27b, d'une autre famille, est plafonné à 1 000 tokens de sortie
+# par minute dans l'offre gratuite : une vérification de fidélité (affirmations + verdicts) dépasse ce plafond.
+JUDGE_MODEL = "openai/gpt-oss-20b"
+REQUESTS_PER_MINUTE = 20
+# Juge des jugements déjà en cache (évaluation de la recherche, réponses v1 et v2), avant que l'API Mistral ne
+# devienne payante. Ses scores restent lisibles depuis le cache ; un nouveau jugement échouerait (erreur 402).
+MISTRAL_JUDGE_MODEL = "ministral-14b-latest"
+MISTRAL_REQUESTS_PER_MINUTE = 2
 
 # context_relevance : pertinence du contexte pour la QUESTION, note 0/1/2 (moyenne de 2 prompts) -> [0, 1]
 # context_precision : le contexte est-il utile pour arriver à la RÉPONSE DE RÉFÉRENCE ? -> 0 ou 1
@@ -53,12 +61,18 @@ METRICS = {
 }
 
 
-def judge_llm(model=JUDGE_MODEL, requests_per_minute=REQUESTS_PER_MINUTE):
-    """LLM juge : température 0 (le plus déterministe possible) et débit limité."""
-    limiter = InMemoryRateLimiter(
-        requests_per_second=requests_per_minute / 60 * 0.95, check_every_n_seconds=0.5, max_bucket_size=1
-    )
-    return ChatMistralAI(model=model, temperature=0, max_retries=6, rate_limiter=limiter)
+def judge_llm(model=JUDGE_MODEL, requests_per_minute=None):
+    """LLM juge : température 0 (le plus déterministe possible) et débit limité. Un modèle Mistral passe par
+    l'API Mistral, les autres par Groq."""
+    is_mistral = "mistral" in model
+    rpm = requests_per_minute or (MISTRAL_REQUESTS_PER_MINUTE if is_mistral else REQUESTS_PER_MINUTE)
+    limiter = InMemoryRateLimiter(requests_per_second=rpm / 60 * 0.95, check_every_n_seconds=0.5, max_bucket_size=1)
+    if is_mistral:
+        return ChatMistralAI(model=model, temperature=0, max_retries=6, rate_limiter=limiter)
+    # gpt-oss raisonne avant de répondre : avec le plafond par défaut (2 048 tokens), la vérification de fidélité
+    # s'arrêtait en plein raisonnement, sans réponse (« LLMDidNotFinishException » de RAGAS).
+    extra = {"reasoning_effort": "low", "max_tokens": 4096} if model.startswith("openai/gpt-oss") else {}
+    return ChatGroq(model=model, temperature=0, max_retries=6, rate_limiter=limiter, **extra)
 
 
 DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]

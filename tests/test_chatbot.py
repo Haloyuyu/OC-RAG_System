@@ -159,6 +159,16 @@ def test_event_context(store):
     assert "Lien : https://openagenda.com/e/1" in context
 
 
+def test_event_context_adds_conditions_missing_from_the_passage(store):
+    """Les conditions sont dans le dernier passage d'une fiche : les autres passages ne les ont pas."""
+    document = next(d for d in store.docstore._dict.values() if d.metadata["uid"] == "1")
+    metadata = {**document.metadata, "conditions": "Tarifs : 280€"}
+    head = Document("Titre : Concert de jazz\nRésumé : un concert.", metadata=metadata)
+    assert "Conditions : Tarifs : 280€" in event_context(1, head)
+    tail = Document("Titre : Concert de jazz\nConditions : Tarifs : 280€", metadata=metadata)
+    assert event_context(1, tail).count("Conditions :") == 1  # déjà dans le passage : pas répétées
+
+
 class TestAsk:
     def test_answer_from_retrieved_events(self, store):
         bot, llm = make_bot(store, fixed_extractor(query="concert de jazz", city="Toulouse"))
@@ -272,3 +282,20 @@ def test_api_errors_are_not_hidden_by_the_fallbacks(store):
     bot, _ = make_bot(store, fixed_extractor(query="jazz"), triager=RunnableLambda(quota))
     with pytest.raises(QuotaError):
         bot.ask("Un concert de jazz")
+
+
+@pytest.mark.parametrize("status, falls_back", [(400, True), (429, False), (402, False)])
+def test_groq_schema_refusal_falls_back_but_other_api_errors_propagate(store, status, falls_back):
+    """Groq renvoie 400 quand la sortie ne respecte pas le schéma JSON : c'est une sortie mal formée."""
+    class ApiError(Exception):
+        status_code = status
+
+    def failing(prompt):
+        raise ApiError(f"Error code: {status}")
+
+    bot, _ = make_bot(store, RunnableLambda(failing))
+    if falls_back:
+        assert bot.ask("Un concert de jazz").request == SearchRequest(query="Un concert de jazz")
+    else:
+        with pytest.raises(ApiError):
+            bot.ask("Un concert de jazz")

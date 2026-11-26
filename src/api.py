@@ -20,8 +20,8 @@ from pydantic import BaseModel, Field
 from chatbot import CHAT_MODEL, EventChatbot, chat_llm, event_period
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX_PATH = Path(os.environ.get("INDEX_PATH", ROOT / "data" / "faiss_index"))
-EMBEDDINGS_CACHE = Path(os.environ.get("EMBEDDINGS_CACHE", ROOT / "data" / "embeddings_cache.sqlite"))
+INDEX_PATH = Path(os.environ.get("INDEX_PATH", ROOT / "data" / "faiss_index_e5"))
+EMBEDDINGS_CACHE = Path(os.environ.get("EMBEDDINGS_CACHE", ROOT / "data" / "embeddings_e5.sqlite"))
 # L'index est un instantané (octobre 2025 - octobre 2026) : par défaut, on se place à la date du jeu de test.
 DEFAULT_TODAY = date.fromisoformat(os.environ.get("DEFAULT_TODAY", "2026-03-13"))
 MAX_SESSIONS = 100  # conversations gardées en mémoire ; au-delà, la plus ancienne est oubliée
@@ -57,7 +57,7 @@ class AskResponse(BaseModel):
 
 
 def upstream_status(exc):
-    """Code HTTP d'une erreur renvoyée par l'API Mistral (client httpx ou SDK mistralai), sinon None."""
+    """Code HTTP d'une erreur renvoyée par l'API du LLM (client Groq, httpx ou SDK mistralai), sinon None."""
     response = getattr(exc, "response", None)
     return getattr(response, "status_code", None) or getattr(exc, "status_code", None)
 
@@ -65,7 +65,7 @@ def upstream_status(exc):
 def create_app(bot_factory=None):
     """`bot_factory(today)` fabrique un chatbot par conversation. Absent : l'index et le LLM sont chargés au
     démarrage du serveur (pas à l'import), et toutes les conversations partagent le même LLM, donc le même
-    limiteur de débit : le quota Mistral est respecté quel que soit le nombre d'utilisateurs."""
+    limiteur de débit : le quota du LLM est respecté quel que soit le nombre d'utilisateurs."""
     state = {"index_size": None}
     sessions = OrderedDict()  # session_id -> (chatbot, verrou de la conversation)
     sessions_lock = threading.Lock()
@@ -77,11 +77,11 @@ def create_app(bot_factory=None):
         else:
             from dotenv import load_dotenv
 
-            from mistral_embeddings import mistral_embeddings
+            from local_embeddings import local_embeddings
             from vector_store import load_vector_store
 
             load_dotenv(ROOT / ".env")
-            store = load_vector_store(str(INDEX_PATH), mistral_embeddings(str(EMBEDDINGS_CACHE)))
+            store = load_vector_store(str(INDEX_PATH), local_embeddings(str(EMBEDDINGS_CACHE)))
             llm = chat_llm()
             state["factory"] = lambda today: EventChatbot(store, llm=llm, today=today)
             state["index_size"] = store.index.ntotal
@@ -94,7 +94,7 @@ def create_app(bot_factory=None):
         description=(
             "Pose une question en français sur les événements culturels et de loisirs en Occitanie. "
             "Le chatbot extrait les critères (lieu, période), cherche dans l'index FAISS des événements "
-            "OpenAgenda, trie les résultats et rédige la réponse avec Mistral."),
+            "OpenAgenda, trie les résultats et rédige la réponse avec un LLM (Groq)."),
         lifespan=lifespan,
     )
 
@@ -130,10 +130,10 @@ def create_app(bot_factory=None):
                 if status is None:
                     raise
                 if status == 429:
-                    raise HTTPException(503, "Quota du service Mistral atteint : réessayez dans une minute.",
+                    raise HTTPException(503, "Quota du service LLM atteint : réessayez dans une minute.",
                                         headers={"Retry-After": "60"}) from exc
-                raise HTTPException(503, f"Service Mistral indisponible (erreur {status}) : vérifiez la clé "
-                                         "et l'abonnement.") from exc
+                raise HTTPException(503, f"Service LLM indisponible (erreur {status}) : vérifiez la clé "
+                                         "d'API.") from exc
         verdicts = answer.verdicts
         events = [EventOut(uid=doc.metadata["uid"], title=doc.metadata["title"], dates=event_period(doc.metadata),
                            city=doc.metadata.get("city"), location=doc.metadata.get("location_name"),

@@ -125,7 +125,7 @@ class CachedEmbeddings(Embeddings):
         missing = list(dict.fromkeys(t for t in texts if t not in cached))  # sans doublons
 
         batches = list(batch_texts(missing))
-        for batch in progress(batches, self.show_progress, desc=f"mistral-embed ({len(missing)} à calculer)"):
+        for batch in progress(batches, self.show_progress, desc=f"{self.cache.model} ({len(missing)} à calculer)"):
             vectors = self.embeddings.embed_documents(batch)
             self.cache.put_many(batch, vectors)
             cached.update(zip(batch, vectors))

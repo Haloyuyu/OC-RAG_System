@@ -118,8 +118,8 @@ def test_invalid_request(client, payload):
 
 
 @pytest.mark.parametrize("status, message", [
-    (429, "Quota du service Mistral atteint"),
-    (402, "Service Mistral indisponible (erreur 402)"),
+    (429, "Quota du service LLM atteint"),
+    (402, "Service LLM indisponible (erreur 402)"),
 ])
 def test_mistral_errors_become_503(store, status, message):
     with TestClient(create_app(bot_factory=Factory(store, error=UpstreamError(status)))) as client:
