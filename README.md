@@ -3,18 +3,38 @@
 > Assistant intelligent de recommandation d'événements culturels
 
 ## 0 Setup du projet
+
+**Configuration** : copier `.env.example` en `.env`, puis renseigner :
+
+| Variable | Rôle |
+| -------- | ---- |
+| `GROQ_API_KEY` | Clé de l'offre gratuite de Groq ([console.groq.com/keys](https://console.groq.com/keys)) : obligatoire pour `/ask` |
+| `ADMIN_TOKEN` | Jeton de `POST /rebuild` (en-tête `X-Admin-Token`) ; vide, la reconstruction est désactivée |
+| `DEFAULT_TODAY` | Facultatif : date simulée avec l'instantané d'évaluation (défaut : 2026-03-13) |
+| `INDEX_PATH`, `LIVE_INDEX_PATH`, `EMBEDDINGS_CACHE` | Facultatifs : emplacements de l'instantané, de l'index vivant et du cache des vecteurs (défaut : `data/`) |
+
+**Déploiement avec Docker (recommandé)**
+
 ```bash
-poetry install
-poetry env use python
+docker compose up --build -d                     # API sur http://127.0.0.1:8000/docs
+docker compose --profile test run --rm tests     # tests, dans la même image que l'API
+docker compose down                              # arrêt
 ```
 
-Créer un fichier `.env` à la racine avec la clé de l'offre gratuite de Groq :
+- L'image installe exactement les versions de `poetry.lock` (torch en version CPU), et contient le modèle d'embeddings à sa révision figée : le conteneur démarre sans accès à Hugging Face.
+- Le dossier `data/` est monté dans le conteneur : l'index et le cache des vecteurs survivent au remplacement du conteneur.
+- **Premier déploiement sans données** : l'API démarre sans index ; `POST /rebuild` le construit depuis OpenAgenda (voir [section 6](#6-api-et-endpoints-exposés)).
+- **L'instantané d'évaluation** (`data/faiss_index_e5/`, 200 Mo, et `data/embeddings_e5.sqlite`, 170 Mo) n'est pas versionné, à cause de sa taille. Il doit être transmis avec le projet : une nouvelle collecte ne redonne pas les mêmes événements (voir [Reproductibilité](#tests-automatisés-et-reproductibilité)).
+
+**Sans Docker (Poetry)**
 
 ```bash
-GROQ_API_KEY=...
+poetry install                                   # Python 3.12, dépendances de poetry.lock
+poetry run uvicorn api:app --app-dir src         # API
+poetry run pytest                                # tests hors ligne
 ```
 
-Les embeddings sont calculés en local : le modèle `intfloat/multilingual-e5-base` (1,1 Go) est téléchargé au premier lancement. Les données (`data/`) ne sont pas versionnées : elles se reconstruisent avec `notebooks/open-agenda.ipynb` (collecte, nettoyage, découpage), puis `python src/build_local_index.py` (vectorisation e5 et index FAISS, environ 2 heures sur processeur).
+Le modèle `intfloat/multilingual-e5-base` (1,1 Go) est téléchargé au premier lancement. Les données (`data/`) ne sont pas versionnées : `POST /rebuild` les reconstruit, ou bien le notebook `open-agenda.ipynb` (collecte, nettoyage, découpage) suivi de `python src/build_local_index.py` (vectorisation e5 et index de l'instantané).
 
 ## 1 Objectifs du projet
 
@@ -67,6 +87,196 @@ flowchart LR
 
 La conversation garde les 3 derniers échanges : « Et à Montpellier ? » reprend la question précédente.
 
+**Schémas UML**
+
+*Diagramme de déploiement* : un conteneur Docker sert l'API ; l'index et le cache d'embeddings sont dans un volume, pour survivre au remplacement du conteneur. Les seuls services externes sont Groq (LLM) et Opendatasoft (collecte, uniquement pendant `/rebuild`).
+
+```mermaid
+flowchart LR
+    U["Client HTTP<br>(navigateur, demo_api.py, curl)"]
+    ADM["Administrateur"]
+    subgraph C["Conteneur Docker oc-rag-system (Python 3.12, CPU)"]
+        API["FastAPI + uvicorn<br>src/api.py"]
+        BOT["EventChatbot<br>src/chatbot.py"]
+        EMB["LocalEmbeddings e5<br>modèle figé dans l'image"]
+        BLD["build_index<br>src/index_builder.py"]
+    end
+    subgraph V["Volume ./data"]
+        IDX[("Index FAISS HNSW<br>instantané + index vivant")]
+        CACHE[("Cache SQLite<br>des vecteurs")]
+    end
+    GROQ["Groq<br>gpt-oss-120b"]
+    OA["Opendatasoft<br>(miroir OpenAgenda)"]
+    U -->|"POST /ask"| API
+    ADM -->|"POST /rebuild<br>X-Admin-Token"| API
+    API --> BOT
+    BOT -->|"3 appels par question"| GROQ
+    BOT -->|"recherche filtrée"| IDX
+    BOT --> EMB
+    API -->|"thread d'arrière-plan"| BLD
+    BLD -->|"collecte"| OA
+    BLD --> EMB
+    EMB <--> CACHE
+    BLD -->|"écrit, puis bascule"| IDX
+```
+
+*Diagramme de classes* : les classes principales et leurs relations. Les schémas Pydantic (`SearchRequest`, `Triage`) sont les sorties structurées demandées au LLM ; ceux de l'API définissent les requêtes et réponses HTTP.
+
+```mermaid
+classDiagram
+    direction LR
+    class EventChatbot {
+        +store : FAISS
+        +today : date
+        +history : list
+        +ask(question) ChatbotAnswer
+        +extract(question) SearchRequest
+        +retrieve(request) events, criteria
+        +triage(request, events) kept, verdicts
+        +reset()
+    }
+    class SearchRequest {
+        +query : str
+        +city : str
+        +near_city : str
+        +radius_km : int
+        +departments : list
+        +start_date : date
+        +end_date : date
+    }
+    class Triage {
+        +verdicts : list~EventVerdict~
+    }
+    class EventVerdict {
+        +number : int
+        +keep : bool
+        +reason : str
+    }
+    class ChatbotAnswer {
+        +text : str
+        +criteria : list
+        +events : list
+        +kept : list
+        +verdicts : dict
+    }
+    class FAISS {
+        <<LangChain>>
+        +index : IndexHNSWFlat
+        +docstore : passages et métadonnées
+    }
+    class LocalEmbeddings {
+        +model : SentenceTransformer
+        +embed_documents(texts)
+        +embed_query(text)
+    }
+    class CachedEmbeddings {
+        +embed_documents(texts)
+        +embed_query(text)
+    }
+    class EmbeddingCache {
+        +path : SQLite
+        +get_many(texts)
+        +put_many(texts, vectors)
+    }
+    class ChatGroq {
+        <<LangChain>>
+        +model : gpt-oss-120b
+        +rate_limiter
+    }
+    class AskRequest {
+        +question : str
+        +session_id : str
+        +today : date
+    }
+    class AskResponse {
+        +session_id : str
+        +answer : str
+        +criteria : list
+        +events : list~EventOut~
+        +seconds : float
+    }
+    class RebuildRequest {
+        +start : date
+        +end : date
+        +limit : int
+    }
+    class RebuildStatus {
+        +status : idle, running, succeeded, failed
+        +step : str
+        +result : manifeste
+        +error : str
+    }
+    EventChatbot --> FAISS : cherche dans
+    EventChatbot --> ChatGroq : extraction, tri, rédaction
+    EventChatbot ..> SearchRequest : produit
+    EventChatbot ..> Triage : produit
+    EventChatbot ..> ChatbotAnswer : renvoie
+    Triage *-- EventVerdict
+    FAISS --> CachedEmbeddings : vectorise la question
+    CachedEmbeddings --> LocalEmbeddings : textes absents du cache
+    CachedEmbeddings --> EmbeddingCache
+    AskRequest ..> EventChatbot : POST /ask
+    EventChatbot ..> AskResponse
+    RebuildRequest ..> FAISS : POST /rebuild reconstruit
+    RebuildStatus ..> RebuildRequest
+```
+
+*Diagramme de séquence de `POST /ask`* :
+
+```mermaid
+sequenceDiagram
+    actor U as Utilisateur
+    participant A as API (FastAPI)
+    participant B as EventChatbot
+    participant L as LLM (Groq)
+    participant F as FAISS + e5
+    U->>A: POST /ask {question, session_id?}
+    A->>A: retrouve ou crée la conversation
+    A->>B: ask(question)
+    B->>L: 1. extraction des critères (sortie structurée SearchRequest)
+    L-->>B: commune, rayon, départements, période, requête
+    B->>F: 2. recherche filtrée (15 passages)
+    F-->>B: passages, regroupés en 5 événements distincts
+    B->>L: 3. tri (sortie structurée Triage)
+    L-->>B: garder / écarter, avec une raison
+    alt au moins un événement gardé
+        B->>L: 4. rédaction à partir des événements gardés
+        L-->>B: réponse en français, avec les liens
+    else aucun événement gardé
+        B->>B: message fixe, sans LLM
+    end
+    B-->>A: ChatbotAnswer
+    A-->>U: 200 {answer, criteria, events, session_id}
+```
+
+*Diagramme de séquence de `POST /rebuild`* : la reconstruction tourne dans un thread ; l'API continue de répondre avec l'ancien index, puis bascule.
+
+```mermaid
+sequenceDiagram
+    actor ADM as Administrateur
+    participant A as API (FastAPI)
+    participant T as Thread de reconstruction
+    participant O as Opendatasoft
+    participant E as e5 + cache SQLite
+    participant D as Volume data/
+    ADM->>A: POST /rebuild {start, end, limit} + X-Admin-Token
+    A->>A: vérifie le jeton (403), une seule reconstruction (409)
+    A->>T: démarre
+    A-->>ADM: 202 {status: running}
+    T->>O: collecte des événements de la fenêtre
+    T->>T: nettoyage, découpage en passages
+    T->>E: vectorisation (passages déjà en cache : sans calcul)
+    T->>T: index HNSW, vérifications d'exhaustivité et d'intégrité
+    alt toutes les vérifications passent
+        T->>D: écrit faiss_index_live.tmp, puis échange les dossiers (l'ancien devient .previous)
+        T->>A: bascule l'index servi (nouvelles conversations)
+    else échec
+        T->>A: status failed, l'ancien index reste servi
+    end
+    ADM->>A: GET /rebuild/status
+    A-->>ADM: {status, step, result, error}
+```
+
 **Technologies utilisées**
 
 | Composant           | Technologie              | Rôle |
@@ -79,8 +289,10 @@ La conversation garde les 3 derniers échanges : « Et à Montpellier ? » repre
 | Orchestration LLM   | LangChain                | Prompts, sorties structurées, vector store, mémoire de conversation |
 | LLM                 | `openai/gpt-oss-120b` via Groq (offre gratuite) | Extraction des critères, tri, rédaction |
 | Évaluation          | RAGAS, juge `openai/gpt-oss-20b` via Groq | Fidélité et pertinence des réponses |
-| API                 | FastAPI + uvicorn        | Endpoint `/ask` |
-| Tests               | pytest                   | 277 tests hors ligne (LLM et embeddings factices) |
+| API                 | FastAPI + uvicorn        | Endpoints `/ask`, `/rebuild`, `/health` |
+| Conteneurisation    | Docker, Docker Compose   | Image de l'API et image de test, construites depuis `poetry.lock` |
+| Tests               | pytest                   | Tests hors ligne (LLM, collecte et embeddings factices) |
+| Intégration continue | GitHub Actions          | Tests dans l'image Docker, démarrage de l'API, à chaque push |
 
 **Historique des modèles.** Jusqu'au 26/11/2026, le projet utilisait Mistral (`mistral-embed` pour les embeddings, `ministral-14b` pour le LLM). L'API Mistral refuse depuis tous les appels sans abonnement (erreur 402). Le projet reste sur des services gratuits : embeddings calculés en local, LLM via l'offre gratuite de Groq. Les résultats obtenus avec Mistral (évaluation de la recherche, chaîne v1 et v2) sont conservés dans `evaluation/`.
 
@@ -175,17 +387,21 @@ HNSW est aussi rapide qu'IVF sans en perdre la précision, et n'a pas besoin d'e
 **Lancement**
 
 ```bash
-uvicorn api:app --app-dir src        # depuis la racine du projet
+docker compose up --build              # ou, sans Docker : uvicorn api:app --app-dir src
 ```
 
-L'index FAISS et le modèle d'embeddings sont chargés au démarrage (environ 15 secondes). La documentation interactive (Swagger) est sur http://127.0.0.1:8000/docs.
+L'index FAISS et le modèle d'embeddings sont chargés au démarrage (environ 15 secondes). La documentation interactive (Swagger) est sur http://127.0.0.1:8000/docs. Installation et déploiement : [section 0](#0-setup-du-projet).
+
+**Deux index.** L'*instantané d'évaluation* (`data/faiss_index_e5`, octobre 2025 - octobre 2026) n'est jamais modifié par l'API : les notebooks et les réponses figées en dépendent. `POST /rebuild` écrit un *index vivant* (`data/faiss_index_live`). Au démarrage, l'API sert l'index vivant s'il existe, sinon l'instantané, sinon aucun (elle démarre quand même, et `/ask` demande de lancer `/rebuild`). La date du jour par défaut suit l'index : le 13 mars 2026 avec l'instantané, la vraie date avec l'index vivant.
 
 **Endpoints clés**
 
 | Méthode  | Endpoint                 | Description                                                          |
 | -------- | ------------------------ | -------------------------------------------------------------------- |
 | `POST`   | `/ask`                   | Question utilisateur, réponse du système et événements trouvés       |
-| `GET`    | `/health`                | État du service : modèle, nombre de passages indexés, conversations  |
+| `POST`   | `/rebuild`               | Reconstruit l'index depuis OpenAgenda, en arrière-plan (jeton d'administration) |
+| `GET`    | `/rebuild/status`        | Avancement de la reconstruction : étape, résultat ou erreur          |
+| `GET`    | `/health`                | État du service : modèle, index servi, conversations, reconstruction |
 | `DELETE` | `/sessions/{session_id}` | Termine une conversation (oublie son historique)                     |
 
 **Format des requêtes / réponses**
@@ -215,7 +431,29 @@ L'index FAISS et le modèle d'embeddings sont chargés au démarrage (environ 15
   ],
   "seconds": 52.0
 }
+
+// Requête /rebuild (en-tête X-Admin-Token : valeur de ADMIN_TOKEN) ; tous les champs sont facultatifs
+{
+  "start": "2026-12-04",      // début de la fenêtre de collecte (défaut : aujourd'hui)
+  "end": "2027-12-04",        // fin (défaut : un an après le début)
+  "limit": 300                // nombre maximal d'événements (démonstration ; défaut : tous)
+}
+
+// Réponse 202 /rebuild, puis GET /rebuild/status jusqu'à "succeeded" ou "failed"
+{
+  "status": "running",        // idle, running, succeeded, failed
+  "step": "vectorisation",    // collecte, nettoyage, découpage, vectorisation, vérification, enregistrement
+  "started_at": "2026-12-04T10:00:00+00:00",
+  "result": null,             // à la fin : manifeste du nouvel index (fenêtre, événements, passages, retirés par règle)
+  "error": null
+}
 ```
+
+**La reconstruction (`POST /rebuild`, `src/index_builder.py`)** reprend la chaîne du notebook `open-agenda.ipynb` : collecte Opendatasoft, nettoyage, découpage, vectorisation e5, index HNSW, puis les vérifications d'exhaustivité et d'intégrité de la section 5.
+- **Sûre** : le nouvel index n'est enregistré que si toutes les vérifications passent. Il est écrit à côté de l'ancien, puis les dossiers sont échangés (l'ancien est gardé en `faiss_index_live.previous`). Un échec laisse l'index servi intact, et l'erreur est lisible dans `/rebuild/status`.
+- **Sans interruption** : elle tourne dans un thread ; `/ask` continue de répondre avec l'ancien index. Les nouvelles conversations utilisent ensuite le nouvel index ; les conversations en cours gardent le leur.
+- **Incrémentale pour la vectorisation** : les passages inchangés viennent du cache SQLite, seuls les nouveaux sont vectorisés. Une reconstruction complète depuis un cache vide prend environ 2 heures sur processeur ; `limit` permet une démonstration en quelques minutes.
+- **Protégée** : en-tête `X-Admin-Token` comparé à `ADMIN_TOKEN` en temps constant ; sans `ADMIN_TOKEN`, l'endpoint est désactivé. Une seule reconstruction à la fois.
 
 **Exemple d'appel API**
 
@@ -231,21 +469,79 @@ Sous Windows, envoyer le corps en UTF-8 (fichier `-d @question.json`) ou utilise
 
 **Tests effectués et documentés**
 
-`tests/test_api.py` (15 tests, sans appel au LLM : vrai chatbot et vrai index d'échantillon, LLM factice) : réponse et événements gardés ou écartés au tri, date par défaut, conversation de suivi, conversation inconnue ou terminée, oubli des plus anciennes conversations, requêtes invalides (422), erreurs du service LLM.
+- `tests/test_api.py` (25 tests, sans réseau : vrai chatbot et vrai index d'échantillon, LLM et reconstruction factices) :
+  - `/ask` : réponse et événements gardés ou écartés au tri, date par défaut, conversation de suivi, conversation inconnue ou terminée, oubli des plus anciennes conversations, requêtes invalides (422), erreurs du service LLM (503), démarrage sans index ;
+  - `/rebuild` : bascule sur le nouvel index (nouvelles conversations sur le nouvel index, conversations en cours conservées, date du jour réelle), échec qui garde l'ancien index, une seule reconstruction à la fois (409) pendant que `/ask` reste disponible, jeton absent ou faux (403), endpoint désactivé sans `ADMIN_TOKEN` (503), fenêtre ou limite invalide (422).
+- `tests/test_index_builder.py` (4 tests) : la chaîne complète sur l'échantillon (étapes, manifeste, rechargement), l'ancien index gardé en `.previous`, un échec qui laisse l'index en place, la fenêtre par défaut.
+- Démarche complète des tests et de la vérification du déploiement : [Tests automatisés et reproductibilité](#tests-automatisés-et-reproductibilité).
 
 **Gestion des erreurs / limitations**
 
 | Situation | Réponse |
 | --------- | ------- |
-| Requête invalide (question vide ou de plus de 500 caractères, date mal formée) | `422` |
+| Requête invalide (question vide ou de plus de 500 caractères, date mal formée, fenêtre de reconstruction inversée) | `422` |
 | `session_id` inconnu ou expiré (100 conversations gardées en mémoire au plus) | `404` |
+| Aucun index chargé (premier déploiement sans données) | `503`, « construisez-le avec POST /rebuild » |
 | Quota du LLM atteint (Groq, offre gratuite) | `503`, en-tête `Retry-After: 60` |
 | Clé d'API refusée | `503`, message explicite |
+| `/rebuild` sans jeton ou avec un jeton faux | `403` |
+| `/rebuild` alors qu'une reconstruction est en cours | `409` |
+| `/rebuild` sans `ADMIN_TOKEN` configuré | `503` (endpoint désactivé) |
+| Échec de la reconstruction (collecte, vérifications…) | `/rebuild/status` : `failed` et message ; l'ancien index reste servi |
 | Autre erreur | `500` |
 
 - **Quotas gratuits de Groq** (`openai/gpt-oss-120b`) : 1 000 requêtes par jour, 8 000 tokens par minute, et un plafond de tokens par jour (200 000 mesurés pour `gpt-oss-20b`). Chaque question fait 3 appels au LLM (extraction des critères, tri, rédaction), soit environ 6 000 tokens : au-delà d'une question par minute, le client attend le délai indiqué par Groq. Toutes les conversations partagent le même limiteur de débit.
 - **Embeddings calculés en local** (`intfloat/multilingual-e5-base`) : gratuits et sans limite ; le modèle est chargé depuis le disque au démarrage, sans appel réseau une fois téléchargé.
 - **Les conversations sont gardées en mémoire** : elles sont perdues au redémarrage, et ne sont pas partagées entre plusieurs processus.
+- **Image Docker de 4,5 Go** : torch (version CPU), le modèle d'embeddings (1,1 Go), et les bibliothèques d'évaluation (RAGAS), gardées pour que l'image corresponde exactement à `poetry.lock`.
+
+### Tests automatisés et reproductibilité
+
+**Tests automatisés** : 293 tests pytest, tous hors ligne (LLM, collecte et embeddings factices), en 15 à 25 secondes.
+
+| Fichier | Ce qui est vérifié |
+| ------- | ------------------ |
+| `test_preprocessing.py`, `test_chunking.py`, `test_dataset_quality.py` | Décodage, normalisation, règles de nettoyage, audit ; en-tête et taille des passages, chevauchement, métadonnées |
+| `test_mistral_embeddings.py`, `test_local_embeddings.py` | Lots, cache SQLite (reprise, pas de mélange entre modèles), préfixes e5, révision du modèle identique dans le code et le `Dockerfile` |
+| `test_vector_store.py` | Index FAISS, vérifications d'exhaustivité, filtres de lieu et de période |
+| `test_chatbot.py` | Extraction, filtres, regroupement des doublons, tri, dates en toutes lettres, repli sur une sortie illisible, erreurs du LLM propagées |
+| `test_retrieval_eval.py`, `test_rag_eval.py` | Métriques, contraintes, cache des réponses et des juges |
+| `test_api.py`, `test_index_builder.py` | API (25 tests) et reconstruction de l'index (4 tests), voir plus haut |
+
+Trois façons de les lancer, du poste de développement à l'intégration continue :
+
+```bash
+poetry run pytest                                # environnement local
+docker compose --profile test run --rm tests     # dans l'image Docker de test (mêmes dépendances que l'API)
+                                                 # GitHub Actions (.github/workflows/ci.yml), à chaque push :
+                                                 #   tests dans l'image, puis démarrage de l'API et /health
+```
+
+Les tests d'intégration (`pytest -m integration`) interrogent les vraies API : Opendatasoft, et Mistral, qui exige désormais un abonnement (erreur 402).
+
+**Vérification du déploiement local** (Docker Desktop, 4 décembre 2026) :
+
+| Vérification | Résultat |
+| ------------ | -------- |
+| `docker compose up`, avec l'instantané d'évaluation | Conteneur `healthy`, API prête en 6 s ; « Que faire à Toulouse ce week-end ? » répond en 12,4 s avec les 5 mêmes événements que l'évaluation v3, faite sous Windows hors Docker |
+| Premier déploiement, dossier `data/` vide | `/ask` répond `503` (« construisez-le avec POST /rebuild ») ; `/rebuild` sans jeton : `403`, pendant une reconstruction : `409` ; 300 événements collectés et 549 passages vectorisés et vérifiés en 96 s, puis bascule |
+| Redémarrage du conteneur sur le même volume | Index vivant rechargé en 8 s ; « Un concert ce mois-ci à Toulouse ? » répond en 11,4 s avec des concerts de décembre 2026 |
+| Tests dans l'image | 293 tests passent |
+| Copie propre du dépôt (fichiers versionnés seulement, 2,3 Mo : sans `data/`, `.env` ni `.venv`) | Les deux images se construisent ; les 293 tests passent |
+| Vecteurs e5 calculés dans Docker (Linux) et sous Windows, 15 questions et 200 passages | Identiques au bruit de calcul près : cosinus ≥ 0,9999998 ; aussi identiques à ceux du cache de l'index d'évaluation |
+
+**Ce qui rend le système reproductible**
+
+- **Environnement figé** : Python 3.12.7, versions exactes de `poetry.lock` (installées sans nouvelle résolution, puis contrôlées par `pip check`), torch 2.14.1 en version CPU, modèle e5 à une révision figée (commit du Hub), téléchargé dans l'image.
+- **Recherche déterministe** : mêmes vecteurs d'un environnement à l'autre, index HNSW sauvegardé et vérifié, cache des vecteurs indexé par `sha256(modèle + texte)`.
+- **Évaluation rejouable sans LLM** : les réponses de chaque version et les scores des juges sont figés dans `evaluation/` ; les notebooks les relisent sans appeler le LLM (`RUN_CHAIN = False`, `RUN_JUDGE = False`).
+
+**Ce qui ne l'est pas, et comment on le compense**
+
+- **Le LLM n'est pas déterministe**, malgré la température 0 : une même question peut donner des critères ou un tri différents. Compensé par les réponses figées par version.
+- **Les données OpenAgenda évoluent** : une nouvelle collecte ne redonne pas l'instantané d'octobre 2025 - octobre 2026. Les notebooks ont besoin de l'instantané (`data/faiss_index_e5/` et `data/embeddings_e5.sqlite`, 370 Mo, non versionnés), qui doit être transmis avec le projet.
+- **Les quotas gratuits de Groq** limitent le nombre de questions par jour, et donc la vitesse d'une réévaluation complète.
+- **Piège de configuration** : `docker run --env-file .env` transmet les guillemets autour des valeurs (`GROQ_API_KEY='…'`), et la clé est alors refusée (erreur 401). `docker compose` les retire : utiliser `docker compose`, ou écrire les valeurs sans guillemets.
 
 ## 7 Évaluation du système
 
@@ -285,7 +581,7 @@ L'évaluation se fait en deux temps : la **recherche** seule (`notebooks/evaluat
 
 **Limites du POC**
 
-- **Volumétrie** : un instantané de 29 493 événements (octobre 2025 - octobre 2026), avec une date du jour simulée ; pas de mise à jour automatique.
+- **Volumétrie** : l'évaluation porte sur un instantané de 29 493 événements (octobre 2025 - octobre 2026), avec une date du jour simulée. `POST /rebuild` permet de servir des données à jour, mais une reconstruction complète depuis un cache vide prend environ 2 heures sur processeur, et elle n'est pas planifiée automatiquement.
 - **Performance** : la recherche e5 rate des événements que `mistral-embed` trouvait (festivals de Q13, piège du titre plus testé).
 - **Coût et quotas** : gratuit, mais limité à une trentaine de questions par jour et une par minute ; la notation RAGAS des réponses s'étale sur plusieurs jours.
 - **Évaluation** : 15 requêtes ; deux tiers des notes qui mesurent le tri v3 viennent de l'assistant IA ; juge RAGAS de la même famille que le générateur ; la v3 change à la fois le LLM, les embeddings et le tri.
@@ -296,7 +592,12 @@ L'évaluation se fait en deux temps : la **recherche** seule (`notebooks/evaluat
 - Ajout d'une **recherche par mots-clés** (BM25) combinée à la recherche sémantique, et réévaluation de la recherche avec e5 (rappel@K).
 - Amélioration de la **consigne du tri** : écarter un événement dont une exigence est contredite, pas seulement non confirmée.
 - Amélioration de l'évaluation : relecture humaine des notes de l'assistant, juge d'une autre famille, plus de requêtes, plusieurs passages par question pour mesurer la variance.
-- Passage en production via une **mise à jour régulière de l'index** (collecte quotidienne, ajout incrémental dans HNSW), un LLM sous contrat (quotas garantis), des conversations stockées hors mémoire (Redis), et un suivi des réponses (journalisation, retours utilisateurs).
+- Passage en production via :
+  - une **reconstruction planifiée** (appel quotidien de `POST /rebuild` par un ordonnanceur), et, pour aller plus vite, un ajout incrémental des nouveaux événements dans l'index HNSW plutôt qu'une reconstruction complète ;
+  - un **LLM sous contrat** (quotas garantis) et un GPU pour la vectorisation ;
+  - des **conversations stockées hors mémoire** (Redis), pour lancer plusieurs instances de l'API derrière un répartiteur de charge ;
+  - la publication de l'image Docker dans un registre par l'intégration continue, et un déploiement sur un hébergeur de conteneurs ;
+  - un **suivi des réponses** (journalisation, temps de réponse, retours utilisateurs).
 
 ## 9 Organisation du dépôt GitHub
 
@@ -304,7 +605,8 @@ L'évaluation se fait en deux temps : la **recherche** seule (`notebooks/evaluat
 
 ```text
 OC-RAG_System/
-├── data/                       # non versionné : index FAISS et caches d'embeddings
+├── .github/workflows/ci.yml    # intégration continue : tests dans Docker, démarrage de l'API
+├── data/                       # non versionné : index FAISS et caches d'embeddings (volume Docker)
 ├── evaluation/
 │   ├── annotation_guide.md
 │   ├── queries.yaml            # 15 requêtes de test et leurs contraintes
@@ -324,7 +626,8 @@ OC-RAG_System/
 │   ├── chunking.py             # découpage et métadonnées
 │   ├── local_embeddings.py     # embeddings e5 en local
 │   ├── mistral_embeddings.py   # embeddings Mistral et cache SQLite
-│   ├── build_local_index.py    # reconstruction de l'index avec e5
+│   ├── build_local_index.py    # revectorisation de l'instantané avec e5
+│   ├── index_builder.py        # reconstruction de l'index depuis OpenAgenda (POST /rebuild)
 │   ├── vector_store.py         # index FAISS, vérifications, recherche filtrée
 │   ├── chatbot.py              # chaîne RAG (extraction, recherche, tri, rédaction)
 │   ├── api.py                  # API REST FastAPI
@@ -333,10 +636,14 @@ OC-RAG_System/
 │   ├── search_eval.py
 │   ├── rag_eval.py             # évaluation de la chaîne complète
 │   └── ragas_judge.py          # juges RAGAS
-├── tests/                      # 277 tests pytest
+├── tests/                      # tests pytest hors ligne
+├── .dockerignore
+├── .env.example                # variables d'environnement à copier en .env
+├── docker-compose.yml          # services api et tests
+├── Dockerfile                  # images runtime (API) et test
 ├── pyproject.toml
 ├── poetry.lock
-└── README.md
+└── README.md                   # rapport technique et documentation
 ```
 
 **Explication des répertoires**
@@ -347,8 +654,10 @@ OC-RAG_System/
 | `src/`               | Code de la chaîne et de l'évaluation, importé par les notebooks et l'API |
 | `tests/`             | Tests hors ligne (`poetry run pytest`) ; tests sur les vraies API (Opendatasoft, Mistral) : `poetry run pytest -m integration`. Ceux de l'API Mistral échouent depuis qu'elle exige un abonnement (erreur 402). |
 | `evaluation/`        | Jeu de test, annotations, réponses figées et caches des juges : les chiffres des notebooks se reproduisent sans appel au LLM |
-| `data/`              | Index FAISS et caches d'embeddings, reconstruits par les notebooks et `build_local_index.py` |
-| `pyproject.toml`     | Configuration du projet et dépendances Poetry |
+| `data/`              | Index FAISS et caches d'embeddings : instantané d'évaluation (notebooks, `build_local_index.py`) et index vivant (`POST /rebuild`) |
+| `Dockerfile`, `docker-compose.yml` | Image de l'API, image de test, déploiement local |
+| `.github/workflows/` | Intégration continue (GitHub Actions) |
+| `pyproject.toml`, `poetry.lock` | Configuration du projet et versions exactes des dépendances |
 
 ## 10 Annexes
 
