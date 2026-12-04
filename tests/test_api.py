@@ -253,3 +253,12 @@ def test_rebuild_disabled_without_admin_token(store):
 @pytest.mark.parametrize("payload", [{"start": "2026-12-10", "end": "2026-12-01"}, {"limit": 0}, {"start": "demain"}])
 def test_invalid_rebuild_request(client, payload):
     assert client.post("/rebuild", json=payload, headers={"X-Admin-Token": TOKEN}).status_code == 422
+
+
+def test_swagger_examples_are_valid_requests(client):
+    """L'exemple proposé par /docs doit fonctionner tel quel : pas de session_id fictif (« string » -> 404)."""
+    schemas = client.get("/openapi.json").json()["components"]["schemas"]
+    ask_example = schemas["AskRequest"]["examples"][0]
+    assert "session_id" not in ask_example
+    assert client.post("/ask", json=ask_example).status_code == 200
+    assert schemas["RebuildRequest"]["examples"][0] == {"limit": 300}

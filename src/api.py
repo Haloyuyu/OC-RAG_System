@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Header, HTTPException
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from chatbot import CHAT_MODEL, EventChatbot, chat_llm, event_period
 
@@ -45,6 +45,9 @@ MAX_REBUILD_EVENTS = 100_000
 # --- Schémas ---
 
 class AskRequest(BaseModel):
+    # exemple affiché par Swagger : sans session_id (sinon il propose "string", une conversation inconnue -> 404)
+    model_config = ConfigDict(json_schema_extra={"examples": [{"question": "Que faire à Toulouse ce week-end ?"}]})
+
     question: str = Field(min_length=1, max_length=500, examples=["Que faire à Toulouse ce week-end ?"])
     session_id: str | None = Field(None, description=(
         "Identifiant de conversation renvoyé par une réponse précédente : permet les questions de suivi "
@@ -76,6 +79,8 @@ class AskResponse(BaseModel):
 
 
 class RebuildRequest(BaseModel):
+    model_config = ConfigDict(json_schema_extra={"examples": [{"limit": 300}]})  # démonstration en ~2 minutes
+
     start: date | None = Field(None, description="Début de la fenêtre de collecte. Par défaut : aujourd'hui.")
     end: date | None = Field(None, description="Fin de la fenêtre. Par défaut : un an après le début.")
     limit: int | None = Field(None, ge=1, le=MAX_REBUILD_EVENTS, description=(
