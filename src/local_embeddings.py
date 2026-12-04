@@ -12,19 +12,22 @@ from mistral_embeddings import CachedEmbeddings, EmbeddingCache
 # e5-base 8 passages/s (768 dimensions). e5-base est plus précis ; la vectorisation complète (~1 h 30)
 # ne se fait qu'une fois, grâce au cache.
 MODEL = "intfloat/multilingual-e5-base"
+# Révision figée du modèle sur le Hub (commit) : la même version partout, pour des vecteurs reproductibles.
+MODEL_REVISION = "d128750597153bb5987e10b1c3493a34e5a4502a"
 BATCH_SIZE = 32
 
 
 class LocalEmbeddings(Embeddings):
-    def __init__(self, model_name=MODEL, model=None, batch_size=BATCH_SIZE):
+    def __init__(self, model_name=MODEL, model=None, batch_size=BATCH_SIZE, revision=MODEL_REVISION):
         """`model` : un objet qui a la méthode `encode` de SentenceTransformer (remplaçable dans les tests)."""
         if model is None:
             from sentence_transformers import SentenceTransformer  # import lent : seulement si nécessaire
 
+            revision = revision if model_name == MODEL else None
             try:  # modèle déjà téléchargé : pas d'appel réseau (le Hub a déjà bloqué le démarrage de l'API)
-                model = SentenceTransformer(model_name, device="cpu", local_files_only=True)
+                model = SentenceTransformer(model_name, device="cpu", revision=revision, local_files_only=True)
             except OSError:  # premier lancement : téléchargement (1,1 Go)
-                model = SentenceTransformer(model_name, device="cpu")
+                model = SentenceTransformer(model_name, device="cpu", revision=revision)
         self.model_name = model_name
         self.model = model
         self.batch_size = batch_size
