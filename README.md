@@ -136,7 +136,7 @@ Trois prompts, dans `src/chatbot.py` (voir [Annexes](#10-annexes)) :
 
 - **Non déterministe** malgré la température 0 : un même événement peut être gardé lors d'un essai, écarté lors d'un autre.
 - **Tri trop permissif sur une exigence contredite** : un jardin payant gardé pour une activité « gratuite » (la réponse le signale).
-- **Quotas gratuits** : au-delà d'une question par minute, le client attend ; la notation RAGAS des réponses dépasse le quota journalier du juge.
+- **Quotas gratuits** : au-delà d'une question par minute, le client attend ; la notation RAGAS des 34 réponses a dû s'étaler sur plusieurs jours (quota journalier du juge).
 
 ## 5 Construction de la base vectorielle
 
@@ -265,7 +265,7 @@ L'évaluation se fait en deux temps : la **recherche** seule (`notebooks/evaluat
 
 - Analyse quantitative (scores globaux) :
   - **Recherche** (`mistral-embed`, 5 résultats) : avec les filtres de lieu et de période, précision@5 stricte 0,74, rappel@5 0,69, MRR 0,89 ; sans filtres, la précision tombe à 0,42 et seuls 32 % des résultats respectent la période. D'où l'extraction des filtres par le LLM. Le juge RAGAS n'est qu'en accord modéré avec l'humain (kappa pondéré 0,41).
-  - **Chaîne complète v3** (17 cas) : critères corrects à 93 % ; 49 événements présentés sur 85 trouvés, **aucun événement pertinent perdu ni hors sujet présenté** (18 pertinents perdus en v2) ; contraintes géographiques, temporelles et thématiques respectées à **100 %**, aucune date fausse ; 33 secondes par question en moyenne. Scores RAGAS de la v3 : en cours de calcul (quota journalier du juge), voir `rag.ipynb`, section 6.
+  - **Chaîne complète v3** (17 cas) : critères corrects à 93 % ; 49 événements présentés sur 85 trouvés, **aucun événement pertinent perdu ni hors sujet présenté** (18 pertinents perdus en v2) ; contraintes géographiques, temporelles et thématiques respectées à **100 %**, aucune date fausse ; 33 secondes par question en moyenne. **RAGAS**, même juge pour la v2 et la v3 : fidélité **0,97** (0,93 en v2), réponse la moins fidèle à 0,88 (0,73 en v2) ; la pertinence (0,83 contre 0,85) ne départage pas les versions : tous les scores tiennent entre 0,76 et 0,91 (`rag.ipynb`, section 6).
 - Analyse qualitative (exemples de bonnes / mauvaises réponses) : `rag.ipynb`, section 3.
   - ✅ « Un atelier pour enfants dans le Gard en février 2026 » : les 5 ateliers présentés, avec âge, prix et date.
   - ✅ « J'aime regarder le ciel la nuit » : soirées d'observation trouvées sans aucun mot-clé commun ; un spectacle « sous les étoiles » écarté à raison.
@@ -287,7 +287,7 @@ L'évaluation se fait en deux temps : la **recherche** seule (`notebooks/evaluat
 
 - **Volumétrie** : un instantané de 29 493 événements (octobre 2025 - octobre 2026), avec une date du jour simulée ; pas de mise à jour automatique.
 - **Performance** : la recherche e5 rate des événements que `mistral-embed` trouvait (festivals de Q13, piège du titre plus testé).
-- **Coût et quotas** : gratuit, mais limité à une trentaine de questions par jour et une par minute ; la notation RAGAS dépasse le quota journalier du juge.
+- **Coût et quotas** : gratuit, mais limité à une trentaine de questions par jour et une par minute ; la notation RAGAS des réponses s'étale sur plusieurs jours.
 - **Évaluation** : 15 requêtes ; deux tiers des notes qui mesurent le tri v3 viennent de l'assistant IA ; juge RAGAS de la même famille que le générateur ; la v3 change à la fois le LLM, les embeddings et le tri.
 - **Couverture thématique** : celle d'OpenAgenda, inégale selon les départements.
 
