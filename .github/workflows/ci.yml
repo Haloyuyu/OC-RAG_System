@@ -1,0 +1,47 @@
+# Intégration continue : les tests tournent dans l'image Docker de test (mêmes dépendances que l'API déployée),
+# puis l'image de l'API est construite, démarrée et interrogée sur /health.
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Image de test
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: test
+          tags: oc-rag-system:test
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Tests (pytest, hors ligne)
+        run: docker run --rm oc-rag-system:test
+
+      - name: Image de l'API
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: runtime
+          tags: oc-rag-system:ci
+          load: true
+          cache-from: type=gha
+
+      - name: Démarrage de l'API (sans index ni clé) et /health
+        run: |
+          docker run -d --name api -p 8000:8000 oc-rag-system:ci
+          for i in $(seq 1 60); do curl -fs http://127.0.0.1:8000/health && break; sleep 2; done
+          curl -fs http://127.0.0.1:8000/health | grep -q '"status":"ok"'
+          docker logs api
+          docker rm -f api

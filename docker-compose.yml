@@ -1,0 +1,22 @@
+# Déploiement local : docker compose up --build, puis http://127.0.0.1:8000/docs
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: oc-rag-system:1.0.0
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env              # GROQ_API_KEY (obligatoire pour /ask), ADMIN_TOKEN (active POST /rebuild)
+        required: false
+    volumes:
+      - ./data:/app/data        # index FAISS et cache d'embeddings : conservés entre deux conteneurs
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      target: test
+    image: oc-rag-system:1.0.0-test
+    profiles: ["test"]          # docker compose --profile test run --rm tests

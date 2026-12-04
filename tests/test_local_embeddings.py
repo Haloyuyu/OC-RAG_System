@@ -1,8 +1,11 @@
 """Tests de la vectorisation locale, avec un faux modèle (pas de téléchargement)."""
 
+import re
+from pathlib import Path
+
 import numpy as np
 
-from local_embeddings import LocalEmbeddings, local_embeddings
+from local_embeddings import MODEL, MODEL_REVISION, LocalEmbeddings, local_embeddings
 from mistral_embeddings import CachedEmbeddings, EmbeddingCache
 
 
@@ -59,3 +62,10 @@ def test_rebuilt_index_keeps_documents_and_metadata(dataset):
     new = build_vector_store(indexed_documents(old), LocalEmbeddings(model=FakeModel()), kind="flat")
     assert check_same_documents(old, new) == len(chunks)
     assert new.index.d == 3  # dimension du nouveau modèle
+
+
+def test_docker_image_downloads_the_pinned_model():
+    """Le Dockerfile télécharge la même révision du modèle que celle figée dans le code."""
+    dockerfile = (Path(__file__).parent.parent / "Dockerfile").read_text(encoding="utf-8")
+    assert re.search(r"ARG EMBEDDING_MODEL=(\S+)", dockerfile).group(1) == MODEL
+    assert re.search(r"ARG EMBEDDING_REVISION=(\S+)", dockerfile).group(1) == MODEL_REVISION

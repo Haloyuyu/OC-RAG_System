@@ -1,0 +1,16 @@
+# Contexte de construction minimal : le code, les dépendances figées, les tests.
+.git
+.github
+.venv
+.vscode
+.env
+data/
+notebooks/
+**/__pycache__
+**/*.pyc
+.pytest_cache
+*.zip
+Notes.md
+# l'évaluation n'est pas nécessaire à l'API ; les tests n'ont besoin que du jeu de requêtes
+evaluation/
+!evaluation/queries.yaml
