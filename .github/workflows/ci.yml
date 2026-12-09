@@ -41,7 +41,11 @@ jobs:
       - name: Démarrage de l'API (sans index ni clé) et /health
         run: |
           docker run -d --name api -p 8000:8000 oc-rag-system:ci
-          for i in $(seq 1 60); do curl -fs http://127.0.0.1:8000/health && break; sleep 2; done
-          curl -fs http://127.0.0.1:8000/health | grep -q '"status":"ok"'
-          docker logs api
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -fs http://127.0.0.1:8000/health | grep -q '"status":"ok"'; then ok=1; break; fi
+            sleep 2
+          done
+          docker logs api   # affichés même en cas d'échec, pour en voir la cause
           docker rm -f api
+          test "$ok" = 1

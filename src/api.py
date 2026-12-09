@@ -26,6 +26,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Literal
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -147,6 +148,17 @@ def default_builder(embeddings):
 
 # --- Application ---
 
+def default_bot_factory():
+    """Chatbots partageant le LLM Groq. Sans GROQ_API_KEY, l'API démarre quand même (/health, /rebuild) et /ask
+    répond 503 : c'est le cas de l'intégration continue, et d'un premier déploiement avant la configuration."""
+    if not os.environ.get("GROQ_API_KEY"):
+        def missing_key(store, today):
+            raise HTTPException(503, "Clé GROQ_API_KEY absente : ajoutez-la au fichier .env, puis redémarrez l'API.")
+        return missing_key
+    llm = chat_llm()
+    return lambda store, today: EventChatbot(store, llm=llm, today=today)
+
+
 def create_app(bot_factory=None, index_loader=None, index_builder=None, admin_token=None):
     """Fabrique l'application. Les paramètres servent aux tests :
 
@@ -173,18 +185,14 @@ def create_app(bot_factory=None, index_loader=None, index_builder=None, admin_to
     async def lifespan(app):
         loader, builder, factory = index_loader, index_builder, bot_factory
         if loader is None or builder is None or factory is None:
-            from dotenv import load_dotenv
-
+            load_dotenv(ROOT / ".env")
+        if loader is None or builder is None:
             from local_embeddings import local_embeddings
 
-            load_dotenv(ROOT / ".env")
             embeddings = local_embeddings(str(EMBEDDINGS_CACHE))
             loader = loader or (lambda: default_loader(embeddings))
             builder = builder or default_builder(embeddings)
-            if factory is None:
-                llm = chat_llm()
-                factory = lambda store, today: EventChatbot(store, llm=llm, today=today)  # noqa: E731
-        state["factory"], state["builder"] = factory, builder
+        state["factory"], state["builder"] = factory or default_bot_factory(), builder
         state["store"], state["index"] = loader()
         yield
         sessions.clear()

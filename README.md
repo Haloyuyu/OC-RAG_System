@@ -469,8 +469,8 @@ Sous Windows, envoyer le corps en UTF-8 (fichier `-d @question.json`) ou utilise
 
 **Tests effectués et documentés**
 
-- `tests/test_api.py` (26 tests, sans réseau : vrai chatbot et vrai index d'échantillon, LLM et reconstruction factices) :
-  - `/ask` : réponse et événements gardés ou écartés au tri, date par défaut, conversation de suivi, conversation inconnue ou terminée, oubli des plus anciennes conversations, requêtes invalides (422), erreurs du service LLM (503), démarrage sans index ;
+- `tests/test_api.py` (27 tests, sans réseau : vrai chatbot et vrai index d'échantillon, LLM et reconstruction factices) :
+  - `/ask` : réponse et événements gardés ou écartés au tri, date par défaut, conversation de suivi, conversation inconnue ou terminée, oubli des plus anciennes conversations, requêtes invalides (422), erreurs du service LLM (503), démarrage sans index, démarrage sans clé `GROQ_API_KEY` ;
   - `/rebuild` : bascule sur le nouvel index (nouvelles conversations sur le nouvel index, conversations en cours conservées, date du jour réelle), échec qui garde l'ancien index, une seule reconstruction à la fois (409) pendant que `/ask` reste disponible, jeton absent ou faux (403), endpoint désactivé sans `ADMIN_TOKEN` (503), fenêtre ou limite invalide (422).
 - `tests/test_index_builder.py` (4 tests) : la chaîne complète sur l'échantillon (étapes, manifeste, rechargement), l'ancien index gardé en `.previous`, un échec qui laisse l'index en place, la fenêtre par défaut.
 - Démarche complète des tests et de la vérification du déploiement : [Tests automatisés et reproductibilité](#tests-automatisés-et-reproductibilité).
@@ -484,6 +484,7 @@ Sous Windows, envoyer le corps en UTF-8 (fichier `-d @question.json`) ou utilise
 | Aucun index chargé (premier déploiement sans données) | `503`, « construisez-le avec POST /rebuild » |
 | Quota du LLM atteint (Groq, offre gratuite) | `503`, en-tête `Retry-After: 60` |
 | Clé d'API refusée | `503`, message explicite |
+| `GROQ_API_KEY` absente | L'API démarre (`/health`, `/rebuild`) ; `/ask` répond `503`, « ajoutez-la au fichier .env » |
 | `/rebuild` sans jeton ou avec un jeton faux | `403` |
 | `/rebuild` alors qu'une reconstruction est en cours | `409` |
 | `/rebuild` sans `ADMIN_TOKEN` configuré | `503` (endpoint désactivé) |
@@ -497,7 +498,7 @@ Sous Windows, envoyer le corps en UTF-8 (fichier `-d @question.json`) ou utilise
 
 ### Tests automatisés et reproductibilité
 
-**Tests automatisés** : 294 tests pytest, tous hors ligne (LLM, collecte et embeddings factices), en 15 à 25 secondes.
+**Tests automatisés** : 295 tests pytest, tous hors ligne (LLM, collecte et embeddings factices), en 15 à 25 secondes.
 
 | Fichier | Ce qui est vérifié |
 | ------- | ------------------ |
@@ -506,7 +507,7 @@ Sous Windows, envoyer le corps en UTF-8 (fichier `-d @question.json`) ou utilise
 | `test_vector_store.py` | Index FAISS, vérifications d'exhaustivité, filtres de lieu et de période |
 | `test_chatbot.py` | Extraction, filtres, regroupement des doublons, tri, dates en toutes lettres, repli sur une sortie illisible, erreurs du LLM propagées |
 | `test_retrieval_eval.py`, `test_rag_eval.py` | Métriques, contraintes, cache des réponses et des juges |
-| `test_api.py`, `test_index_builder.py` | API (26 tests) et reconstruction de l'index (4 tests), voir plus haut |
+| `test_api.py`, `test_index_builder.py` | API (27 tests) et reconstruction de l'index (4 tests), voir plus haut |
 
 Trois façons de les lancer, du poste de développement à l'intégration continue :
 

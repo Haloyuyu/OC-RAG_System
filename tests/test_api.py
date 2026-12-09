@@ -255,6 +255,21 @@ def test_invalid_rebuild_request(client, payload):
     assert client.post("/rebuild", json=payload, headers={"X-Admin-Token": TOKEN}).status_code == 422
 
 
+def test_starts_without_groq_key(store, monkeypatch):
+    """Sans clé (intégration continue, premier déploiement), l'API démarre et /ask explique ce qui manque."""
+    import api
+
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setattr(api, "load_dotenv", lambda *args, **kwargs: None)  # ne pas relire le .env local
+    app = create_app(admin_token=TOKEN, index_loader=lambda: (store, index_info(store, "x", "snapshot")),
+                     index_builder=Builder(store))
+    with TestClient(app) as client:
+        assert client.get("/health").json()["status"] == "ok"
+        response = client.post("/ask", json={"question": "Un concert ?"})
+        assert response.status_code == 503 and "GROQ_API_KEY" in response.json()["detail"]
+        assert client.get("/health").json()["sessions"] == 0
+
+
 def test_swagger_examples_are_valid_requests(client):
     """L'exemple proposé par /docs doit fonctionner tel quel : pas de session_id fictif (« string » -> 404)."""
     schemas = client.get("/openapi.json").json()["components"]["schemas"]
